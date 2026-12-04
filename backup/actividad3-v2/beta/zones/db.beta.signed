@@ -1,0 +1,82 @@
+; File written on Thu Nov 26 13:05:42 2026
+; dnssec-signzone version 9.20.31
+beta.signed.		86400	IN SOA	ns.beta.signed. admin.beta.signed. (
+					2026112601 ; serial
+					3600       ; refresh (1 hour)
+					900        ; retry (15 minutes)
+					604800     ; expire (1 week)
+					86400      ; minimum (1 day)
+					)
+			86400	RRSIG	SOA 13 2 86400 (
+					20261226180542 20261126180542 38730 beta.signed.
+					3g2QofDDIXc251PtaIuITpjQQvsG6d6todFr
+					5gYezuJW6X6PLz0nUO+SkEsDsQoDJ6ubECjx
+					5Itk4J9R01dFZw== )
+			86400	NS	ns.beta.signed.
+			86400	RRSIG	NS 13 2 86400 (
+					20261226180542 20261126180542 38730 beta.signed.
+					b7JBRBFM/K24iw/D4zxOp1EEoUxP8yokl2f+
+					ME9Fu/Z4O85va+yXIPzNL6NfATsden4LITKz
+					3zEuvDq/VQx4sQ== )
+			86400	DNSKEY	256 3 13 (
+					B8xI/qjtsuQbynF9HXh/hfv3h+asf2nRgxfa
+					3Ui/39XS6VBbuDYDKdJoSVKfxI1l3Wn+KxGG
+					sVinP5v2bG8l/Q==
+					) ; ZSK; alg = ECDSAP256SHA256 ; key id = 38730
+			86400	DNSKEY	257 3 13 (
+					J+BoXHgEmEnDRlhhiAuOD7iTX0NpMnAD8QCM
+					enX1/gXwgrY5W5tJSFENdJCGewXgP2Fk2rCr
+					7jWqcxuxMLMIfw==
+					) ; KSK; alg = ECDSAP256SHA256 ; key id = 39149
+			86400	RRSIG	DNSKEY 13 2 86400 (
+					20261226180542 20261126180542 38730 beta.signed.
+					+pvnUx4QH8fv23SH0IsjBjBhSzaeb+mzIag3
+					l4ZmGAHh+7VuvWPqbPITWwxcKooO0rCxlB0G
+					avO43iLQgzlTaw== )
+			86400	RRSIG	DNSKEY 13 2 86400 (
+					20261226180542 20261126180542 39149 beta.signed.
+					ddNyZ/XGgeC6+1DGO2RXLH5s5CRhU320+1Y5
+					yc7W0rpBtWHCEwoLSqmWxh/9+mgqvcIbLEW9
+					DEtUSgnhOT8ZgA== )
+			0	NSEC3PARAM 1 0 0 A1B2C3D4
+			0	RRSIG	NSEC3PARAM 13 2 0 (
+					20261226180542 20261126180542 38730 beta.signed.
+					dUGmhW+3Kde/OwIbaqit5+bIHpIrzp0y7LCL
+					Kv5D4OD47DNfSaKZ+hgVO5BKxX3vjVcWowmt
+					eStF4VFo2paKUQ== )
+ns.beta.signed.		86400	IN A	172.40.0.30
+			86400	RRSIG	A 13 3 86400 (
+					20261226180542 20261126180542 38730 beta.signed.
+					/Uz4ViyaRnKrnoy+kbvTN5Et2tmF/+RiTJP5
+					pEGlCwuwdXqehlsSUVCfghlhb6ols2/2oVBo
+					QU1rAAf4hKqIGg== )
+www.beta.signed.	86400	IN A	172.40.0.30
+			86400	RRSIG	A 13 3 86400 (
+					20261226180542 20261126180542 38730 beta.signed.
+					Yms/zxPm7J8KzB01TLh7hrvzuN4zbx5qIcMi
+					t1jHq0P3Q7RtPRTZ8YeuPyx6yO1CflRbu4Yn
+					sgaqPqa5vvJSYg== )
+5C7H19BKOMARHV4F5V11KJ43F0KNHQ5Q.beta.signed. 86400 IN NSEC3 1 0 0 A1B2C3D4 (
+					82NC5T2IHJ4V65VNB1I19ILUVQAJ5CGJ
+					A RRSIG )
+			86400	RRSIG	NSEC3 13 3 86400 (
+					20261226180542 20261126180542 38730 beta.signed.
+					Czk6ZmgJe77/Gtui1Zp1EDZpip+8z3v93qqe
+					gMjva8O6d9H4TCLYrxp2jJiqEctjhFzyrTL4
+					CdqqH0txKN5Nzw== )
+82NC5T2IHJ4V65VNB1I19ILUVQAJ5CGJ.beta.signed. 86400 IN NSEC3 1 0 0 A1B2C3D4 (
+					DV94B1ORVNBKSSUO1I6RDHCS8HR8NLQO
+					NS SOA RRSIG DNSKEY NSEC3PARAM )
+			86400	RRSIG	NSEC3 13 3 86400 (
+					20261226180542 20261126180542 38730 beta.signed.
+					8MGtaSo3y5go13VcFFRwMoENNwbRB+emricl
+					Hh4MMk0GGY5EVAHYvnsngAQm5eXKaWy1xWAG
+					Bc5EyJqJC3lMVg== )
+DV94B1ORVNBKSSUO1I6RDHCS8HR8NLQO.beta.signed. 86400 IN NSEC3 1 0 0 A1B2C3D4 (
+					5C7H19BKOMARHV4F5V11KJ43F0KNHQ5Q
+					A RRSIG )
+			86400	RRSIG	NSEC3 13 3 86400 (
+					20261226180542 20261126180542 38730 beta.signed.
+					ZiIBhRN1SniC2V4E/2N4jNO9n5YRE0xpsww3
+					NZq2Xaip36B7b7yl1OKsuAWVfUPjEkAkAHBg
+					5XfZTOcp5zlDIg== )

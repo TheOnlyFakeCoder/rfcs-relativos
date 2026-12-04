@@ -1,0 +1,77 @@
+LABORATORIO DNSSEC  -  Actividad 3
+==================================
+
+Topologia (red aislada sin privilegios, 172.40.0.0/24)
+-----------------------------------------------------
+  172.40.0.10   root                 raiz "."                 FIRMADA (NSEC3)
+  172.40.0.20   signed               gTLD "signed."           FIRMADO (NSEC3)
+  172.40.0.30   beta                 "beta.signed."           FIRMADO (NSEC3)
+  172.40.0.40   gamma                "gamma.signed."          SIN FIRMAR (a proposito)
+  172.40.0.100  recursive-secure     recursivo CON validacion (dnssec-validation yes)
+  172.40.0.101  recursive-insecure   recursivo SIN validacion (dnssec-validation no)
+
+Cadena de confianza
+-------------------
+  raiz "."  --DS-->  signed.  --DS-->  beta.signed.
+  gamma.signed. NO tiene DS en signed. => delegacion insegura:
+  el validador la resuelve pero NO la marca como autenticada (AD=0).
+
+Decisiones de firma (segun RFC consultados)
+-------------------------------------------
+  * Algoritmo : ECDSAP256SHA256 (algoritmo 13).
+                Recomendado por RFC 8624 (DNSSEC Algorithm Implementation
+                Requirements). Claves cortas y ampliamente soportado.
+  * Llaves    : KSK + ZSK por zona (ECDSA P-256).
+  * Negacion  : NSEC3 con salt fijo A1B2C3D4 (RFC 5155).
+  * Resumen   : DS con digest SHA-256 (tipo 2, RFC 4509).
+  * El recursivo validador confia en la raiz mediante un ancla estatica
+    (trust-anchors / static-ds) generada a partir del KSK de la raiz.
+
+Respaldo de la Actividad 2
+--------------------------
+  backup/actividad2-v1.tar.gz   copia comprimida de ~/dns-lab (version 1)
+  backup/actividad2-v1/         copia del arbol de configuracion/zonas
+  backup/root-original/         arbol ORIGINAL de la raiz ANTES de firmar
+  backup/zones-unsigned/        plantillas sin firmar de root/signed/beta/gamma
+
+Uso
+---
+  cd ~/dnssec-lab
+
+  ./dnssec-lab.sh sign       # genera llaves, firma y crea el trust anchor
+  ./dnssec-lab.sh start      # firma si hace falta, levanta y ejecuta test
+  ./dnssec-lab.sh test       # consultas dig de verificacion (ambos recursivos)
+  ./dnssec-lab.sh capture    # captura DNS con Wireshark/tshark y resume
+  ./dnssec-lab.sh tamper     # altera beta sin re-firmar: validador => SERVFAIL
+  ./dnssec-lab.sh analyze    # analisis de captures/dnssec-lab.pcap
+  ./dnssec-lab.sh digsec www.beta.signed A +dnssec
+  ./dnssec-lab.sh digplain www.beta.signed A +dnssec
+  ./dnssec-lab.sh dig <consulta>   # usa el recursivo validador por defecto
+  ./dnssec-lab.sh logs [servidor]
+  ./dnssec-lab.sh stop
+
+Evidencia generada
+------------------
+  captures/dnssec-lab.pcap   traza para abrir en Wireshark
+  evidence/01-dig-test.txt   salida de dig (firmas, DS, AD)
+  evidence/02-capture.txt    resumen de tshark (AD por recursivo)
+  evidence/03-tamper.txt     prueba de manipulacion
+
+Resultado esperado (lo que demuestra la validacion)
+---------------------------------------------------
+  Por el recursivo validador (172.40.0.100):
+    www.beta.signed.      A  -> NOERROR, flags ... ad, incluye RRSIG
+    noexiste.beta.signed. A  -> NXDOMAIN, ad, incluye NSEC3 + RRSIG
+    www.gamma.signed.     A  -> NOERROR, SIN ad (delegacion insegura)
+    (datos alterados)        -> SERVFAIL
+
+  Por el recursivo sin validacion (172.40.0.101):
+    las mismas consultas       -> NOERROR, SIN ad (no valida)
+    (datos alterados)          -> NOERROR y entrega el dato falso
+
+  Diferencia clave: el validador pone AD=1 solo cuando pudo validar la
+  cadena completa; el no validador nunca valida y acepta datos manipulados.
+
+Filtro Wireshark sugerido
+-------------------------
+  dns.flags.response==1 && (dns.flags.authenticated==1 || dns.resp.type==46)

@@ -1,0 +1,31 @@
+$TTL 86400
+$ORIGIN unsigned.
+
+@ IN SOA ns.unsigned. admin.unsigned. (
+    2026120301
+    3600
+    900
+    604800
+    86400
+)
+
+@ IN NS ns.unsigned.
+ns.unsigned. IN A 172.40.0.50
+
+; delegacion alpha.unsigned. (DS se agrega en la firma si corresponde)
+alpha.unsigned. IN NS ns.alpha.unsigned.
+ns.alpha.unsigned. IN A 172.40.0.51
+
+; delegacion bravo.unsigned. (DS se agrega en la firma si corresponde)
+bravo.unsigned. IN NS ns.bravo.unsigned.
+ns.bravo.unsigned. IN A 172.40.0.52
+
+; delegacion charlie.unsigned. (DS se agrega en la firma si corresponde)
+charlie.unsigned. IN NS ns.charlie.unsigned.
+ns.charlie.unsigned. IN A 172.40.0.53
+
+; registros locales
+www.unsigned. IN A 172.40.0.50
+mail.unsigned. IN A 172.40.0.50
+vpn.unsigned. IN A 172.40.0.50
+txt.unsigned. IN TXT "zona unsigned actividad3"

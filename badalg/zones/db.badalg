@@ -1,0 +1,19 @@
+$TTL 86400
+$ORIGIN badalg.test.
+
+@ IN SOA ns.badalg.test. admin.badalg.test. (
+    2026120301
+    3600
+    900
+    604800
+    86400
+)
+
+@ IN NS ns.badalg.test.
+ns.badalg.test. IN A 172.40.0.62
+
+; registros locales
+www.badalg.test. IN A 172.40.0.62
+mail.badalg.test. IN A 172.40.0.62
+vpn.badalg.test. IN A 172.40.0.62
+txt.badalg.test. IN TXT "zona badalg.test actividad3"

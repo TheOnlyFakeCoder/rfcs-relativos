@@ -1,0 +1,39 @@
+$TTL 86400
+$ORIGIN signed.
+
+@ IN SOA ns.signed. admin.signed. (
+    2026120301
+    3600
+    900
+    604800
+    86400
+)
+
+@ IN NS ns.signed.
+ns.signed. IN A 172.40.0.20
+
+; delegacion beta.signed. (DS se agrega en la firma si corresponde)
+beta.signed. IN NS ns.beta.signed.
+ns.beta.signed. IN A 172.40.0.30
+
+; delegacion gamma.signed. (DS se agrega en la firma si corresponde)
+gamma.signed. IN NS ns.gamma.signed.
+ns.gamma.signed. IN A 172.40.0.40
+
+; delegacion delta.signed. (DS se agrega en la firma si corresponde)
+delta.signed. IN NS ns.delta.signed.
+ns.delta.signed. IN A 172.40.0.21
+
+; delegacion epsilon.signed. (DS se agrega en la firma si corresponde)
+epsilon.signed. IN NS ns.epsilon.signed.
+ns.epsilon.signed. IN A 172.40.0.22
+
+; delegacion zeta.signed. (DS se agrega en la firma si corresponde)
+zeta.signed. IN NS ns.zeta.signed.
+ns.zeta.signed. IN A 172.40.0.23
+
+; registros locales
+www.signed. IN A 172.40.0.20
+mail.signed. IN A 172.40.0.20
+vpn.signed. IN A 172.40.0.20
+txt.signed. IN TXT "zona signed actividad3"

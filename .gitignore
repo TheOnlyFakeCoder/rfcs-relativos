@@ -1,1 +1,14 @@
-/target
+# Artefactos de ejecucion del laboratorio
+.control/
+.sign/
+.lab.pid
+lab.log
+*/named.log
+*/named.pid
+*/session.key
+keys/
+__pycache__/
+*.pyc
+
+# Rust (por si se conserva alguna herramienta)
+target/

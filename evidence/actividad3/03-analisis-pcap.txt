@@ -1,0 +1,1398 @@
+Traza: captures/dnssec-lab.pcap
+Paquetes DNS: 248 (124 consultas, 124 respuestas)
+
+===== Linea de tiempo =====
+001 10:24:58.924546 172.40.0.100:46872 -> 172.40.0.100:53  CONSULTA
+    Pregunta: . DNSKEY
+
+002 10:24:58.927124 172.40.0.100:60712 -> 172.40.0.10:53  CONSULTA
+    Pregunta: . DNSKEY
+
+003 10:24:58.927179 172.40.0.100:54176 -> 172.40.0.10:53  CONSULTA
+    Pregunta: . NS
+
+004 10:24:58.928400 172.40.0.10:53 -> 172.40.0.100:60712  RESPUESTA
+    Pregunta: . DNSKEY  rcode=NOERROR
+    Respuesta   .                                86400 DNSKEY 0101030dad0dc9bb1a2e8826375f316908aff1803dcba199303336424b3dc2bdefa88745139964f583aa9f36dcce038f5c0080d382a9cf2fddf1f9cae30c08f8ac88ceee
+    Respuesta   .                                86400 DNSKEY 0100030d1c5425e57bb7ab48137fde82f23ac6ba9fff32ab0d3ed6e081b0c867c3c4d55f7cf9728ed011ef8ea014607ed5b6ee18a15b1e198f99b0198e4360090fb2e663
+    Respuesta   .                                86400 RRSIG  00300d00000151806b3910cc6b1183cc095b00904aad907102c45f2ce614b71c799b7fffa5c19502d042ef806b0b9f1bc8623ed716f6c5d04a0ba689dfbcf4864bd0918c27e5e6f9761ff3959d96da68f254f3
+    Respuesta   .                                86400 RRSIG  00300d00000151806b3910cc6b1183cc349c00cd5043020c3d1f7b9ba8257c1423830d58ab42978d52fb9ade53574631c199742a94208a1bcae3caec66af725ca3ff06081509d34a8cdf3daf53a08397a46cc8
+
+005 10:24:58.928570 172.40.0.10:53 -> 172.40.0.100:54176  RESPUESTA
+    Pregunta: . NS  rcode=NOERROR
+    Respuesta   .                                86400 NS     ns.root.
+    Respuesta   .                                86400 RRSIG  00020d00000151806b3910cc6b1183cc095b00b34b40ed872b561f0cdbfd36a8af839589f7e6274815ee29be1e3bda4cac76186c1c0ac1cdd2d47f187181feb63089ede37de440821b25463451427b45e701db
+
+006 10:24:58.929316 172.40.0.100:53 -> 172.40.0.100:46872  RESPUESTA
+    Pregunta: . DNSKEY  rcode=NOERROR
+    Respuesta   .                                86400 DNSKEY 0101030dad0dc9bb1a2e8826375f316908aff1803dcba199303336424b3dc2bdefa88745139964f583aa9f36dcce038f5c0080d382a9cf2fddf1f9cae30c08f8ac88ceee
+    Respuesta   .                                86400 DNSKEY 0100030d1c5425e57bb7ab48137fde82f23ac6ba9fff32ab0d3ed6e081b0c867c3c4d55f7cf9728ed011ef8ea014607ed5b6ee18a15b1e198f99b0198e4360090fb2e663
+    Respuesta   .                                86400 RRSIG  00300d00000151806b3910cc6b1183cc095b00904aad907102c45f2ce614b71c799b7fffa5c19502d042ef806b0b9f1bc8623ed716f6c5d04a0ba689dfbcf4864bd0918c27e5e6f9761ff3959d96da68f254f3
+    Respuesta   .                                86400 RRSIG  00300d00000151806b3910cc6b1183cc349c00cd5043020c3d1f7b9ba8257c1423830d58ab42978d52fb9ade53574631c199742a94208a1bcae3caec66af725ca3ff06081509d34a8cdf3daf53a08397a46cc8
+
+007 10:24:59.161329 172.40.0.100:40603 -> 172.40.0.100:53  CONSULTA
+    Pregunta: signed. DNSKEY
+
+008 10:24:59.164452 172.40.0.100:51334 -> 172.40.0.10:53  CONSULTA
+    Pregunta: signed. DNSKEY
+
+009 10:24:59.164549 172.40.0.100:51767 -> 172.40.0.10:53  CONSULTA
+    Pregunta: . NS
+
+010 10:24:59.166173 172.40.0.10:53 -> 172.40.0.100:51334  RESPUESTA
+    Pregunta: signed. DNSKEY  rcode=NOERROR
+    Autoridad   signed.                          86400 NS     ns.signed.
+    Autoridad   signed.                          86400 DS     6c190d0270b3d75633f7310f4e2fbc79d3e04e7e250eb909503bf9b6bb1db9c26b2415f6
+    Autoridad   signed.                          86400 RRSIG  002b0d01000151806b3910cc6b1183cc095b009623a43c166e6a2d467e87e42574d373999a1eb742a4467e6194fd731a1477b2b70890f19a92be6ec0e7cf2a4969c22f0efcceef571a667e5ccb1e8cb834c77d
+    Adicional   ns.signed.                       86400 A      172.40.0.20
+
+011 10:24:59.166243 172.40.0.10:53 -> 172.40.0.100:51767  RESPUESTA
+    Pregunta: . NS  rcode=NOERROR
+    Respuesta   .                                86400 NS     ns.root.
+    Respuesta   .                                86400 RRSIG  00020d00000151806b3910cc6b1183cc095b00b34b40ed872b561f0cdbfd36a8af839589f7e6274815ee29be1e3bda4cac76186c1c0ac1cdd2d47f187181feb63089ede37de440821b25463451427b45e701db
+
+012 10:24:59.166646 172.40.0.100:44379 -> 172.40.0.20:53  CONSULTA
+    Pregunta: signed. DNSKEY
+
+013 10:24:59.168211 172.40.0.20:53 -> 172.40.0.100:44379  RESPUESTA
+    Pregunta: signed. DNSKEY  rcode=NOERROR
+    Respuesta   signed.                          86400 DNSKEY 0100030d95e7cc24ea9e838e7b4921f9dad68986ab2b475b39e6821566200e71883e5c6c248235e4fa442c72b42ba5b4678a427a3aad43d8c03753a416927278059e9985
+    Respuesta   signed.                          86400 DNSKEY 0101030d6442e7f7960bb5aec1e3f21e1cd476203e0a7b8af9b0b4d1a365aba26e1fd57562774f0fcddb112e9173a56e8279ea09416723b2f5341af645337ab7805ca4e8
+    Respuesta   signed.                          86400 RRSIG  00300d01000151806b3910cc6b1183cc1d38067369676e656400c1a6c4fcaaf5eba62589d680353eb9f6a39fb006ed20bc70e37df8d0a402e2687a7cd71f512dd990dfdecc56daeca4a99f376347b26e5562d04f120a33e04c43
+    Respuesta   signed.                          86400 RRSIG  00300d01000151806b3910cc6b1183cc6c19067369676e6564004f6a1d081208d7f47864bc42965801f03221727b4f997dc2a840d90336fdec01f42f4cd17f0934a6a73eca4f70135da72346b75ba94f867d10f9bc6a697f87aa
+
+014 10:24:59.169364 172.40.0.100:53 -> 172.40.0.100:40603  RESPUESTA
+    Pregunta: signed. DNSKEY  rcode=NOERROR
+    Respuesta   signed.                          86400 DNSKEY 0100030d95e7cc24ea9e838e7b4921f9dad68986ab2b475b39e6821566200e71883e5c6c248235e4fa442c72b42ba5b4678a427a3aad43d8c03753a416927278059e9985
+    Respuesta   signed.                          86400 DNSKEY 0101030d6442e7f7960bb5aec1e3f21e1cd476203e0a7b8af9b0b4d1a365aba26e1fd57562774f0fcddb112e9173a56e8279ea09416723b2f5341af645337ab7805ca4e8
+    Respuesta   signed.                          86400 RRSIG  00300d01000151806b3910cc6b1183cc1d38067369676e656400c1a6c4fcaaf5eba62589d680353eb9f6a39fb006ed20bc70e37df8d0a402e2687a7cd71f512dd990dfdecc56daeca4a99f376347b26e5562d04f120a33e04c43
+    Respuesta   signed.                          86400 RRSIG  00300d01000151806b3910cc6b1183cc6c19067369676e6564004f6a1d081208d7f47864bc42965801f03221727b4f997dc2a840d90336fdec01f42f4cd17f0934a6a73eca4f70135da72346b75ba94f867d10f9bc6a697f87aa
+
+015 10:24:59.403450 172.40.0.100:36104 -> 172.40.0.100:53  CONSULTA
+    Pregunta: test. DNSKEY
+
+016 10:24:59.404978 172.40.0.100:50003 -> 172.40.0.10:53  CONSULTA
+    Pregunta: test. DNSKEY
+
+017 10:24:59.405049 172.40.0.100:58696 -> 172.40.0.10:53  CONSULTA
+    Pregunta: . NS
+
+018 10:24:59.405213 172.40.0.10:53 -> 172.40.0.100:50003  RESPUESTA
+    Pregunta: test. DNSKEY  rcode=NOERROR
+    Autoridad   test.                            86400 NS     ns.test.
+    Autoridad   test.                            86400 DS     976c0d024d82940c4dfbc4bcbc69bf344ef09331736d2061859348316f53b690f5bde920
+    Autoridad   test.                            86400 RRSIG  002b0d01000151806b3910cc6b1183cc095b00b892349810b16dfd6811a133f2a3b404a69acdddb63d31aff63983cc91cbb2409172ad242916b4690c59bea49de6bb4ee6aea4ad5665db99cc36b21da01f31bf
+    Adicional   ns.test.                         86400 A      172.40.0.60
+
+019 10:24:59.405245 172.40.0.10:53 -> 172.40.0.100:58696  RESPUESTA
+    Pregunta: . NS  rcode=NOERROR
+    Respuesta   .                                86400 NS     ns.root.
+    Respuesta   .                                86400 RRSIG  00020d00000151806b3910cc6b1183cc095b00b34b40ed872b561f0cdbfd36a8af839589f7e6274815ee29be1e3bda4cac76186c1c0ac1cdd2d47f187181feb63089ede37de440821b25463451427b45e701db
+
+020 10:24:59.405894 172.40.0.100:44674 -> 172.40.0.60:53  CONSULTA
+    Pregunta: test. DNSKEY
+
+021 10:24:59.407394 172.40.0.60:53 -> 172.40.0.100:44674  RESPUESTA
+    Pregunta: test. DNSKEY  rcode=NOERROR
+    Respuesta   test.                            86400 DNSKEY 0100030de7cea3cca347395cc06ca31efb5fa0ac1da145762bac0266a8eeab0545b8701440b11ba6df5a8c8755d0792e362403b2cc847090e24c4bb5908b9f3d61134bf0
+    Respuesta   test.                            86400 DNSKEY 0101030de00188cabb5cd5b80f86d51f9c83998e3abc06615bddd991a63c7e3d80edecde4db6cf739314ccc78688ba6a2a2edb8d1a5f5face0c0422d38c17ba7a1b5bf23
+    Respuesta   test.                            86400 RRSIG  00300d01000151806b3910cc6b1183cc1fc20474657374001b00bb4ffa0b331ef749d607ccfe9a75c91f55cd31dc0ab39739c11c3c09dfd3880b3e5ac13eda70d0cf96dfb9a09062261eaf6400326061d35b68e457567adc
+    Respuesta   test.                            86400 RRSIG  00300d01000151806b3910cc6b1183cc976c047465737400d66cd46ac4506158d823de3527c322df763349331ce633aecaad2517c96258967fabd204505a0d5a73c52994dc4267b9209cf578d4cdc7f416bffa1997f56c3e
+
+022 10:24:59.408544 172.40.0.100:53 -> 172.40.0.100:36104  RESPUESTA
+    Pregunta: test. DNSKEY  rcode=NOERROR
+    Respuesta   test.                            86400 DNSKEY 0100030de7cea3cca347395cc06ca31efb5fa0ac1da145762bac0266a8eeab0545b8701440b11ba6df5a8c8755d0792e362403b2cc847090e24c4bb5908b9f3d61134bf0
+    Respuesta   test.                            86400 DNSKEY 0101030de00188cabb5cd5b80f86d51f9c83998e3abc06615bddd991a63c7e3d80edecde4db6cf739314ccc78688ba6a2a2edb8d1a5f5face0c0422d38c17ba7a1b5bf23
+    Respuesta   test.                            86400 RRSIG  00300d01000151806b3910cc6b1183cc1fc20474657374001b00bb4ffa0b331ef749d607ccfe9a75c91f55cd31dc0ab39739c11c3c09dfd3880b3e5ac13eda70d0cf96dfb9a09062261eaf6400326061d35b68e457567adc
+    Respuesta   test.                            86400 RRSIG  00300d01000151806b3910cc6b1183cc976c047465737400d66cd46ac4506158d823de3527c322df763349331ce633aecaad2517c96258967fabd204505a0d5a73c52994dc4267b9209cf578d4cdc7f416bffa1997f56c3e
+
+023 10:24:59.642183 172.40.0.100:52848 -> 172.40.0.100:53  CONSULTA
+    Pregunta: signed. DS
+
+024 10:24:59.642302 172.40.0.100:53 -> 172.40.0.100:52848  RESPUESTA
+    Pregunta: signed. DS  rcode=NOERROR
+    Respuesta   signed.                          86400 DS     6c190d0270b3d75633f7310f4e2fbc79d3e04e7e250eb909503bf9b6bb1db9c26b2415f6
+    Respuesta   signed.                          86400 RRSIG  002b0d01000151806b3910cc6b1183cc095b009623a43c166e6a2d467e87e42574d373999a1eb742a4467e6194fd731a1477b2b70890f19a92be6ec0e7cf2a4969c22f0efcceef571a667e5ccb1e8cb834c77d
+
+025 10:24:59.875155 172.40.0.100:55337 -> 172.40.0.100:53  CONSULTA
+    Pregunta: test. DS
+
+026 10:24:59.876399 172.40.0.100:53 -> 172.40.0.100:55337  RESPUESTA
+    Pregunta: test. DS  rcode=NOERROR
+    Respuesta   test.                            86400 DS     976c0d024d82940c4dfbc4bcbc69bf344ef09331736d2061859348316f53b690f5bde920
+    Respuesta   test.                            86400 RRSIG  002b0d01000151806b3910cc6b1183cc095b00b892349810b16dfd6811a133f2a3b404a69acdddb63d31aff63983cc91cbb2409172ad242916b4690c59bea49de6bb4ee6aea4ad5665db99cc36b21da01f31bf
+
+027 10:25:00.110229 172.40.0.100:34963 -> 172.40.0.100:53  CONSULTA
+    Pregunta: unsigned. DS
+
+028 10:25:00.110313 172.40.0.100:55002 -> 172.40.0.10:53  CONSULTA
+    Pregunta: unsigned. DS
+
+029 10:25:00.110502 172.40.0.100:51252 -> 172.40.0.10:53  CONSULTA
+    Pregunta: . NS
+
+030 10:25:00.111746 172.40.0.10:53 -> 172.40.0.100:51252  RESPUESTA
+    Pregunta: . NS  rcode=NOERROR
+    Respuesta   .                                86400 NS     ns.root.
+    Respuesta   .                                86400 RRSIG  00020d00000151806b3910cc6b1183cc095b00b34b40ed872b561f0cdbfd36a8af839589f7e6274815ee29be1e3bda4cac76186c1c0ac1cdd2d47f187181feb63089ede37de440821b25463451427b45e701db
+
+031 10:25:00.111876 172.40.0.10:53 -> 172.40.0.100:55002  RESPUESTA
+    Pregunta: unsigned. DS  rcode=NOERROR
+    Autoridad   .                                86400 SOA    ns.root. admin.root. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   .                                86400 RRSIG  00060d00000151806b3910cc6b1183cc095b009b8c7dbee99248b3d361df09ebbe21a5a3e63190e81e2fb757333b54a7cca7baa2ccd2af3dc167bb3cb18965320a1401ee079bfed2d2da507e50278b548281fa
+    Autoridad   R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   86400 NSEC3  0100000004a1b2c3d414db3aaa32719f8db67a745838c1477b554b4383a6000120
+    Autoridad   R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   86400 RRSIG  00320d01000151806b3910cc6b1183cc095b00ab4152ed87a0318c0e9845b6ad7ba022d6b6b714fa03a46bd5fcf55b21e268ee4a3013d998d8b29201c00310aef6fd35a96965bd7ec48928c14dbcec9fecf995
+
+032 10:25:00.113492 172.40.0.100:53 -> 172.40.0.100:34963  RESPUESTA
+    Pregunta: unsigned. DS  rcode=NOERROR
+    Autoridad   .                                10800 SOA    ns.root. admin.root. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   .                                10800 RRSIG  00060d00000151806b3910cc6b1183cc095b009b8c7dbee99248b3d361df09ebbe21a5a3e63190e81e2fb757333b54a7cca7baa2ccd2af3dc167bb3cb18965320a1401ee079bfed2d2da507e50278b548281fa
+    Autoridad   R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   10800 RRSIG  00320d01000151806b3910cc6b1183cc095b00ab4152ed87a0318c0e9845b6ad7ba022d6b6b714fa03a46bd5fcf55b21e268ee4a3013d998d8b29201c00310aef6fd35a96965bd7ec48928c14dbcec9fecf995
+    Autoridad   R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   10800 NSEC3  0100000004a1b2c3d414db3aaa32719f8db67a745838c1477b554b4383a6000120
+
+033 10:25:00.347903 172.40.0.100:34377 -> 172.40.0.100:53  CONSULTA
+    Pregunta: beta.signed. DNSKEY
+
+034 10:25:00.348247 172.40.0.100:33150 -> 172.40.0.20:53  CONSULTA
+    Pregunta: beta.signed. DNSKEY
+
+035 10:25:00.349690 172.40.0.20:53 -> 172.40.0.100:33150  RESPUESTA
+    Pregunta: beta.signed. DNSKEY  rcode=NOERROR
+    Autoridad   beta.signed.                     86400 NS     ns.beta.signed.
+    Autoridad   beta.signed.                     86400 DS     98ed0d0202b12dcd32d922bf24983f86124aad724f8131fa14188a56062a44403e666f3e
+    Autoridad   beta.signed.                     86400 RRSIG  002b0d02000151806b3910cc6b1183cc1d38067369676e6564008af2a338ac6311301bf435bc8bf8b6ce00a9c893a4e516624cab03ad2f618260247e9807aac4753973518af7dc87fbf71cfac75a8df1fd3bacd8c041cc47c1ae
+    Adicional   ns.beta.signed.                  86400 A      172.40.0.30
+
+036 10:25:00.350188 172.40.0.100:53439 -> 172.40.0.30:53  CONSULTA
+    Pregunta: beta.signed. DNSKEY
+
+037 10:25:00.351650 172.40.0.30:53 -> 172.40.0.100:53439  RESPUESTA
+    Pregunta: beta.signed. DNSKEY  rcode=NOERROR
+    Respuesta   beta.signed.                     86400 DNSKEY 0101030d27e0685c78049849c3465861880b8e0fb8935f4369327003f1008c7a75f5fe05f082b6395b9b4948510d7490867b05e03f6164dab0abee35aa731bb130b3087f
+    Respuesta   beta.signed.                     86400 DNSKEY 0100030d07cc48fea8edb2e41bca717d1d787f85fbf787e6ac7f69d18317dadd48bfdfd5d2e9505bb8360329d26849529fc48d65dd69fe2b1186b158a73f9bf66c6f25fd
+    Respuesta   beta.signed.                     86400 RRSIG  00300d02000151806b3910ca6b1183ca974a0462657461067369676e6564009d5c8da0b7d95cd0b71892ea3bb1fee40f1a4ad803530a075456e0b322c276be722851ade6f3eef35f0a555fe493a722bf29807e7a3426b095c751acaccb7c1f
+    Respuesta   beta.signed.                     86400 RRSIG  00300d02000151806b3910ca6b1183ca98ed0462657461067369676e656400cabb017e23f04c6ddea97a8c9269c1f22f6eea6a1606e82a4a652e9a369207575486bc22cc74f0d6d725d218cf73ba7affbbc355103ad0ad9bdf2902e58d3b17
+
+038 10:25:00.352919 172.40.0.100:53 -> 172.40.0.100:34377  RESPUESTA
+    Pregunta: beta.signed. DNSKEY  rcode=NOERROR
+    Respuesta   beta.signed.                     86400 DNSKEY 0101030d27e0685c78049849c3465861880b8e0fb8935f4369327003f1008c7a75f5fe05f082b6395b9b4948510d7490867b05e03f6164dab0abee35aa731bb130b3087f
+    Respuesta   beta.signed.                     86400 DNSKEY 0100030d07cc48fea8edb2e41bca717d1d787f85fbf787e6ac7f69d18317dadd48bfdfd5d2e9505bb8360329d26849529fc48d65dd69fe2b1186b158a73f9bf66c6f25fd
+    Respuesta   beta.signed.                     86400 RRSIG  00300d02000151806b3910ca6b1183ca974a0462657461067369676e6564009d5c8da0b7d95cd0b71892ea3bb1fee40f1a4ad803530a075456e0b322c276be722851ade6f3eef35f0a555fe493a722bf29807e7a3426b095c751acaccb7c1f
+    Respuesta   beta.signed.                     86400 RRSIG  00300d02000151806b3910ca6b1183ca98ed0462657461067369676e656400cabb017e23f04c6ddea97a8c9269c1f22f6eea6a1606e82a4a652e9a369207575486bc22cc74f0d6d725d218cf73ba7affbbc355103ad0ad9bdf2902e58d3b17
+
+039 10:25:00.587909 172.40.0.100:53569 -> 172.40.0.100:53  CONSULTA
+    Pregunta: delta.signed. DNSKEY
+
+040 10:25:00.589664 172.40.0.100:51610 -> 172.40.0.20:53  CONSULTA
+    Pregunta: delta.signed. DNSKEY
+
+041 10:25:00.589740 172.40.0.20:53 -> 172.40.0.100:51610  RESPUESTA
+    Pregunta: delta.signed. DNSKEY  rcode=NOERROR
+    Autoridad   delta.signed.                    86400 NS     ns.delta.signed.
+    Autoridad   delta.signed.                    86400 DS     627d0d027094c0c55869aee7e1e67b79b3f9224234226b94560d3f57158d94e0c823ff59
+    Autoridad   delta.signed.                    86400 RRSIG  002b0d02000151806b3910cc6b1183cc1d38067369676e656400b435b98234cd6508e2745481d9eba5cf009f7dfd1f8be66a091f7e449e9622e27d1a23d40cdddacd72c05c6ff19ade91261b06184b5b36823b86fbfaf2a05888
+    Adicional   ns.delta.signed.                 86400 A      172.40.0.21
+
+042 10:25:00.590173 172.40.0.100:60648 -> 172.40.0.21:53  CONSULTA
+    Pregunta: delta.signed. DNSKEY
+
+043 10:25:00.591578 172.40.0.21:53 -> 172.40.0.100:60648  RESPUESTA
+    Pregunta: delta.signed. DNSKEY  rcode=NOERROR
+    Respuesta   delta.signed.                    86400 DNSKEY 0101030d8f967d545c221d14dbef6a42506d93ceb6329d352b6de77bf3c9ba94e03b6aba4eafd2fd6c88a94ae8ef4521576cacc4b3e732e4db6731f2b5ca36e917b4ebe8
+    Respuesta   delta.signed.                    86400 DNSKEY 0100030dd58fc8f85126b9ec4615ecf04e88c9a3bafd83c8e4a4076d69b5d98cdcfc67d783d653a3081688029249742b67e8a868571e862c891a782850fe7002e483114c
+    Respuesta   delta.signed.                    86400 RRSIG  00300d02000151806b3910cb6b1183cb627d0564656c7461067369676e656400e4a3727a1e6b1ba6e8638d7e48a1c09b70db4905d38538216d0aa6f1337f53aba6cd37076cc08ce89c4f027a3ae4160a684216052d5abea049d304fc52ba84ce
+    Respuesta   delta.signed.                    86400 RRSIG  00300d02000151806b3910cb6b1183cbbf800564656c7461067369676e656400d4ac8a1457d576fd74134f0a08547541dd971ad183ad4127282e4a3d88d61e4ca5e54d9542410c13ac67f01930ed8bf8fbb5d9055bbf4342a9dbe040eaf3095e
+
+044 10:25:00.592969 172.40.0.100:53 -> 172.40.0.100:53569  RESPUESTA
+    Pregunta: delta.signed. DNSKEY  rcode=NOERROR
+    Respuesta   delta.signed.                    86400 DNSKEY 0100030dd58fc8f85126b9ec4615ecf04e88c9a3bafd83c8e4a4076d69b5d98cdcfc67d783d653a3081688029249742b67e8a868571e862c891a782850fe7002e483114c
+    Respuesta   delta.signed.                    86400 DNSKEY 0101030d8f967d545c221d14dbef6a42506d93ceb6329d352b6de77bf3c9ba94e03b6aba4eafd2fd6c88a94ae8ef4521576cacc4b3e732e4db6731f2b5ca36e917b4ebe8
+    Respuesta   delta.signed.                    86400 RRSIG  00300d02000151806b3910cb6b1183cb627d0564656c7461067369676e656400e4a3727a1e6b1ba6e8638d7e48a1c09b70db4905d38538216d0aa6f1337f53aba6cd37076cc08ce89c4f027a3ae4160a684216052d5abea049d304fc52ba84ce
+    Respuesta   delta.signed.                    86400 RRSIG  00300d02000151806b3910cb6b1183cbbf800564656c7461067369676e656400d4ac8a1457d576fd74134f0a08547541dd971ad183ad4127282e4a3d88d61e4ca5e54d9542410c13ac67f01930ed8bf8fbb5d9055bbf4342a9dbe040eaf3095e
+
+045 10:25:00.825613 172.40.0.100:42862 -> 172.40.0.100:53  CONSULTA
+    Pregunta: epsilon.signed. DNSKEY
+
+046 10:25:00.825984 172.40.0.100:37430 -> 172.40.0.20:53  CONSULTA
+    Pregunta: epsilon.signed. DNSKEY
+
+047 10:25:00.827538 172.40.0.20:53 -> 172.40.0.100:37430  RESPUESTA
+    Pregunta: epsilon.signed. DNSKEY  rcode=NOERROR
+    Autoridad   epsilon.signed.                  86400 NS     ns.epsilon.signed.
+    Autoridad   epsilon.signed.                  86400 DS     60530d02f72b97eba5e07d931f6093b9b8f7d837f43948ef4ee352de6c78dbf2bb9aac34
+    Autoridad   epsilon.signed.                  86400 RRSIG  002b0d02000151806b3910cc6b1183cc1d38067369676e656400a8e2dad7e8c6c8cd85fc33a85b67c3faadf12390f7963aad899d6fceb14160f643ed247b71c140055cf0fd2700f188421cac5526856b53be0445ba0bf0570ea0
+    Adicional   ns.epsilon.signed.               86400 A      172.40.0.22
+
+048 10:25:00.828020 172.40.0.100:50082 -> 172.40.0.22:53  CONSULTA
+    Pregunta: epsilon.signed. DNSKEY
+
+049 10:25:00.829524 172.40.0.22:53 -> 172.40.0.100:50082  RESPUESTA
+    Pregunta: epsilon.signed. DNSKEY  rcode=NOERROR
+    Respuesta   epsilon.signed.                  86400 DNSKEY 0100030d54424ecbd21d412b66ba98e725d94c510e7eb09c9a349db593aeab715993829e22573cd06a717211cc410d672e7a07de1bee4639d2b307025c282820b312e040
+    Respuesta   epsilon.signed.                  86400 DNSKEY 0101030d7e1f8e478147891d31b72f2bf373c20fe8240f83498789f764e503543bb145b9b304ec29998cf1e6ec7c35489ff9e67eac678375af2bf3f4366cbf8079be64bf
+    Respuesta   epsilon.signed.                  86400 RRSIG  00300d02000151806b3910cb6b1183cb605307657073696c6f6e067369676e656400558a6736a4018d8b718f888565d260ef38b27859f55a4de6d5d457bc576b2af9712023efb1d66b1ba48e3011ca7712bb72b5abc13cb73d1409300d763a160ac8
+    Respuesta   epsilon.signed.                  86400 RRSIG  00300d02000151806b3910cb6b1183cbddab07657073696c6f6e067369676e65640006ad02736da54ca3b3334df3ea6114d518807756e6be6ec3c32b374c8b5c164862c07d560e4cb62dd3316d7d7d9716714367e5e7f8c2e8bfefa4d6e8d62e0f17
+
+050 10:25:00.830888 172.40.0.100:53 -> 172.40.0.100:42862  RESPUESTA
+    Pregunta: epsilon.signed. DNSKEY  rcode=NOERROR
+    Respuesta   epsilon.signed.                  86400 DNSKEY 0101030d7e1f8e478147891d31b72f2bf373c20fe8240f83498789f764e503543bb145b9b304ec29998cf1e6ec7c35489ff9e67eac678375af2bf3f4366cbf8079be64bf
+    Respuesta   epsilon.signed.                  86400 DNSKEY 0100030d54424ecbd21d412b66ba98e725d94c510e7eb09c9a349db593aeab715993829e22573cd06a717211cc410d672e7a07de1bee4639d2b307025c282820b312e040
+    Respuesta   epsilon.signed.                  86400 RRSIG  00300d02000151806b3910cb6b1183cb605307657073696c6f6e067369676e656400558a6736a4018d8b718f888565d260ef38b27859f55a4de6d5d457bc576b2af9712023efb1d66b1ba48e3011ca7712bb72b5abc13cb73d1409300d763a160ac8
+    Respuesta   epsilon.signed.                  86400 RRSIG  00300d02000151806b3910cb6b1183cbddab07657073696c6f6e067369676e65640006ad02736da54ca3b3334df3ea6114d518807756e6be6ec3c32b374c8b5c164862c07d560e4cb62dd3316d7d7d9716714367e5e7f8c2e8bfefa4d6e8d62e0f17
+
+051 10:25:01.063158 172.40.0.100:45089 -> 172.40.0.100:53  CONSULTA
+    Pregunta: www.beta.signed. A
+
+052 10:25:01.066411 172.40.0.100:47569 -> 172.40.0.30:53  CONSULTA
+    Pregunta: www.beta.signed. A
+
+053 10:25:01.067862 172.40.0.30:53 -> 172.40.0.100:47569  RESPUESTA
+    Pregunta: www.beta.signed. A  rcode=NOERROR
+    Respuesta   www.beta.signed.                 86400 A      172.40.0.30
+    Respuesta   www.beta.signed.                 86400 RRSIG  00010d03000151806b3910ca6b1183ca974a0462657461067369676e65640084fa34986e2cce16f86a2e89ea94c32f1ffc358e94fef7b5e9f21941d2774f04f8af7321f6a62862c97b47cd2963b9a57011f367acb44d0c1a59311a96276ed4
+    Autoridad   beta.signed.                     86400 NS     ns.beta.signed.
+    Autoridad   beta.signed.                     86400 RRSIG  00020d02000151806b3910ca6b1183ca974a0462657461067369676e6564007f84985c6ee1201991a9b301fcaedd6529fbefc0e135ab533056c093c74017c88a81a5053f060bb056ef6d0dff8f5f8510fc24b3f3bc5963b708a6f04a90f066
+    Adicional   ns.beta.signed.                  86400 A      172.40.0.30
+    Adicional   ns.beta.signed.                  86400 RRSIG  00010d03000151806b3910ca6b1183ca974a0462657461067369676e656400807190bdd60de7f8403b9016afbdc58842016e166d8c704ec614d35c5af869385085f47465af1c144a0a407d1f67c42ef6df1048e09e4933dbfd6d0d3dbec26b
+
+054 10:25:01.069088 172.40.0.100:53 -> 172.40.0.100:45089  RESPUESTA
+    Pregunta: www.beta.signed. A  rcode=NOERROR
+    Respuesta   www.beta.signed.                 86400 A      172.40.0.30
+    Respuesta   www.beta.signed.                 86400 RRSIG  00010d03000151806b3910ca6b1183ca974a0462657461067369676e65640084fa34986e2cce16f86a2e89ea94c32f1ffc358e94fef7b5e9f21941d2774f04f8af7321f6a62862c97b47cd2963b9a57011f367acb44d0c1a59311a96276ed4
+
+055 10:25:01.304128 172.40.0.100:55656 -> 172.40.0.100:53  CONSULTA
+    Pregunta: www.delta.signed. A
+
+056 10:25:01.304474 172.40.0.100:51947 -> 172.40.0.21:53  CONSULTA
+    Pregunta: www.delta.signed. A
+
+057 10:25:01.305907 172.40.0.21:53 -> 172.40.0.100:51947  RESPUESTA
+    Pregunta: www.delta.signed. A  rcode=NOERROR
+    Respuesta   www.delta.signed.                86400 A      172.40.0.21
+    Respuesta   www.delta.signed.                86400 RRSIG  00010d03000151806b3910cb6b1183cbbf800564656c7461067369676e656400804160c6f2b157670b94800478318120456a5080ca3b013745c88de5de30b6cc5457bd1ec1edbde6e3a084d136731b465981c1809368234fe1ae34977b63778b
+    Autoridad   delta.signed.                    86400 NS     ns.delta.signed.
+    Autoridad   delta.signed.                    86400 RRSIG  00020d02000151806b3910cb6b1183cbbf800564656c7461067369676e6564008884f4284e0bb9aa14a336ed7a20da0ed3cfca345c4ac0bd0a98fdd4611353bc98a93d4eae3f9356c0db3068426404271ddc95272f249c4be7d8e4c1bd9a0080
+    Adicional   ns.delta.signed.                 86400 A      172.40.0.21
+    Adicional   ns.delta.signed.                 86400 RRSIG  00010d03000151806b3910cb6b1183cbbf800564656c7461067369676e656400e4e85b8416ec7b1cf896a9a0cfe14eda8a79983ed3ccbf0a57fcaa8455834058027535893f16abc295ba9a0cb98ee2bbed09190e6cf989e31ad60a61ad5cbd73
+
+058 10:25:01.306906 172.40.0.100:53 -> 172.40.0.100:55656  RESPUESTA
+    Pregunta: www.delta.signed. A  rcode=NOERROR
+    Respuesta   www.delta.signed.                86400 A      172.40.0.21
+    Respuesta   www.delta.signed.                86400 RRSIG  00010d03000151806b3910cb6b1183cbbf800564656c7461067369676e656400804160c6f2b157670b94800478318120456a5080ca3b013745c88de5de30b6cc5457bd1ec1edbde6e3a084d136731b465981c1809368234fe1ae34977b63778b
+
+059 10:25:01.540980 172.40.0.100:39946 -> 172.40.0.100:53  CONSULTA
+    Pregunta: www.epsilon.signed. A
+
+060 10:25:01.544126 172.40.0.100:39370 -> 172.40.0.22:53  CONSULTA
+    Pregunta: www.epsilon.signed. A
+
+061 10:25:01.545439 172.40.0.22:53 -> 172.40.0.100:39370  RESPUESTA
+    Pregunta: www.epsilon.signed. A  rcode=NOERROR
+    Respuesta   www.epsilon.signed.              86400 A      172.40.0.22
+    Respuesta   www.epsilon.signed.              86400 RRSIG  00010d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e656400012489492291ad15a3f07b69a67d68b810c2dbf75f42cb8aad8a3a0e8cf1d39103f12779997c90a8f1183a87c7c1bd9709aab9d395eb2960b74ed6791ef35366
+    Autoridad   epsilon.signed.                  86400 NS     ns.epsilon.signed.
+    Autoridad   epsilon.signed.                  86400 RRSIG  00020d02000151806b3910cb6b1183cbddab07657073696c6f6e067369676e6564004576e2d3b4a6a9787ee12de9df16e58ef8332a0ca002367add26a2d266f54b8fae175ae1def9b37608480a65520f0c1daa303e5499da44d6f0d82d43cbc3e17a
+    Adicional   ns.epsilon.signed.               86400 A      172.40.0.22
+    Adicional   ns.epsilon.signed.               86400 RRSIG  00010d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e656400e641a85cb7261e6a5f91ede0cb85f3f753b6dc24b4d04226b4e4e391dda5a706380f8b696e362a7b51eed4414ad3a429a0fb298576f3b6a1a366170e77c82146
+
+062 10:25:01.546701 172.40.0.100:53 -> 172.40.0.100:39946  RESPUESTA
+    Pregunta: www.epsilon.signed. A  rcode=NOERROR
+    Respuesta   www.epsilon.signed.              86400 A      172.40.0.22
+    Respuesta   www.epsilon.signed.              86400 RRSIG  00010d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e656400012489492291ad15a3f07b69a67d68b810c2dbf75f42cb8aad8a3a0e8cf1d39103f12779997c90a8f1183a87c7c1bd9709aab9d395eb2960b74ed6791ef35366
+
+063 10:25:01.779468 172.40.0.100:45622 -> 172.40.0.100:53  CONSULTA
+    Pregunta: www.gamma.signed. A
+
+064 10:25:01.782382 172.40.0.100:42725 -> 172.40.0.20:53  CONSULTA
+    Pregunta: www.gamma.signed. A
+
+065 10:25:01.784004 172.40.0.20:53 -> 172.40.0.100:42725  RESPUESTA
+    Pregunta: www.gamma.signed. A  rcode=NOERROR
+    Autoridad   gamma.signed.                    86400 NS     ns.gamma.signed.
+    Autoridad   UJMEHR5TUTGPPJK6L6G0VJEV49Q1G2VI.signed.   86400 NSEC3  0100000004a1b2c3d414323532d5f4411446b336178cb47cd1bc8ca69e6e000120
+    Autoridad   UJMEHR5TUTGPPJK6L6G0VJEV49Q1G2VI.signed.   86400 RRSIG  00320d02000151806b3910cc6b1183cc1d38067369676e65640056011e69eef06052c4bbc71dbc3b3fd4043e48d10cbfdb330c19337cfd0f91159c92839cd72db58d5f844cb20e2e0e4621cd2ed880792b9e063b2427a51cebd5
+    Adicional   ns.gamma.signed.                 86400 A      172.40.0.40
+
+066 10:25:01.784411 172.40.0.100:51791 -> 172.40.0.40:53  CONSULTA
+    Pregunta: www.gamma.signed. A
+
+067 10:25:01.786042 172.40.0.40:53 -> 172.40.0.100:51791  RESPUESTA
+    Pregunta: www.gamma.signed. A  rcode=NOERROR
+    Respuesta   www.gamma.signed.                86400 A      172.40.0.40
+    Autoridad   gamma.signed.                    86400 NS     ns.gamma.signed.
+    Adicional   ns.gamma.signed.                 86400 A      172.40.0.40
+
+068 10:25:01.786443 172.40.0.100:60543 -> 172.40.0.20:53  CONSULTA
+    Pregunta: gamma.signed. DS
+
+069 10:25:01.786736 172.40.0.20:53 -> 172.40.0.100:60543  RESPUESTA
+    Pregunta: gamma.signed. DS  rcode=NOERROR
+    Autoridad   signed.                          86400 SOA    ns.signed. admin.signed. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   signed.                          86400 RRSIG  00060d01000151806b3910cc6b1183cc1d38067369676e656400304e66075037892ead3f51bed841a5b182a54285559aa6b34f6a871ee310981971e4ee3b27137a742268fdbfbb29824a059aaea210a7a88c2ead3ae52b1f8f8b
+    Autoridad   UJMEHR5TUTGPPJK6L6G0VJEV49Q1G2VI.signed.   86400 NSEC3  0100000004a1b2c3d414323532d5f4411446b336178cb47cd1bc8ca69e6e000120
+    Autoridad   UJMEHR5TUTGPPJK6L6G0VJEV49Q1G2VI.signed.   86400 RRSIG  00320d02000151806b3910cc6b1183cc1d38067369676e65640056011e69eef06052c4bbc71dbc3b3fd4043e48d10cbfdb330c19337cfd0f91159c92839cd72db58d5f844cb20e2e0e4621cd2ed880792b9e063b2427a51cebd5
+
+070 10:25:01.788245 172.40.0.100:53 -> 172.40.0.100:45622  RESPUESTA
+    Pregunta: www.gamma.signed. A  rcode=NOERROR
+    Respuesta   www.gamma.signed.                86400 A      172.40.0.40
+
+071 10:25:02.021750 172.40.0.100:43089 -> 172.40.0.100:53  CONSULTA
+    Pregunta: www.zeta.signed. A
+
+072 10:25:02.022216 172.40.0.100:42729 -> 172.40.0.20:53  CONSULTA
+    Pregunta: www.zeta.signed. A
+
+073 10:25:02.023581 172.40.0.20:53 -> 172.40.0.100:42729  RESPUESTA
+    Pregunta: www.zeta.signed. A  rcode=NOERROR
+    Autoridad   zeta.signed.                     86400 NS     ns.zeta.signed.
+    Autoridad   6M0F5DS6FBAPBAHN84BTL3PQ6JNMSK0S.signed.   86400 NSEC3  0100000004a1b2c3d41440aec2f4528cc9f317f7586414cabefe9532b213000120
+    Autoridad   6M0F5DS6FBAPBAHN84BTL3PQ6JNMSK0S.signed.   86400 RRSIG  00320d02000151806b3910cc6b1183cc1d38067369676e6564001ad7cfa91a7c17898f9ea3e8c1671bbd3b14ae03a126ee04aaaf6f1c493283a0cdc026fb820d3fa66d4f21c5f033427db192e8a9ab55937f2e01d53eaba2ae69
+    Adicional   ns.zeta.signed.                  86400 A      172.40.0.23
+
+074 10:25:02.024046 172.40.0.100:57484 -> 172.40.0.23:53  CONSULTA
+    Pregunta: www.zeta.signed. A
+
+075 10:25:02.025388 172.40.0.23:53 -> 172.40.0.100:57484  RESPUESTA
+    Pregunta: www.zeta.signed. A  rcode=NOERROR
+    Respuesta   www.zeta.signed.                 86400 A      172.40.0.23
+    Autoridad   zeta.signed.                     86400 NS     ns.zeta.signed.
+    Adicional   ns.zeta.signed.                  86400 A      172.40.0.23
+
+076 10:25:02.025808 172.40.0.100:53876 -> 172.40.0.20:53  CONSULTA
+    Pregunta: zeta.signed. DS
+
+077 10:25:02.027050 172.40.0.20:53 -> 172.40.0.100:53876  RESPUESTA
+    Pregunta: zeta.signed. DS  rcode=NOERROR
+    Autoridad   signed.                          86400 SOA    ns.signed. admin.signed. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   signed.                          86400 RRSIG  00060d01000151806b3910cc6b1183cc1d38067369676e656400304e66075037892ead3f51bed841a5b182a54285559aa6b34f6a871ee310981971e4ee3b27137a742268fdbfbb29824a059aaea210a7a88c2ead3ae52b1f8f8b
+    Autoridad   6M0F5DS6FBAPBAHN84BTL3PQ6JNMSK0S.signed.   86400 NSEC3  0100000004a1b2c3d41440aec2f4528cc9f317f7586414cabefe9532b213000120
+    Autoridad   6M0F5DS6FBAPBAHN84BTL3PQ6JNMSK0S.signed.   86400 RRSIG  00320d02000151806b3910cc6b1183cc1d38067369676e6564001ad7cfa91a7c17898f9ea3e8c1671bbd3b14ae03a126ee04aaaf6f1c493283a0cdc026fb820d3fa66d4f21c5f033427db192e8a9ab55937f2e01d53eaba2ae69
+
+078 10:25:02.028573 172.40.0.100:53 -> 172.40.0.100:43089  RESPUESTA
+    Pregunta: www.zeta.signed. A  rcode=NOERROR
+    Respuesta   www.zeta.signed.                 86400 A      172.40.0.23
+
+079 10:25:02.260548 172.40.0.100:35569 -> 172.40.0.100:53  CONSULTA
+    Pregunta: www.alpha.unsigned. A
+
+080 10:25:02.263072 172.40.0.100:45295 -> 172.40.0.10:53  CONSULTA
+    Pregunta: www.alpha.unsigned. A
+
+081 10:25:02.263129 172.40.0.100:58415 -> 172.40.0.10:53  CONSULTA
+    Pregunta: . NS
+
+082 10:25:02.263329 172.40.0.10:53 -> 172.40.0.100:45295  RESPUESTA
+    Pregunta: www.alpha.unsigned. A  rcode=NOERROR
+    Autoridad   unsigned.                        86400 NS     ns.unsigned.
+    Autoridad   R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   86400 NSEC3  0100000004a1b2c3d414db3aaa32719f8db67a745838c1477b554b4383a6000120
+    Autoridad   R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   86400 RRSIG  00320d01000151806b3910cc6b1183cc095b00ab4152ed87a0318c0e9845b6ad7ba022d6b6b714fa03a46bd5fcf55b21e268ee4a3013d998d8b29201c00310aef6fd35a96965bd7ec48928c14dbcec9fecf995
+    Adicional   ns.unsigned.                     86400 A      172.40.0.50
+
+083 10:25:02.263776 172.40.0.100:46390 -> 172.40.0.50:53  CONSULTA
+    Pregunta: www.alpha.unsigned. A
+
+084 10:25:02.264599 172.40.0.10:53 -> 172.40.0.100:58415  RESPUESTA
+    Pregunta: . NS  rcode=NOERROR
+    Respuesta   .                                86400 NS     ns.root.
+    Respuesta   .                                86400 RRSIG  00020d00000151806b3910cc6b1183cc095b00b34b40ed872b561f0cdbfd36a8af839589f7e6274815ee29be1e3bda4cac76186c1c0ac1cdd2d47f187181feb63089ede37de440821b25463451427b45e701db
+
+085 10:25:02.265750 172.40.0.50:53 -> 172.40.0.100:46390  RESPUESTA
+    Pregunta: www.alpha.unsigned. A  rcode=NOERROR
+    Autoridad   alpha.unsigned.                  86400 NS     ns.alpha.unsigned.
+    Adicional   ns.alpha.unsigned.               86400 A      172.40.0.51
+
+086 10:25:02.266010 172.40.0.100:57301 -> 172.40.0.51:53  CONSULTA
+    Pregunta: www.alpha.unsigned. A
+
+087 10:25:02.267409 172.40.0.51:53 -> 172.40.0.100:57301  RESPUESTA
+    Pregunta: www.alpha.unsigned. A  rcode=NOERROR
+    Respuesta   www.alpha.unsigned.              86400 A      172.40.0.51
+    Autoridad   alpha.unsigned.                  86400 NS     ns.alpha.unsigned.
+    Adicional   ns.alpha.unsigned.               86400 A      172.40.0.51
+
+088 10:25:02.267656 172.40.0.100:53 -> 172.40.0.100:35569  RESPUESTA
+    Pregunta: www.alpha.unsigned. A  rcode=NOERROR
+    Respuesta   www.alpha.unsigned.              86400 A      172.40.0.51
+
+089 10:25:02.502079 172.40.0.100:57637 -> 172.40.0.100:53  CONSULTA
+    Pregunta: www.expired.test. A
+
+090 10:25:02.504540 172.40.0.100:50547 -> 172.40.0.60:53  CONSULTA
+    Pregunta: www.expired.test. A
+
+091 10:25:02.505925 172.40.0.60:53 -> 172.40.0.100:50547  RESPUESTA
+    Pregunta: www.expired.test. A  rcode=NOERROR
+    Autoridad   expired.test.                    86400 NS     ns.expired.test.
+    Autoridad   expired.test.                    86400 DS     e2ab0d0272eea8b90a62e1b785c4d514683fb7fc5a612c57fe31d7973e91cf0310829903
+    Autoridad   expired.test.                    86400 RRSIG  002b0d02000151806b3910cc6b1183cc1fc2047465737400abd4d9f8919b36b4e57bd95e5662891669219d2d92366fa1b3f6b98e7682cd09e2201a47485dade97b20b21fe0438a170b2008e874bfcca53da0f07d5a98d0be
+    Adicional   ns.expired.test.                 86400 A      172.40.0.61
+
+092 10:25:02.506381 172.40.0.100:42834 -> 172.40.0.61:53  CONSULTA
+    Pregunta: www.expired.test. A
+
+093 10:25:02.506618 172.40.0.61:53 -> 172.40.0.100:42834  RESPUESTA
+    Pregunta: www.expired.test. A  rcode=NOERROR
+    Respuesta   www.expired.test.                86400 A      172.40.0.61
+    Respuesta   www.expired.test.                86400 RRSIG  00010d03000151805e0d32805e0be100aaa40765787069726564047465737400ad28bf810cc49fd7737d504e06256d7714d3c660bdf8c92b4b542070f77634b7f4f23e4b7477282682b0cc4c1459acaf815cfa0f77c2dccfe6dc02f72f069b8c
+    Autoridad   expired.test.                    86400 NS     ns.expired.test.
+    Autoridad   expired.test.                    86400 RRSIG  00020d02000151805e0d32805e0be100aaa40765787069726564047465737400a7013338623f5f1eafd6d8a18c87bcc64f7fac2224655dbc614aea9c1d8dbd06f41630c810ff0ca11f47b0a3ad0f66e4f32f7705a4315c0915f45a5dcf5352df
+    Adicional   ns.expired.test.                 86400 A      172.40.0.61
+    Adicional   ns.expired.test.                 86400 RRSIG  00010d03000151805e0d32805e0be100aaa40765787069726564047465737400dc5b9a8355ace08215725087c64d1d2147734991aa32c81b7fbf29c003597c7b15684f84c858bc0acbf10343e845a6db4facc4a8cf5477d74094cefad2369642
+
+094 10:25:02.507047 172.40.0.100:52396 -> 172.40.0.61:53  CONSULTA
+    Pregunta: expired.test. DNSKEY
+
+095 10:25:02.508397 172.40.0.61:53 -> 172.40.0.100:52396  RESPUESTA
+    Pregunta: expired.test. DNSKEY  rcode=NOERROR
+    Respuesta   expired.test.                    86400 DNSKEY 0101030d7581994bae4c980866ee96bd8179eb1b94968e7bd36121cb999498d328da7accc7b76b7fa87c7bea3ccc7dea1f51014e215a7fe4b89462983fb6a8af94bbc46a
+    Respuesta   expired.test.                    86400 DNSKEY 0100030d981359b9e975be031b79a5767f6b4bb6662dd7b54ad7811b003f0c38368a2c7155281359c97a7dae5988ba482d97c8c58d23146cc01a736f685b8150c6f3c864
+    Respuesta   expired.test.                    86400 RRSIG  00300d02000151805e0d32805e0be100aaa407657870697265640474657374005ea80cdf96cb390388fdf73b5435ff9756cc9e39ac34a95d0b5088b3905cf311a2962e349a977a640120c6555b871f78b2697ca5f2b560303fa4298033de3117
+    Respuesta   expired.test.                    86400 RRSIG  00300d02000151805e0d32805e0be100e2ab0765787069726564047465737400ae37afe1ab75569f7493d32a060d791d56a46223a7448d10a5c2a74bb565df5cc07195d34fb4d62598f9fa30f5aca43f708a6da0f730a2aeca0fa6dddf32ff74
+
+096 10:25:02.509644 172.40.0.100:42246 -> 172.40.0.10:53  CONSULTA
+    Pregunta: ns.expired.test. AAAA
+
+097 10:25:02.509802 172.40.0.100:45697 -> 172.40.0.10:53  CONSULTA
+    Pregunta: . NS
+
+098 10:25:02.509854 172.40.0.100:53 -> 172.40.0.100:57637  RESPUESTA
+    Pregunta: www.expired.test. A  rcode=SERVFAIL
+
+099 10:25:02.511147 172.40.0.10:53 -> 172.40.0.100:45697  RESPUESTA
+    Pregunta: . NS  rcode=NOERROR
+    Respuesta   .                                86400 NS     ns.root.
+    Respuesta   .                                86400 RRSIG  00020d00000151806b3910cc6b1183cc095b00b34b40ed872b561f0cdbfd36a8af839589f7e6274815ee29be1e3bda4cac76186c1c0ac1cdd2d47f187181feb63089ede37de440821b25463451427b45e701db
+
+100 10:25:02.511255 172.40.0.10:53 -> 172.40.0.100:42246  RESPUESTA
+    Pregunta: ns.expired.test. AAAA  rcode=NOERROR
+    Autoridad   test.                            86400 NS     ns.test.
+    Autoridad   test.                            86400 DS     976c0d024d82940c4dfbc4bcbc69bf344ef09331736d2061859348316f53b690f5bde920
+    Autoridad   test.                            86400 RRSIG  002b0d01000151806b3910cc6b1183cc095b00b892349810b16dfd6811a133f2a3b404a69acdddb63d31aff63983cc91cbb2409172ad242916b4690c59bea49de6bb4ee6aea4ad5665db99cc36b21da01f31bf
+    Adicional   ns.test.                         86400 A      172.40.0.60
+
+101 10:25:02.511563 172.40.0.100:38368 -> 172.40.0.60:53  CONSULTA
+    Pregunta: ns.expired.test. AAAA
+
+102 10:25:02.513312 172.40.0.60:53 -> 172.40.0.100:38368  RESPUESTA
+    Pregunta: ns.expired.test. AAAA  rcode=NOERROR
+    Autoridad   expired.test.                    86400 NS     ns.expired.test.
+    Autoridad   expired.test.                    86400 DS     e2ab0d0272eea8b90a62e1b785c4d514683fb7fc5a612c57fe31d7973e91cf0310829903
+    Autoridad   expired.test.                    86400 RRSIG  002b0d02000151806b3910cc6b1183cc1fc2047465737400abd4d9f8919b36b4e57bd95e5662891669219d2d92366fa1b3f6b98e7682cd09e2201a47485dade97b20b21fe0438a170b2008e874bfcca53da0f07d5a98d0be
+    Adicional   ns.expired.test.                 86400 A      172.40.0.61
+
+103 10:25:02.513593 172.40.0.100:34824 -> 172.40.0.61:53  CONSULTA
+    Pregunta: ns.expired.test. AAAA
+
+104 10:25:02.514928 172.40.0.61:53 -> 172.40.0.100:34824  RESPUESTA
+    Pregunta: ns.expired.test. AAAA  rcode=NOERROR
+    Autoridad   expired.test.                    86400 SOA    ns.expired.test. admin.expired.test. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   expired.test.                    86400 RRSIG  00060d02000151805e0d32805e0be100aaa4076578706972656404746573740004b00363c350b0f61a499ff2a8b12201e82a1ecb45428a39a1c07399fd8efaa3a08a5d804414321b78bfaab5bfbaa50af705e629d1dcc25d8ee1a8fdc60be286
+    Autoridad   ETQNVNN7F4DABT70B1SL622LU27NR2LV.expired.test.   86400 NSEC3  0100000004d4e5f6a11484f88bff6b119c148a9b4f1acede34d9cc8136800006400000000002
+    Autoridad   ETQNVNN7F4DABT70B1SL622LU27NR2LV.expired.test.   86400 RRSIG  00320d03000151805e0d32805e0be100aaa407657870697265640474657374000857e557b95dda4868774b2453340d8d02c06ecb66aa483bc4f9faac75d46a2f5cbfa888c9331aa5bd4c7d5fc253b5b879d75961af83b73c77c306386756bf2f
+
+105 10:25:02.744369 172.40.0.100:49864 -> 172.40.0.100:53  CONSULTA
+    Pregunta: www.badalg.test. A
+
+106 10:25:02.744699 172.40.0.100:56392 -> 172.40.0.60:53  CONSULTA
+    Pregunta: www.badalg.test. A
+
+107 10:25:02.746074 172.40.0.60:53 -> 172.40.0.100:56392  RESPUESTA
+    Pregunta: www.badalg.test. A  rcode=NOERROR
+    Autoridad   badalg.test.                     86400 NS     ns.badalg.test.
+    Autoridad   badalg.test.                     86400 DS     69fe0502ccc0e9b0e8d01ee5d8606fffa029e95036692437c50e2f61731154c733e7d5c1
+    Autoridad   badalg.test.                     86400 RRSIG  002b0d02000151806b3910cc6b1183cc1fc2047465737400870862381cc5260fc69348cb4cba041d29bf12b8718f6f141703141c58c1fcdb9c5fc774d4ee97a52d05b0ec8160422baf6a02f699a07ca0bfb1e06bd545f1fd
+    Adicional   ns.badalg.test.                  86400 A      172.40.0.62
+
+108 10:25:02.746598 172.40.0.100:48669 -> 172.40.0.62:53  CONSULTA
+    Pregunta: www.badalg.test. A
+
+109 10:25:02.747885 172.40.0.62:53 -> 172.40.0.100:48669  RESPUESTA
+    Pregunta: www.badalg.test. A  rcode=NOERROR
+    Respuesta   www.badalg.test.                 86400 A      172.40.0.62
+    Respuesta   www.badalg.test.                 86400 RRSIG  00010503000151806b3910cb6b1183cbfe2506626164616c670474657374004c0c266f4967c46d8398e56b56a4f0671353cd48149f594a80922b81a0c2ff4f1c5ee13a36988f22c0fe9886dce63d24cc7abb77ca58066437b02c6edc8ad69e1b2730d68183bbe0ad82c8c7ee9240a84baee63920a5d01b89ad413bfc5d408178787a21af4fd817411485ab57efe4fb889d7024f2ffea643342f0a59d0b97e057de4b3c17307900f94b462d8cc1ca40016a78caf7af5413cd2973a93cf0917387fe0671ad7b75dffdbe359dd207e621ea90280fb3254b9cbd4f228949e36178dbd5007612fe616e71e05e73c8e307abbf2f903bd6324d57a77efe8c4f4a2b022fb548ed03c3679aefc40c92550b4ca08f6f0ab81bb17f9306bd7f6af11c76ba
+    Autoridad   badalg.test.                     86400 NS     ns.badalg.test.
+    Autoridad   badalg.test.                     86400 RRSIG  00020502000151806b3910cb6b1183cbfe2506626164616c6704746573740090bbaa28944c117596ca317afbd727429e336be44dd316e91a17635d3cfbdeb3cd68a689b72d30ec292de18a6cdadc47471428c553a6b231936581aa43181a0c9c76f3002851d894a64521a87c0a1ff96706529e544ca81b6995b40d880596c590860077a1138ff618bef08160dd39473deb013c93bd1cebe3bfd57ecfde1370e4eb203e2ce36efd7b42a1ea375534b9c80695539beaecabea4c2a6e64ecc764b34acea7440b934bf64998c08703dc672d205199f89aac5d9163ff6479cfe01fa6d6f9856d738ab25139e5090300d1be391f191caffaec00c34fc4d8d362beb02f00b41770ae4e0c242660696d376ddc91f08e1c6bbea9c35e31c717e428a783
+    Adicional   ns.badalg.test.                  86400 A      172.40.0.62
+    Adicional   ns.badalg.test.                  86400 RRSIG  00010503000151806b3910cb6b1183cbfe2506626164616c67047465737400b6750deb02ad2f82c26fdce1019ea3fe0bdb883a12c870e344b66f733a8482baaf40d3efa338b6a65e0a3050ab1e2ae91a32c4bd68808db0175bdbfceb8372d8459e1cc39413539954d03b3a1e283ed93dd9e3b42c144c4b1a53896e5d6342fe4b758bb5f026c8cb99a7a2cf1fb8ebe6090a3592841da33b0b0b3f0ce99303bb500566bd51eec26beb6e1bd040b3b2b5979ce98ac5955b8afff3b0fb84c179a47ae404dab7e71f6aa5de645655ade4d72d5ce02962d6d7ed8eee2458d5d788ddd2291709c211451d92d4f8475c31c23fb3b7b7d67466939c8110b1e23b7d7621e08819ee8735d6d5ceb3a5241ff258dcb42c40603d42a508ed661093293cf234
+
+110 10:25:02.748295 172.40.0.100:35863 -> 172.40.0.62:53  CONSULTA
+    Pregunta: badalg.test. DNSKEY
+
+111 10:25:02.749828 172.40.0.62:53 -> 172.40.0.100:35863  RESPUESTA
+    Pregunta: badalg.test. DNSKEY  rcode=NOERROR
+    Respuesta   badalg.test.                     86400 DNSKEY 0100030503010001eb0d5145122a02661969e12c0af26bb8e2ce9445c2707405104fceaf0082b089454cc2c943a1e130e7eda77acaf7bf333186916ca25d3670bde30e486ac3c24aa0796482f74e00166718bcd24bd3c605f0afb03492c83d3f2dc04a767a4ea01c08441905a9737eb6c8f8533ba4d9e6a8391c48e1974fe2620da7171ed167107cd4b38423e1ac212a527f68906779b9d179e03dee9c5282ed2db79102780d55bc2781d46706376148678bdecdf86a12b3b0e4e0ca9c02edf83c35cc4979817b693badba6719ca2ac7c7362b957991ab7c2b214fc6a3f4320d6f7b971a00b6173a659d13004163d7b17af3efc5cf4f08be78b7bf4dd9440588e73126f645af8815
+    Respuesta   badalg.test.                     86400 DNSKEY 0101030503010001d314ff8e4fc5fae0ea7782f22db958c4eefabba6403282efd0441531e11db973ed27ebaf0bf06ca8135bfdd35caf5af830da54f338ff68c0b07d4734a75c70671d8a4c5b40aceef359a7b6c23d8b187273f895885033c335ed0524250be0185ed612067d83be027187bb22628ac5c1fe57232d0b467915941da46a00ba55b390e1b2c2a9ecea6cda43d1bc4044729f17c1003ad9d00626c18f506bf488d9ffe8b6ba78ed54b5567dd1f61dd68f1fd557644efd0113c9247e87556c1a5c41c096dcf2d7caf98977ea46d18372708d376c43c40a6b5cebe3a10b43f5c1b77f625d5be738434e0026fd47baa288d21ced34b1e1ebd7e9198223181bb797fc939597
+    Respuesta   badalg.test.                     86400 RRSIG  00300502000151806b3910cb6b1183cb69fe06626164616c6704746573740071603c28d1eaa685ee1d7862be5d52e745c1a0176d28e4fa7edc04132b9739657d05882a3811d6808a2476ec9c81f44a7b0c2292d6e8ab2252804179dfbe054ad69e3177048837725b1702661438ddcaa44fd880ae59e6be7c353829d9be5c5b677157721657bb48a3edd928c32603c0d0c672876d253a3bce62618beb38be7d5b84d3326cd3cf9c522c1e47c0a8b255751109b1a4a6b75adbb411fd5d843c4707fdf6a8b454ad3e8b0180c716462820c8bf03e184a81aac23038a9cf0c5aa5b6812ad6e04141befecc5f7d9d6515e9e8540f0970facae9c1b7964b5a281b2af362a8d93cb17a023ea48959bbde4fe1b179537d9ebbf89d771a536e09183b0d0
+    Respuesta   badalg.test.                     86400 RRSIG  00300502000151806b3910cb6b1183cbfe2506626164616c67047465737400437f0e7f472e7ca835a2b563c9b7017ca1f458aa19a9147eef6cb36013509b887e1dfd90e1af82c677434d4469bbba64fbaaf70bf4c1316821cc66bbd30d9650997f7c91600140ac1a29ac1736482c35c09f410dea6f9345c91b6c67eb756facd493f91828dbf479eff9bbce28924e0c5142e7c028c6851f67d208a6fc58b2742a6a8e91e9ec007473468c9612a265b61d74d59cc8100f01828032aff1a653543512d4d120cdf558551919cc3b7350cab611a052df07bbd95b84e8e3fcaf051da52df7acaa88e04c35baa21d3965c6ca84e48c17226529e59a3773a79c74ec378653e09ed235d7ceacde6796d8602be320b3a491295d3fd76d5c8df7a727fd5a
+
+112 10:25:02.751543 172.40.0.100:53 -> 172.40.0.100:49864  RESPUESTA
+    Pregunta: www.badalg.test. A  rcode=NOERROR
+    Respuesta   www.badalg.test.                 86400 A      172.40.0.62
+    Respuesta   www.badalg.test.                 86400 RRSIG  00010503000151806b3910cb6b1183cbfe2506626164616c670474657374004c0c266f4967c46d8398e56b56a4f0671353cd48149f594a80922b81a0c2ff4f1c5ee13a36988f22c0fe9886dce63d24cc7abb77ca58066437b02c6edc8ad69e1b2730d68183bbe0ad82c8c7ee9240a84baee63920a5d01b89ad413bfc5d408178787a21af4fd817411485ab57efe4fb889d7024f2ffea643342f0a59d0b97e057de4b3c17307900f94b462d8cc1ca40016a78caf7af5413cd2973a93cf0917387fe0671ad7b75dffdbe359dd207e621ea90280fb3254b9cbd4f228949e36178dbd5007612fe616e71e05e73c8e307abbf2f903bd6324d57a77efe8c4f4a2b022fb548ed03c3679aefc40c92550b4ca08f6f0ab81bb17f9306bd7f6af11c76ba
+
+113 10:25:02.983791 172.40.0.100:49709 -> 172.40.0.100:53  CONSULTA
+    Pregunta: www.nodds.test. A
+
+114 10:25:02.984172 172.40.0.100:39808 -> 172.40.0.60:53  CONSULTA
+    Pregunta: www.nodds.test. A
+
+115 10:25:02.985570 172.40.0.60:53 -> 172.40.0.100:39808  RESPUESTA
+    Pregunta: www.nodds.test. A  rcode=NOERROR
+    Autoridad   nodds.test.                      86400 NS     ns.nodds.test.
+    Autoridad   TQI26NVD4GP7IJVEAHGBSPK8MFFAB8ET.test.   86400 NSEC3  0100000004c3d4e5f614005572f219b33469a4c39c430e7d7b2c046f6bf9000120
+    Autoridad   TQI26NVD4GP7IJVEAHGBSPK8MFFAB8ET.test.   86400 RRSIG  00320d02000151806b3910cc6b1183cc1fc20474657374004e5ed4a3fff5e99afc8d99bb34476b3360df50917ae7bc6592c7cf587682e97825cec163137ffb080e3aa092b8b0f1c7bb86469576759c4abe1f6e533c1f6366
+    Adicional   ns.nodds.test.                   86400 A      172.40.0.63
+
+116 10:25:02.985966 172.40.0.100:54396 -> 172.40.0.63:53  CONSULTA
+    Pregunta: www.nodds.test. A
+
+117 10:25:02.987335 172.40.0.63:53 -> 172.40.0.100:54396  RESPUESTA
+    Pregunta: www.nodds.test. A  rcode=NOERROR
+    Respuesta   www.nodds.test.                  86400 A      172.40.0.63
+    Respuesta   www.nodds.test.                  86400 RRSIG  00010d03000151806b3910cb6b1183cb56bf056e6f646473047465737400bcb4cafb97ab665647abdf3218f1abfae0534b1feb62abac333c6906e6f12b0300d4044e6a85d634a509f09e33b4150748909366180f0c44dd7a073977d7cfc2
+    Autoridad   nodds.test.                      86400 NS     ns.nodds.test.
+    Autoridad   nodds.test.                      86400 RRSIG  00020d02000151806b3910cb6b1183cb56bf056e6f646473047465737400c8cdfdf6a4e3b2feee57e44f92eb320f2fc45d80b5043ed3c9941410de1682338e8edd1f4a4df5ccfe56121f11447c71027cbe6166f6e42b918d7c67146290cc
+    Adicional   ns.nodds.test.                   86400 A      172.40.0.63
+    Adicional   ns.nodds.test.                   86400 RRSIG  00010d03000151806b3910cb6b1183cb56bf056e6f646473047465737400ab26ba0ada5bb29377f24481bb10816db9d7e29740d4783a0696e9fa6e95f17b31149b37b5b6ccf2117c6cba66b927987246b45355fd10c200b62c9fe21d407a
+
+118 10:25:02.987703 172.40.0.100:33765 -> 172.40.0.63:53  CONSULTA
+    Pregunta: nodds.test. DNSKEY
+
+119 10:25:02.989026 172.40.0.63:53 -> 172.40.0.100:33765  RESPUESTA
+    Pregunta: nodds.test. DNSKEY  rcode=NOERROR
+    Respuesta   nodds.test.                      86400 DNSKEY 0101030d19a320368cc946848742a44f4525cbbf7cfb2f4aa07c4d85590abc578f3a37cd7a083242e01182cca6ccc686a222a2e1bb7927728fac729f2997359a7fc24b9c
+    Respuesta   nodds.test.                      86400 DNSKEY 0100030d71727329df8499d08f14fdd862bb0099ff5cd258934f81553a71326ed1e3be9e9b3087add2d6565bcde32f874aababa30a8eb362a7c4c6b7eaadb32e0cef09bf
+    Respuesta   nodds.test.                      86400 RRSIG  00300d02000151806b3910cb6b1183cb56bf056e6f646473047465737400e96a6fd41d1aa4d1f7f10e57b621a744349b1046c197cfe9d5db5d1251af196c71c6974302dffe93289fa4cc9a8a516b936475f8dd31df9176c89c34a9ded38d
+    Respuesta   nodds.test.                      86400 RRSIG  00300d02000151806b3910cb6b1183cb95a6056e6f6464730474657374001f3d6117c675a98f872abd261bf2a375f024e9a2b157534b2c83c2b234c223c662dee934eb11710d95be48e05f4a05e05f32f61a5ba2e70c9701fb9b295e9ae0
+
+120 10:25:02.989430 172.40.0.100:47929 -> 172.40.0.60:53  CONSULTA
+    Pregunta: nodds.test. DS
+
+121 10:25:02.990905 172.40.0.60:53 -> 172.40.0.100:47929  RESPUESTA
+    Pregunta: nodds.test. DS  rcode=NOERROR
+    Autoridad   test.                            86400 SOA    ns.test. admin.test. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   test.                            86400 RRSIG  00060d01000151806b3910cc6b1183cc1fc20474657374003ef837fffacf85c409c038d6886c1c3cc3f5674bbb06b81abc00ce55a3e851b5a600404fa07b3300ee9d2e7a74186f4f4d75c0cb95e38132be40f78b626c1dcb
+    Autoridad   TQI26NVD4GP7IJVEAHGBSPK8MFFAB8ET.test.   86400 NSEC3  0100000004c3d4e5f614005572f219b33469a4c39c430e7d7b2c046f6bf9000120
+    Autoridad   TQI26NVD4GP7IJVEAHGBSPK8MFFAB8ET.test.   86400 RRSIG  00320d02000151806b3910cc6b1183cc1fc20474657374004e5ed4a3fff5e99afc8d99bb34476b3360df50917ae7bc6592c7cf587682e97825cec163137ffb080e3aa092b8b0f1c7bb86469576759c4abe1f6e533c1f6366
+
+122 10:25:02.992638 172.40.0.100:53 -> 172.40.0.100:49709  RESPUESTA
+    Pregunta: www.nodds.test. A  rcode=NOERROR
+    Respuesta   www.nodds.test.                  86400 A      172.40.0.63
+    Respuesta   www.nodds.test.                  86400 RRSIG  00010d03000151806b3910cb6b1183cb56bf056e6f646473047465737400bcb4cafb97ab665647abdf3218f1abfae0534b1feb62abac333c6906e6f12b0300d4044e6a85d634a509f09e33b4150748909366180f0c44dd7a073977d7cfc2
+
+123 10:25:03.226974 172.40.0.100:40212 -> 172.40.0.100:53  CONSULTA
+    Pregunta: noexiste.delta.signed. A
+
+124 10:25:03.227288 172.40.0.100:47953 -> 172.40.0.21:53  CONSULTA
+    Pregunta: noexiste.delta.signed. A
+
+125 10:25:03.228703 172.40.0.21:53 -> 172.40.0.100:47953  RESPUESTA
+    Pregunta: noexiste.delta.signed. A  rcode=NXDOMAIN
+    Autoridad   delta.signed.                    86400 SOA    ns.delta.signed. admin.delta.signed. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   delta.signed.                    86400 RRSIG  00060d02000151806b3910cb6b1183cbbf800564656c7461067369676e656400e25560da85cc3f39a3e0f1f5f46b7552a5bd7249d13a2dace854d27a89bd1e96d0db01ea0b68c9576ec40005bffc927d2528afbe9544d1e05bc2204c1a227402
+    Autoridad   delta.signed.                    86400 NSEC   036170690564656c7461067369676e656400000722000000000380
+    Autoridad   delta.signed.                    86400 RRSIG  002f0d02000151806b3910cb6b1183cbbf800564656c7461067369676e656400f4f9fd4aa8ca82298b4de50bb5b5b3b822a089a19af589d905d39954b0ec35883bacc9cc684cbda3042c0853766c3d1f1f6d3bac28833c4e0c862a1b061ca713
+    Autoridad   mail.delta.signed.               86400 NSEC   026e730564656c7461067369676e6564000006400000000003
+    Autoridad   mail.delta.signed.               86400 RRSIG  002f0d03000151806b3910cb6b1183cbbf800564656c7461067369676e65640042ad47466a48ffaaf1de200ab55a5763f8d1a0383fb770b93e965bebc64aaab1292fbcec5d7f100c3f8c4c04feab2854487e54dc49375a7e89a2428413e15351
+
+126 10:25:03.230765 172.40.0.100:53 -> 172.40.0.100:40212  RESPUESTA
+    Pregunta: noexiste.delta.signed. A  rcode=NXDOMAIN
+    Autoridad   mail.delta.signed.               10800 RRSIG  002f0d03000151806b3910cb6b1183cbbf800564656c7461067369676e65640042ad47466a48ffaaf1de200ab55a5763f8d1a0383fb770b93e965bebc64aaab1292fbcec5d7f100c3f8c4c04feab2854487e54dc49375a7e89a2428413e15351
+    Autoridad   mail.delta.signed.               10800 NSEC   026e730564656c7461067369676e6564000006400000000003
+    Autoridad   delta.signed.                    10800 SOA    ns.delta.signed. admin.delta.signed. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   delta.signed.                    10800 RRSIG  00060d02000151806b3910cb6b1183cbbf800564656c7461067369676e656400e25560da85cc3f39a3e0f1f5f46b7552a5bd7249d13a2dace854d27a89bd1e96d0db01ea0b68c9576ec40005bffc927d2528afbe9544d1e05bc2204c1a227402
+    Autoridad   delta.signed.                    10800 RRSIG  002f0d02000151806b3910cb6b1183cbbf800564656c7461067369676e656400f4f9fd4aa8ca82298b4de50bb5b5b3b822a089a19af589d905d39954b0ec35883bacc9cc684cbda3042c0853766c3d1f1f6d3bac28833c4e0c862a1b061ca713
+    Autoridad   delta.signed.                    10800 NSEC   036170690564656c7461067369676e656400000722000000000380
+
+127 10:25:03.462817 172.40.0.100:33850 -> 172.40.0.100:53  CONSULTA
+    Pregunta: noexiste.epsilon.signed. A
+
+128 10:25:03.463193 172.40.0.100:50842 -> 172.40.0.22:53  CONSULTA
+    Pregunta: noexiste.epsilon.signed. A
+
+129 10:25:03.464612 172.40.0.22:53 -> 172.40.0.100:50842  RESPUESTA
+    Pregunta: noexiste.epsilon.signed. A  rcode=NXDOMAIN
+    Autoridad   epsilon.signed.                  86400 SOA    ns.epsilon.signed. admin.epsilon.signed. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   epsilon.signed.                  86400 RRSIG  00060d02000151806b3910cb6b1183cbddab07657073696c6f6e067369676e6564009caacf1abde7ad5806380df70d355bee0988031c5a592f11e8b5ade5dcb1bb6f03b26dc5bba764cd13b6e790ddd8d0b8cd4f24a37800fbe108b6c6c7b5445983
+    Autoridad   G25K27HFV852BR49MCV2M3RM8U1VI4OM.epsilon.signed.   86400 NSEC3  0100000004b2c3d4e514d524a631e395989526392cd888f0fccc74416c61000722000000000290
+    Autoridad   G25K27HFV852BR49MCV2M3RM8U1VI4OM.epsilon.signed.   86400 RRSIG  00320d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e65640045f859228cb73ceee6030d5003c89629acbf62279645cbfa0a5ef7fd20d668b1e5db0301b721c0e2bcc5a631e573b21b348e29a47fb9cbebef7d8e6163b6bddb
+    Autoridad   QKIACCF3IMC9A9HP5JC8HS7SPHQ42R31.epsilon.signed.   86400 NSEC3  0100000004b2c3d4e5142bd57037995502c87c39d4f68ab2669ff1c04d0d0006400000000002
+    Autoridad   QKIACCF3IMC9A9HP5JC8HS7SPHQ42R31.epsilon.signed.   86400 RRSIG  00320d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e656400cba02fd86ea7c3412ec56edbad0cd409209bd91c04a8d88ff5d748c1bc179598dec5354cad462dc57938449e6d17cfa03f12c9087e8a06bcd1626367089dbf2c
+
+130 10:25:03.467111 172.40.0.100:53 -> 172.40.0.100:33850  RESPUESTA
+    Pregunta: noexiste.epsilon.signed. A  rcode=NXDOMAIN
+    Autoridad   epsilon.signed.                  10800 SOA    ns.epsilon.signed. admin.epsilon.signed. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   epsilon.signed.                  10800 RRSIG  00060d02000151806b3910cb6b1183cbddab07657073696c6f6e067369676e6564009caacf1abde7ad5806380df70d355bee0988031c5a592f11e8b5ade5dcb1bb6f03b26dc5bba764cd13b6e790ddd8d0b8cd4f24a37800fbe108b6c6c7b5445983
+    Autoridad   G25K27HFV852BR49MCV2M3RM8U1VI4OM.epsilon.signed.   10800 RRSIG  00320d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e65640045f859228cb73ceee6030d5003c89629acbf62279645cbfa0a5ef7fd20d668b1e5db0301b721c0e2bcc5a631e573b21b348e29a47fb9cbebef7d8e6163b6bddb
+    Autoridad   G25K27HFV852BR49MCV2M3RM8U1VI4OM.epsilon.signed.   10800 NSEC3  0100000004b2c3d4e514d524a631e395989526392cd888f0fccc74416c61000722000000000290
+    Autoridad   QKIACCF3IMC9A9HP5JC8HS7SPHQ42R31.epsilon.signed.   10800 RRSIG  00320d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e656400cba02fd86ea7c3412ec56edbad0cd409209bd91c04a8d88ff5d748c1bc179598dec5354cad462dc57938449e6d17cfa03f12c9087e8a06bcd1626367089dbf2c
+    Autoridad   QKIACCF3IMC9A9HP5JC8HS7SPHQ42R31.epsilon.signed.   10800 NSEC3  0100000004b2c3d4e5142bd57037995502c87c39d4f68ab2669ff1c04d0d0006400000000002
+
+131 10:25:03.699861 172.40.0.101:51387 -> 172.40.0.101:53  CONSULTA
+    Pregunta: . DNSKEY
+
+132 10:25:03.702547 172.40.0.101:38800 -> 172.40.0.10:53  CONSULTA
+    Pregunta: . DNSKEY
+
+133 10:25:03.702650 172.40.0.101:37169 -> 172.40.0.10:53  CONSULTA
+    Pregunta: . NS
+
+134 10:25:03.702821 172.40.0.10:53 -> 172.40.0.101:38800  RESPUESTA
+    Pregunta: . DNSKEY  rcode=NOERROR
+    Respuesta   .                                86400 DNSKEY 0100030d1c5425e57bb7ab48137fde82f23ac6ba9fff32ab0d3ed6e081b0c867c3c4d55f7cf9728ed011ef8ea014607ed5b6ee18a15b1e198f99b0198e4360090fb2e663
+    Respuesta   .                                86400 DNSKEY 0101030dad0dc9bb1a2e8826375f316908aff1803dcba199303336424b3dc2bdefa88745139964f583aa9f36dcce038f5c0080d382a9cf2fddf1f9cae30c08f8ac88ceee
+    Respuesta   .                                86400 RRSIG  00300d00000151806b3910cc6b1183cc095b00904aad907102c45f2ce614b71c799b7fffa5c19502d042ef806b0b9f1bc8623ed716f6c5d04a0ba689dfbcf4864bd0918c27e5e6f9761ff3959d96da68f254f3
+    Respuesta   .                                86400 RRSIG  00300d00000151806b3910cc6b1183cc349c00cd5043020c3d1f7b9ba8257c1423830d58ab42978d52fb9ade53574631c199742a94208a1bcae3caec66af725ca3ff06081509d34a8cdf3daf53a08397a46cc8
+
+135 10:25:03.702863 172.40.0.10:53 -> 172.40.0.101:37169  RESPUESTA
+    Pregunta: . NS  rcode=NOERROR
+    Respuesta   .                                86400 NS     ns.root.
+    Respuesta   .                                86400 RRSIG  00020d00000151806b3910cc6b1183cc095b00b34b40ed872b561f0cdbfd36a8af839589f7e6274815ee29be1e3bda4cac76186c1c0ac1cdd2d47f187181feb63089ede37de440821b25463451427b45e701db
+
+136 10:25:03.703217 172.40.0.101:53 -> 172.40.0.101:51387  RESPUESTA
+    Pregunta: . DNSKEY  rcode=NOERROR
+    Respuesta   .                                86400 DNSKEY 0101030dad0dc9bb1a2e8826375f316908aff1803dcba199303336424b3dc2bdefa88745139964f583aa9f36dcce038f5c0080d382a9cf2fddf1f9cae30c08f8ac88ceee
+    Respuesta   .                                86400 DNSKEY 0100030d1c5425e57bb7ab48137fde82f23ac6ba9fff32ab0d3ed6e081b0c867c3c4d55f7cf9728ed011ef8ea014607ed5b6ee18a15b1e198f99b0198e4360090fb2e663
+    Respuesta   .                                86400 RRSIG  00300d00000151806b3910cc6b1183cc095b00904aad907102c45f2ce614b71c799b7fffa5c19502d042ef806b0b9f1bc8623ed716f6c5d04a0ba689dfbcf4864bd0918c27e5e6f9761ff3959d96da68f254f3
+    Respuesta   .                                86400 RRSIG  00300d00000151806b3910cc6b1183cc349c00cd5043020c3d1f7b9ba8257c1423830d58ab42978d52fb9ade53574631c199742a94208a1bcae3caec66af725ca3ff06081509d34a8cdf3daf53a08397a46cc8
+
+137 10:25:03.937511 172.40.0.101:53298 -> 172.40.0.101:53  CONSULTA
+    Pregunta: signed. DNSKEY
+
+138 10:25:03.937974 172.40.0.101:57926 -> 172.40.0.10:53  CONSULTA
+    Pregunta: signed. DNSKEY
+
+139 10:25:03.938055 172.40.0.101:60479 -> 172.40.0.10:53  CONSULTA
+    Pregunta: . NS
+
+140 10:25:03.938086 172.40.0.10:53 -> 172.40.0.101:57926  RESPUESTA
+    Pregunta: signed. DNSKEY  rcode=NOERROR
+    Autoridad   signed.                          86400 NS     ns.signed.
+    Autoridad   signed.                          86400 DS     6c190d0270b3d75633f7310f4e2fbc79d3e04e7e250eb909503bf9b6bb1db9c26b2415f6
+    Autoridad   signed.                          86400 RRSIG  002b0d01000151806b3910cc6b1183cc095b009623a43c166e6a2d467e87e42574d373999a1eb742a4467e6194fd731a1477b2b70890f19a92be6ec0e7cf2a4969c22f0efcceef571a667e5ccb1e8cb834c77d
+    Adicional   ns.signed.                       86400 A      172.40.0.20
+
+141 10:25:03.938266 172.40.0.10:53 -> 172.40.0.101:60479  RESPUESTA
+    Pregunta: . NS  rcode=NOERROR
+    Respuesta   .                                86400 NS     ns.root.
+    Respuesta   .                                86400 RRSIG  00020d00000151806b3910cc6b1183cc095b00b34b40ed872b561f0cdbfd36a8af839589f7e6274815ee29be1e3bda4cac76186c1c0ac1cdd2d47f187181feb63089ede37de440821b25463451427b45e701db
+
+142 10:25:03.938524 172.40.0.101:46521 -> 172.40.0.20:53  CONSULTA
+    Pregunta: signed. DNSKEY
+
+143 10:25:03.939928 172.40.0.20:53 -> 172.40.0.101:46521  RESPUESTA
+    Pregunta: signed. DNSKEY  rcode=NOERROR
+    Respuesta   signed.                          86400 DNSKEY 0101030d6442e7f7960bb5aec1e3f21e1cd476203e0a7b8af9b0b4d1a365aba26e1fd57562774f0fcddb112e9173a56e8279ea09416723b2f5341af645337ab7805ca4e8
+    Respuesta   signed.                          86400 DNSKEY 0100030d95e7cc24ea9e838e7b4921f9dad68986ab2b475b39e6821566200e71883e5c6c248235e4fa442c72b42ba5b4678a427a3aad43d8c03753a416927278059e9985
+    Respuesta   signed.                          86400 RRSIG  00300d01000151806b3910cc6b1183cc1d38067369676e656400c1a6c4fcaaf5eba62589d680353eb9f6a39fb006ed20bc70e37df8d0a402e2687a7cd71f512dd990dfdecc56daeca4a99f376347b26e5562d04f120a33e04c43
+    Respuesta   signed.                          86400 RRSIG  00300d01000151806b3910cc6b1183cc6c19067369676e6564004f6a1d081208d7f47864bc42965801f03221727b4f997dc2a840d90336fdec01f42f4cd17f0934a6a73eca4f70135da72346b75ba94f867d10f9bc6a697f87aa
+
+144 10:25:03.940229 172.40.0.101:53 -> 172.40.0.101:53298  RESPUESTA
+    Pregunta: signed. DNSKEY  rcode=NOERROR
+    Respuesta   signed.                          86400 DNSKEY 0101030d6442e7f7960bb5aec1e3f21e1cd476203e0a7b8af9b0b4d1a365aba26e1fd57562774f0fcddb112e9173a56e8279ea09416723b2f5341af645337ab7805ca4e8
+    Respuesta   signed.                          86400 DNSKEY 0100030d95e7cc24ea9e838e7b4921f9dad68986ab2b475b39e6821566200e71883e5c6c248235e4fa442c72b42ba5b4678a427a3aad43d8c03753a416927278059e9985
+    Respuesta   signed.                          86400 RRSIG  00300d01000151806b3910cc6b1183cc1d38067369676e656400c1a6c4fcaaf5eba62589d680353eb9f6a39fb006ed20bc70e37df8d0a402e2687a7cd71f512dd990dfdecc56daeca4a99f376347b26e5562d04f120a33e04c43
+    Respuesta   signed.                          86400 RRSIG  00300d01000151806b3910cc6b1183cc6c19067369676e6564004f6a1d081208d7f47864bc42965801f03221727b4f997dc2a840d90336fdec01f42f4cd17f0934a6a73eca4f70135da72346b75ba94f867d10f9bc6a697f87aa
+
+145 10:25:04.175473 172.40.0.101:43323 -> 172.40.0.101:53  CONSULTA
+    Pregunta: test. DNSKEY
+
+146 10:25:04.177862 172.40.0.101:42729 -> 172.40.0.10:53  CONSULTA
+    Pregunta: test. DNSKEY
+
+147 10:25:04.177915 172.40.0.101:55210 -> 172.40.0.10:53  CONSULTA
+    Pregunta: . NS
+
+148 10:25:04.178024 172.40.0.10:53 -> 172.40.0.101:42729  RESPUESTA
+    Pregunta: test. DNSKEY  rcode=NOERROR
+    Autoridad   test.                            86400 NS     ns.test.
+    Autoridad   test.                            86400 DS     976c0d024d82940c4dfbc4bcbc69bf344ef09331736d2061859348316f53b690f5bde920
+    Autoridad   test.                            86400 RRSIG  002b0d01000151806b3910cc6b1183cc095b00b892349810b16dfd6811a133f2a3b404a69acdddb63d31aff63983cc91cbb2409172ad242916b4690c59bea49de6bb4ee6aea4ad5665db99cc36b21da01f31bf
+    Adicional   ns.test.                         86400 A      172.40.0.60
+
+149 10:25:04.178055 172.40.0.10:53 -> 172.40.0.101:55210  RESPUESTA
+    Pregunta: . NS  rcode=NOERROR
+    Respuesta   .                                86400 NS     ns.root.
+    Respuesta   .                                86400 RRSIG  00020d00000151806b3910cc6b1183cc095b00b34b40ed872b561f0cdbfd36a8af839589f7e6274815ee29be1e3bda4cac76186c1c0ac1cdd2d47f187181feb63089ede37de440821b25463451427b45e701db
+
+150 10:25:04.178456 172.40.0.101:52675 -> 172.40.0.60:53  CONSULTA
+    Pregunta: test. DNSKEY
+
+151 10:25:04.178572 172.40.0.60:53 -> 172.40.0.101:52675  RESPUESTA
+    Pregunta: test. DNSKEY  rcode=NOERROR
+    Respuesta   test.                            86400 DNSKEY 0101030de00188cabb5cd5b80f86d51f9c83998e3abc06615bddd991a63c7e3d80edecde4db6cf739314ccc78688ba6a2a2edb8d1a5f5face0c0422d38c17ba7a1b5bf23
+    Respuesta   test.                            86400 DNSKEY 0100030de7cea3cca347395cc06ca31efb5fa0ac1da145762bac0266a8eeab0545b8701440b11ba6df5a8c8755d0792e362403b2cc847090e24c4bb5908b9f3d61134bf0
+    Respuesta   test.                            86400 RRSIG  00300d01000151806b3910cc6b1183cc1fc20474657374001b00bb4ffa0b331ef749d607ccfe9a75c91f55cd31dc0ab39739c11c3c09dfd3880b3e5ac13eda70d0cf96dfb9a09062261eaf6400326061d35b68e457567adc
+    Respuesta   test.                            86400 RRSIG  00300d01000151806b3910cc6b1183cc976c047465737400d66cd46ac4506158d823de3527c322df763349331ce633aecaad2517c96258967fabd204505a0d5a73c52994dc4267b9209cf578d4cdc7f416bffa1997f56c3e
+
+152 10:25:04.178798 172.40.0.101:53 -> 172.40.0.101:43323  RESPUESTA
+    Pregunta: test. DNSKEY  rcode=NOERROR
+    Respuesta   test.                            86400 DNSKEY 0100030de7cea3cca347395cc06ca31efb5fa0ac1da145762bac0266a8eeab0545b8701440b11ba6df5a8c8755d0792e362403b2cc847090e24c4bb5908b9f3d61134bf0
+    Respuesta   test.                            86400 DNSKEY 0101030de00188cabb5cd5b80f86d51f9c83998e3abc06615bddd991a63c7e3d80edecde4db6cf739314ccc78688ba6a2a2edb8d1a5f5face0c0422d38c17ba7a1b5bf23
+    Respuesta   test.                            86400 RRSIG  00300d01000151806b3910cc6b1183cc1fc20474657374001b00bb4ffa0b331ef749d607ccfe9a75c91f55cd31dc0ab39739c11c3c09dfd3880b3e5ac13eda70d0cf96dfb9a09062261eaf6400326061d35b68e457567adc
+    Respuesta   test.                            86400 RRSIG  00300d01000151806b3910cc6b1183cc976c047465737400d66cd46ac4506158d823de3527c322df763349331ce633aecaad2517c96258967fabd204505a0d5a73c52994dc4267b9209cf578d4cdc7f416bffa1997f56c3e
+
+153 10:25:04.410980 172.40.0.101:53587 -> 172.40.0.101:53  CONSULTA
+    Pregunta: signed. DS
+
+154 10:25:04.413420 172.40.0.101:59367 -> 172.40.0.10:53  CONSULTA
+    Pregunta: signed. DS
+
+155 10:25:04.413486 172.40.0.101:45104 -> 172.40.0.10:53  CONSULTA
+    Pregunta: . NS
+
+156 10:25:04.413542 172.40.0.10:53 -> 172.40.0.101:59367  RESPUESTA
+    Pregunta: signed. DS  rcode=NOERROR
+    Respuesta   signed.                          86400 DS     6c190d0270b3d75633f7310f4e2fbc79d3e04e7e250eb909503bf9b6bb1db9c26b2415f6
+    Respuesta   signed.                          86400 RRSIG  002b0d01000151806b3910cc6b1183cc095b009623a43c166e6a2d467e87e42574d373999a1eb742a4467e6194fd731a1477b2b70890f19a92be6ec0e7cf2a4969c22f0efcceef571a667e5ccb1e8cb834c77d
+
+157 10:25:04.413935 172.40.0.101:53 -> 172.40.0.101:53587  RESPUESTA
+    Pregunta: signed. DS  rcode=NOERROR
+    Respuesta   signed.                          86400 DS     6c190d0270b3d75633f7310f4e2fbc79d3e04e7e250eb909503bf9b6bb1db9c26b2415f6
+    Respuesta   signed.                          86400 RRSIG  002b0d01000151806b3910cc6b1183cc095b009623a43c166e6a2d467e87e42574d373999a1eb742a4467e6194fd731a1477b2b70890f19a92be6ec0e7cf2a4969c22f0efcceef571a667e5ccb1e8cb834c77d
+
+158 10:25:04.415268 172.40.0.10:53 -> 172.40.0.101:45104  RESPUESTA
+    Pregunta: . NS  rcode=NOERROR
+    Respuesta   .                                86400 NS     ns.root.
+    Respuesta   .                                86400 RRSIG  00020d00000151806b3910cc6b1183cc095b00b34b40ed872b561f0cdbfd36a8af839589f7e6274815ee29be1e3bda4cac76186c1c0ac1cdd2d47f187181feb63089ede37de440821b25463451427b45e701db
+
+159 10:25:04.646753 172.40.0.101:52283 -> 172.40.0.101:53  CONSULTA
+    Pregunta: test. DS
+
+160 10:25:04.649780 172.40.0.101:51715 -> 172.40.0.10:53  CONSULTA
+    Pregunta: test. DS
+
+161 10:25:04.649904 172.40.0.101:51391 -> 172.40.0.10:53  CONSULTA
+    Pregunta: . NS
+
+162 10:25:04.649929 172.40.0.10:53 -> 172.40.0.101:51715  RESPUESTA
+    Pregunta: test. DS  rcode=NOERROR
+    Respuesta   test.                            86400 DS     976c0d024d82940c4dfbc4bcbc69bf344ef09331736d2061859348316f53b690f5bde920
+    Respuesta   test.                            86400 RRSIG  002b0d01000151806b3910cc6b1183cc095b00b892349810b16dfd6811a133f2a3b404a69acdddb63d31aff63983cc91cbb2409172ad242916b4690c59bea49de6bb4ee6aea4ad5665db99cc36b21da01f31bf
+
+163 10:25:04.650042 172.40.0.10:53 -> 172.40.0.101:51391  RESPUESTA
+    Pregunta: . NS  rcode=NOERROR
+    Respuesta   .                                86400 NS     ns.root.
+    Respuesta   .                                86400 RRSIG  00020d00000151806b3910cc6b1183cc095b00b34b40ed872b561f0cdbfd36a8af839589f7e6274815ee29be1e3bda4cac76186c1c0ac1cdd2d47f187181feb63089ede37de440821b25463451427b45e701db
+
+164 10:25:04.650216 172.40.0.101:53 -> 172.40.0.101:52283  RESPUESTA
+    Pregunta: test. DS  rcode=NOERROR
+    Respuesta   test.                            86400 DS     976c0d024d82940c4dfbc4bcbc69bf344ef09331736d2061859348316f53b690f5bde920
+    Respuesta   test.                            86400 RRSIG  002b0d01000151806b3910cc6b1183cc095b00b892349810b16dfd6811a133f2a3b404a69acdddb63d31aff63983cc91cbb2409172ad242916b4690c59bea49de6bb4ee6aea4ad5665db99cc36b21da01f31bf
+
+165 10:25:04.882508 172.40.0.101:55135 -> 172.40.0.101:53  CONSULTA
+    Pregunta: unsigned. DS
+
+166 10:25:04.882930 172.40.0.101:40841 -> 172.40.0.10:53  CONSULTA
+    Pregunta: unsigned. DS
+
+167 10:25:04.882981 172.40.0.101:55172 -> 172.40.0.10:53  CONSULTA
+    Pregunta: . NS
+
+168 10:25:04.883161 172.40.0.10:53 -> 172.40.0.101:40841  RESPUESTA
+    Pregunta: unsigned. DS  rcode=NOERROR
+    Autoridad   .                                86400 SOA    ns.root. admin.root. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   .                                86400 RRSIG  00060d00000151806b3910cc6b1183cc095b009b8c7dbee99248b3d361df09ebbe21a5a3e63190e81e2fb757333b54a7cca7baa2ccd2af3dc167bb3cb18965320a1401ee079bfed2d2da507e50278b548281fa
+    Autoridad   R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   86400 NSEC3  0100000004a1b2c3d414db3aaa32719f8db67a745838c1477b554b4383a6000120
+    Autoridad   R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   86400 RRSIG  00320d01000151806b3910cc6b1183cc095b00ab4152ed87a0318c0e9845b6ad7ba022d6b6b714fa03a46bd5fcf55b21e268ee4a3013d998d8b29201c00310aef6fd35a96965bd7ec48928c14dbcec9fecf995
+
+169 10:25:04.883197 172.40.0.10:53 -> 172.40.0.101:55172  RESPUESTA
+    Pregunta: . NS  rcode=NOERROR
+    Respuesta   .                                86400 NS     ns.root.
+    Respuesta   .                                86400 RRSIG  00020d00000151806b3910cc6b1183cc095b00b34b40ed872b561f0cdbfd36a8af839589f7e6274815ee29be1e3bda4cac76186c1c0ac1cdd2d47f187181feb63089ede37de440821b25463451427b45e701db
+
+170 10:25:04.883600 172.40.0.101:53 -> 172.40.0.101:55135  RESPUESTA
+    Pregunta: unsigned. DS  rcode=NOERROR
+    Autoridad   .                                10800 SOA    ns.root. admin.root. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   .                                10800 RRSIG  00060d00000151806b3910cc6b1183cc095b009b8c7dbee99248b3d361df09ebbe21a5a3e63190e81e2fb757333b54a7cca7baa2ccd2af3dc167bb3cb18965320a1401ee079bfed2d2da507e50278b548281fa
+    Autoridad   R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   10800 RRSIG  00320d01000151806b3910cc6b1183cc095b00ab4152ed87a0318c0e9845b6ad7ba022d6b6b714fa03a46bd5fcf55b21e268ee4a3013d998d8b29201c00310aef6fd35a96965bd7ec48928c14dbcec9fecf995
+    Autoridad   R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   10800 NSEC3  0100000004a1b2c3d414db3aaa32719f8db67a745838c1477b554b4383a6000120
+
+171 10:25:05.116240 172.40.0.101:39341 -> 172.40.0.101:53  CONSULTA
+    Pregunta: beta.signed. DNSKEY
+
+172 10:25:05.118875 172.40.0.101:57805 -> 172.40.0.20:53  CONSULTA
+    Pregunta: beta.signed. DNSKEY
+
+173 10:25:05.120296 172.40.0.20:53 -> 172.40.0.101:57805  RESPUESTA
+    Pregunta: beta.signed. DNSKEY  rcode=NOERROR
+    Autoridad   beta.signed.                     86400 NS     ns.beta.signed.
+    Autoridad   beta.signed.                     86400 DS     98ed0d0202b12dcd32d922bf24983f86124aad724f8131fa14188a56062a44403e666f3e
+    Autoridad   beta.signed.                     86400 RRSIG  002b0d02000151806b3910cc6b1183cc1d38067369676e6564008af2a338ac6311301bf435bc8bf8b6ce00a9c893a4e516624cab03ad2f618260247e9807aac4753973518af7dc87fbf71cfac75a8df1fd3bacd8c041cc47c1ae
+    Adicional   ns.beta.signed.                  86400 A      172.40.0.30
+
+174 10:25:05.120788 172.40.0.101:49769 -> 172.40.0.30:53  CONSULTA
+    Pregunta: beta.signed. DNSKEY
+
+175 10:25:05.122153 172.40.0.30:53 -> 172.40.0.101:49769  RESPUESTA
+    Pregunta: beta.signed. DNSKEY  rcode=NOERROR
+    Respuesta   beta.signed.                     86400 DNSKEY 0100030d07cc48fea8edb2e41bca717d1d787f85fbf787e6ac7f69d18317dadd48bfdfd5d2e9505bb8360329d26849529fc48d65dd69fe2b1186b158a73f9bf66c6f25fd
+    Respuesta   beta.signed.                     86400 DNSKEY 0101030d27e0685c78049849c3465861880b8e0fb8935f4369327003f1008c7a75f5fe05f082b6395b9b4948510d7490867b05e03f6164dab0abee35aa731bb130b3087f
+    Respuesta   beta.signed.                     86400 RRSIG  00300d02000151806b3910ca6b1183ca974a0462657461067369676e6564009d5c8da0b7d95cd0b71892ea3bb1fee40f1a4ad803530a075456e0b322c276be722851ade6f3eef35f0a555fe493a722bf29807e7a3426b095c751acaccb7c1f
+    Respuesta   beta.signed.                     86400 RRSIG  00300d02000151806b3910ca6b1183ca98ed0462657461067369676e656400cabb017e23f04c6ddea97a8c9269c1f22f6eea6a1606e82a4a652e9a369207575486bc22cc74f0d6d725d218cf73ba7affbbc355103ad0ad9bdf2902e58d3b17
+
+176 10:25:05.122359 172.40.0.101:53 -> 172.40.0.101:39341  RESPUESTA
+    Pregunta: beta.signed. DNSKEY  rcode=NOERROR
+    Respuesta   beta.signed.                     86400 DNSKEY 0100030d07cc48fea8edb2e41bca717d1d787f85fbf787e6ac7f69d18317dadd48bfdfd5d2e9505bb8360329d26849529fc48d65dd69fe2b1186b158a73f9bf66c6f25fd
+    Respuesta   beta.signed.                     86400 DNSKEY 0101030d27e0685c78049849c3465861880b8e0fb8935f4369327003f1008c7a75f5fe05f082b6395b9b4948510d7490867b05e03f6164dab0abee35aa731bb130b3087f
+    Respuesta   beta.signed.                     86400 RRSIG  00300d02000151806b3910ca6b1183ca974a0462657461067369676e6564009d5c8da0b7d95cd0b71892ea3bb1fee40f1a4ad803530a075456e0b322c276be722851ade6f3eef35f0a555fe493a722bf29807e7a3426b095c751acaccb7c1f
+    Respuesta   beta.signed.                     86400 RRSIG  00300d02000151806b3910ca6b1183ca98ed0462657461067369676e656400cabb017e23f04c6ddea97a8c9269c1f22f6eea6a1606e82a4a652e9a369207575486bc22cc74f0d6d725d218cf73ba7affbbc355103ad0ad9bdf2902e58d3b17
+
+177 10:25:05.355667 172.40.0.101:51210 -> 172.40.0.101:53  CONSULTA
+    Pregunta: delta.signed. DNSKEY
+
+178 10:25:05.358185 172.40.0.101:43956 -> 172.40.0.20:53  CONSULTA
+    Pregunta: delta.signed. DNSKEY
+
+179 10:25:05.359927 172.40.0.20:53 -> 172.40.0.101:43956  RESPUESTA
+    Pregunta: delta.signed. DNSKEY  rcode=NOERROR
+    Autoridad   delta.signed.                    86400 NS     ns.delta.signed.
+    Autoridad   delta.signed.                    86400 DS     627d0d027094c0c55869aee7e1e67b79b3f9224234226b94560d3f57158d94e0c823ff59
+    Autoridad   delta.signed.                    86400 RRSIG  002b0d02000151806b3910cc6b1183cc1d38067369676e656400b435b98234cd6508e2745481d9eba5cf009f7dfd1f8be66a091f7e449e9622e27d1a23d40cdddacd72c05c6ff19ade91261b06184b5b36823b86fbfaf2a05888
+    Adicional   ns.delta.signed.                 86400 A      172.40.0.21
+
+180 10:25:05.360445 172.40.0.101:35422 -> 172.40.0.21:53  CONSULTA
+    Pregunta: delta.signed. DNSKEY
+
+181 10:25:05.361843 172.40.0.21:53 -> 172.40.0.101:35422  RESPUESTA
+    Pregunta: delta.signed. DNSKEY  rcode=NOERROR
+    Respuesta   delta.signed.                    86400 DNSKEY 0100030dd58fc8f85126b9ec4615ecf04e88c9a3bafd83c8e4a4076d69b5d98cdcfc67d783d653a3081688029249742b67e8a868571e862c891a782850fe7002e483114c
+    Respuesta   delta.signed.                    86400 DNSKEY 0101030d8f967d545c221d14dbef6a42506d93ceb6329d352b6de77bf3c9ba94e03b6aba4eafd2fd6c88a94ae8ef4521576cacc4b3e732e4db6731f2b5ca36e917b4ebe8
+    Respuesta   delta.signed.                    86400 RRSIG  00300d02000151806b3910cb6b1183cb627d0564656c7461067369676e656400e4a3727a1e6b1ba6e8638d7e48a1c09b70db4905d38538216d0aa6f1337f53aba6cd37076cc08ce89c4f027a3ae4160a684216052d5abea049d304fc52ba84ce
+    Respuesta   delta.signed.                    86400 RRSIG  00300d02000151806b3910cb6b1183cbbf800564656c7461067369676e656400d4ac8a1457d576fd74134f0a08547541dd971ad183ad4127282e4a3d88d61e4ca5e54d9542410c13ac67f01930ed8bf8fbb5d9055bbf4342a9dbe040eaf3095e
+
+182 10:25:05.362139 172.40.0.101:53 -> 172.40.0.101:51210  RESPUESTA
+    Pregunta: delta.signed. DNSKEY  rcode=NOERROR
+    Respuesta   delta.signed.                    86400 DNSKEY 0100030dd58fc8f85126b9ec4615ecf04e88c9a3bafd83c8e4a4076d69b5d98cdcfc67d783d653a3081688029249742b67e8a868571e862c891a782850fe7002e483114c
+    Respuesta   delta.signed.                    86400 DNSKEY 0101030d8f967d545c221d14dbef6a42506d93ceb6329d352b6de77bf3c9ba94e03b6aba4eafd2fd6c88a94ae8ef4521576cacc4b3e732e4db6731f2b5ca36e917b4ebe8
+    Respuesta   delta.signed.                    86400 RRSIG  00300d02000151806b3910cb6b1183cb627d0564656c7461067369676e656400e4a3727a1e6b1ba6e8638d7e48a1c09b70db4905d38538216d0aa6f1337f53aba6cd37076cc08ce89c4f027a3ae4160a684216052d5abea049d304fc52ba84ce
+    Respuesta   delta.signed.                    86400 RRSIG  00300d02000151806b3910cb6b1183cbbf800564656c7461067369676e656400d4ac8a1457d576fd74134f0a08547541dd971ad183ad4127282e4a3d88d61e4ca5e54d9542410c13ac67f01930ed8bf8fbb5d9055bbf4342a9dbe040eaf3095e
+
+183 10:25:05.594717 172.40.0.101:53677 -> 172.40.0.101:53  CONSULTA
+    Pregunta: epsilon.signed. DNSKEY
+
+184 10:25:05.597373 172.40.0.101:54848 -> 172.40.0.20:53  CONSULTA
+    Pregunta: epsilon.signed. DNSKEY
+
+185 10:25:05.597562 172.40.0.20:53 -> 172.40.0.101:54848  RESPUESTA
+    Pregunta: epsilon.signed. DNSKEY  rcode=NOERROR
+    Autoridad   epsilon.signed.                  86400 NS     ns.epsilon.signed.
+    Autoridad   epsilon.signed.                  86400 DS     60530d02f72b97eba5e07d931f6093b9b8f7d837f43948ef4ee352de6c78dbf2bb9aac34
+    Autoridad   epsilon.signed.                  86400 RRSIG  002b0d02000151806b3910cc6b1183cc1d38067369676e656400a8e2dad7e8c6c8cd85fc33a85b67c3faadf12390f7963aad899d6fceb14160f643ed247b71c140055cf0fd2700f188421cac5526856b53be0445ba0bf0570ea0
+    Adicional   ns.epsilon.signed.               86400 A      172.40.0.22
+
+186 10:25:05.598205 172.40.0.101:60679 -> 172.40.0.22:53  CONSULTA
+    Pregunta: epsilon.signed. DNSKEY
+
+187 10:25:05.599666 172.40.0.22:53 -> 172.40.0.101:60679  RESPUESTA
+    Pregunta: epsilon.signed. DNSKEY  rcode=NOERROR
+    Respuesta   epsilon.signed.                  86400 DNSKEY 0101030d7e1f8e478147891d31b72f2bf373c20fe8240f83498789f764e503543bb145b9b304ec29998cf1e6ec7c35489ff9e67eac678375af2bf3f4366cbf8079be64bf
+    Respuesta   epsilon.signed.                  86400 DNSKEY 0100030d54424ecbd21d412b66ba98e725d94c510e7eb09c9a349db593aeab715993829e22573cd06a717211cc410d672e7a07de1bee4639d2b307025c282820b312e040
+    Respuesta   epsilon.signed.                  86400 RRSIG  00300d02000151806b3910cb6b1183cb605307657073696c6f6e067369676e656400558a6736a4018d8b718f888565d260ef38b27859f55a4de6d5d457bc576b2af9712023efb1d66b1ba48e3011ca7712bb72b5abc13cb73d1409300d763a160ac8
+    Respuesta   epsilon.signed.                  86400 RRSIG  00300d02000151806b3910cb6b1183cbddab07657073696c6f6e067369676e65640006ad02736da54ca3b3334df3ea6114d518807756e6be6ec3c32b374c8b5c164862c07d560e4cb62dd3316d7d7d9716714367e5e7f8c2e8bfefa4d6e8d62e0f17
+
+188 10:25:05.599936 172.40.0.101:53 -> 172.40.0.101:53677  RESPUESTA
+    Pregunta: epsilon.signed. DNSKEY  rcode=NOERROR
+    Respuesta   epsilon.signed.                  86400 DNSKEY 0101030d7e1f8e478147891d31b72f2bf373c20fe8240f83498789f764e503543bb145b9b304ec29998cf1e6ec7c35489ff9e67eac678375af2bf3f4366cbf8079be64bf
+    Respuesta   epsilon.signed.                  86400 DNSKEY 0100030d54424ecbd21d412b66ba98e725d94c510e7eb09c9a349db593aeab715993829e22573cd06a717211cc410d672e7a07de1bee4639d2b307025c282820b312e040
+    Respuesta   epsilon.signed.                  86400 RRSIG  00300d02000151806b3910cb6b1183cb605307657073696c6f6e067369676e656400558a6736a4018d8b718f888565d260ef38b27859f55a4de6d5d457bc576b2af9712023efb1d66b1ba48e3011ca7712bb72b5abc13cb73d1409300d763a160ac8
+    Respuesta   epsilon.signed.                  86400 RRSIG  00300d02000151806b3910cb6b1183cbddab07657073696c6f6e067369676e65640006ad02736da54ca3b3334df3ea6114d518807756e6be6ec3c32b374c8b5c164862c07d560e4cb62dd3316d7d7d9716714367e5e7f8c2e8bfefa4d6e8d62e0f17
+
+189 10:25:05.831942 172.40.0.101:39175 -> 172.40.0.101:53  CONSULTA
+    Pregunta: www.beta.signed. A
+
+190 10:25:05.832370 172.40.0.101:38534 -> 172.40.0.30:53  CONSULTA
+    Pregunta: www.beta.signed. A
+
+191 10:25:05.833705 172.40.0.30:53 -> 172.40.0.101:38534  RESPUESTA
+    Pregunta: www.beta.signed. A  rcode=NOERROR
+    Respuesta   www.beta.signed.                 86400 A      172.40.0.30
+    Respuesta   www.beta.signed.                 86400 RRSIG  00010d03000151806b3910ca6b1183ca974a0462657461067369676e65640084fa34986e2cce16f86a2e89ea94c32f1ffc358e94fef7b5e9f21941d2774f04f8af7321f6a62862c97b47cd2963b9a57011f367acb44d0c1a59311a96276ed4
+    Autoridad   beta.signed.                     86400 NS     ns.beta.signed.
+    Autoridad   beta.signed.                     86400 RRSIG  00020d02000151806b3910ca6b1183ca974a0462657461067369676e6564007f84985c6ee1201991a9b301fcaedd6529fbefc0e135ab533056c093c74017c88a81a5053f060bb056ef6d0dff8f5f8510fc24b3f3bc5963b708a6f04a90f066
+    Adicional   ns.beta.signed.                  86400 A      172.40.0.30
+    Adicional   ns.beta.signed.                  86400 RRSIG  00010d03000151806b3910ca6b1183ca974a0462657461067369676e656400807190bdd60de7f8403b9016afbdc58842016e166d8c704ec614d35c5af869385085f47465af1c144a0a407d1f67c42ef6df1048e09e4933dbfd6d0d3dbec26b
+
+192 10:25:05.834072 172.40.0.101:53 -> 172.40.0.101:39175  RESPUESTA
+    Pregunta: www.beta.signed. A  rcode=NOERROR
+    Respuesta   www.beta.signed.                 86400 A      172.40.0.30
+    Respuesta   www.beta.signed.                 86400 RRSIG  00010d03000151806b3910ca6b1183ca974a0462657461067369676e65640084fa34986e2cce16f86a2e89ea94c32f1ffc358e94fef7b5e9f21941d2774f04f8af7321f6a62862c97b47cd2963b9a57011f367acb44d0c1a59311a96276ed4
+
+193 10:25:06.067058 172.40.0.101:34138 -> 172.40.0.101:53  CONSULTA
+    Pregunta: www.delta.signed. A
+
+194 10:25:06.067439 172.40.0.101:40435 -> 172.40.0.21:53  CONSULTA
+    Pregunta: www.delta.signed. A
+
+195 10:25:06.068841 172.40.0.21:53 -> 172.40.0.101:40435  RESPUESTA
+    Pregunta: www.delta.signed. A  rcode=NOERROR
+    Respuesta   www.delta.signed.                86400 A      172.40.0.21
+    Respuesta   www.delta.signed.                86400 RRSIG  00010d03000151806b3910cb6b1183cbbf800564656c7461067369676e656400804160c6f2b157670b94800478318120456a5080ca3b013745c88de5de30b6cc5457bd1ec1edbde6e3a084d136731b465981c1809368234fe1ae34977b63778b
+    Autoridad   delta.signed.                    86400 NS     ns.delta.signed.
+    Autoridad   delta.signed.                    86400 RRSIG  00020d02000151806b3910cb6b1183cbbf800564656c7461067369676e6564008884f4284e0bb9aa14a336ed7a20da0ed3cfca345c4ac0bd0a98fdd4611353bc98a93d4eae3f9356c0db3068426404271ddc95272f249c4be7d8e4c1bd9a0080
+    Adicional   ns.delta.signed.                 86400 A      172.40.0.21
+    Adicional   ns.delta.signed.                 86400 RRSIG  00010d03000151806b3910cb6b1183cbbf800564656c7461067369676e656400e4e85b8416ec7b1cf896a9a0cfe14eda8a79983ed3ccbf0a57fcaa8455834058027535893f16abc295ba9a0cb98ee2bbed09190e6cf989e31ad60a61ad5cbd73
+
+196 10:25:06.069159 172.40.0.101:53 -> 172.40.0.101:34138  RESPUESTA
+    Pregunta: www.delta.signed. A  rcode=NOERROR
+    Respuesta   www.delta.signed.                86400 A      172.40.0.21
+    Respuesta   www.delta.signed.                86400 RRSIG  00010d03000151806b3910cb6b1183cbbf800564656c7461067369676e656400804160c6f2b157670b94800478318120456a5080ca3b013745c88de5de30b6cc5457bd1ec1edbde6e3a084d136731b465981c1809368234fe1ae34977b63778b
+
+197 10:25:06.303034 172.40.0.101:59268 -> 172.40.0.101:53  CONSULTA
+    Pregunta: www.epsilon.signed. A
+
+198 10:25:06.305562 172.40.0.101:59069 -> 172.40.0.22:53  CONSULTA
+    Pregunta: www.epsilon.signed. A
+
+199 10:25:06.305772 172.40.0.22:53 -> 172.40.0.101:59069  RESPUESTA
+    Pregunta: www.epsilon.signed. A  rcode=NOERROR
+    Respuesta   www.epsilon.signed.              86400 A      172.40.0.22
+    Respuesta   www.epsilon.signed.              86400 RRSIG  00010d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e656400012489492291ad15a3f07b69a67d68b810c2dbf75f42cb8aad8a3a0e8cf1d39103f12779997c90a8f1183a87c7c1bd9709aab9d395eb2960b74ed6791ef35366
+    Autoridad   epsilon.signed.                  86400 NS     ns.epsilon.signed.
+    Autoridad   epsilon.signed.                  86400 RRSIG  00020d02000151806b3910cb6b1183cbddab07657073696c6f6e067369676e6564004576e2d3b4a6a9787ee12de9df16e58ef8332a0ca002367add26a2d266f54b8fae175ae1def9b37608480a65520f0c1daa303e5499da44d6f0d82d43cbc3e17a
+    Adicional   ns.epsilon.signed.               86400 A      172.40.0.22
+    Adicional   ns.epsilon.signed.               86400 RRSIG  00010d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e656400e641a85cb7261e6a5f91ede0cb85f3f753b6dc24b4d04226b4e4e391dda5a706380f8b696e362a7b51eed4414ad3a429a0fb298576f3b6a1a366170e77c82146
+
+200 10:25:06.306159 172.40.0.101:53 -> 172.40.0.101:59268  RESPUESTA
+    Pregunta: www.epsilon.signed. A  rcode=NOERROR
+    Respuesta   www.epsilon.signed.              86400 A      172.40.0.22
+    Respuesta   www.epsilon.signed.              86400 RRSIG  00010d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e656400012489492291ad15a3f07b69a67d68b810c2dbf75f42cb8aad8a3a0e8cf1d39103f12779997c90a8f1183a87c7c1bd9709aab9d395eb2960b74ed6791ef35366
+
+201 10:25:06.538924 172.40.0.101:42692 -> 172.40.0.101:53  CONSULTA
+    Pregunta: www.gamma.signed. A
+
+202 10:25:06.539294 172.40.0.101:46069 -> 172.40.0.20:53  CONSULTA
+    Pregunta: www.gamma.signed. A
+
+203 10:25:06.540654 172.40.0.20:53 -> 172.40.0.101:46069  RESPUESTA
+    Pregunta: www.gamma.signed. A  rcode=NOERROR
+    Autoridad   gamma.signed.                    86400 NS     ns.gamma.signed.
+    Autoridad   UJMEHR5TUTGPPJK6L6G0VJEV49Q1G2VI.signed.   86400 NSEC3  0100000004a1b2c3d414323532d5f4411446b336178cb47cd1bc8ca69e6e000120
+    Autoridad   UJMEHR5TUTGPPJK6L6G0VJEV49Q1G2VI.signed.   86400 RRSIG  00320d02000151806b3910cc6b1183cc1d38067369676e65640056011e69eef06052c4bbc71dbc3b3fd4043e48d10cbfdb330c19337cfd0f91159c92839cd72db58d5f844cb20e2e0e4621cd2ed880792b9e063b2427a51cebd5
+    Adicional   ns.gamma.signed.                 86400 A      172.40.0.40
+
+204 10:25:06.541064 172.40.0.101:51413 -> 172.40.0.40:53  CONSULTA
+    Pregunta: www.gamma.signed. A
+
+205 10:25:06.542474 172.40.0.40:53 -> 172.40.0.101:51413  RESPUESTA
+    Pregunta: www.gamma.signed. A  rcode=NOERROR
+    Respuesta   www.gamma.signed.                86400 A      172.40.0.40
+    Autoridad   gamma.signed.                    86400 NS     ns.gamma.signed.
+    Adicional   ns.gamma.signed.                 86400 A      172.40.0.40
+
+206 10:25:06.542795 172.40.0.101:53 -> 172.40.0.101:42692  RESPUESTA
+    Pregunta: www.gamma.signed. A  rcode=NOERROR
+    Respuesta   www.gamma.signed.                86400 A      172.40.0.40
+
+207 10:25:06.774982 172.40.0.101:39409 -> 172.40.0.101:53  CONSULTA
+    Pregunta: www.zeta.signed. A
+
+208 10:25:06.775338 172.40.0.101:42303 -> 172.40.0.20:53  CONSULTA
+    Pregunta: www.zeta.signed. A
+
+209 10:25:06.776817 172.40.0.20:53 -> 172.40.0.101:42303  RESPUESTA
+    Pregunta: www.zeta.signed. A  rcode=NOERROR
+    Autoridad   zeta.signed.                     86400 NS     ns.zeta.signed.
+    Autoridad   6M0F5DS6FBAPBAHN84BTL3PQ6JNMSK0S.signed.   86400 NSEC3  0100000004a1b2c3d41440aec2f4528cc9f317f7586414cabefe9532b213000120
+    Autoridad   6M0F5DS6FBAPBAHN84BTL3PQ6JNMSK0S.signed.   86400 RRSIG  00320d02000151806b3910cc6b1183cc1d38067369676e6564001ad7cfa91a7c17898f9ea3e8c1671bbd3b14ae03a126ee04aaaf6f1c493283a0cdc026fb820d3fa66d4f21c5f033427db192e8a9ab55937f2e01d53eaba2ae69
+    Adicional   ns.zeta.signed.                  86400 A      172.40.0.23
+
+210 10:25:06.783715 172.40.0.101:41477 -> 172.40.0.23:53  CONSULTA
+    Pregunta: www.zeta.signed. A
+
+211 10:25:06.783808 172.40.0.23:53 -> 172.40.0.101:41477  RESPUESTA
+    Pregunta: www.zeta.signed. A  rcode=NOERROR
+    Respuesta   www.zeta.signed.                 86400 A      172.40.0.23
+    Autoridad   zeta.signed.                     86400 NS     ns.zeta.signed.
+    Adicional   ns.zeta.signed.                  86400 A      172.40.0.23
+
+212 10:25:06.783840 172.40.0.101:53 -> 172.40.0.101:39409  RESPUESTA
+    Pregunta: www.zeta.signed. A  rcode=NOERROR
+    Respuesta   www.zeta.signed.                 86400 A      172.40.0.23
+
+213 10:25:07.015914 172.40.0.101:52105 -> 172.40.0.101:53  CONSULTA
+    Pregunta: www.alpha.unsigned. A
+
+214 10:25:07.017867 172.40.0.101:45493 -> 172.40.0.10:53  CONSULTA
+    Pregunta: www.alpha.unsigned. A
+
+215 10:25:07.017987 172.40.0.101:39641 -> 172.40.0.10:53  CONSULTA
+    Pregunta: . NS
+
+216 10:25:07.018062 172.40.0.10:53 -> 172.40.0.101:45493  RESPUESTA
+    Pregunta: www.alpha.unsigned. A  rcode=NOERROR
+    Autoridad   unsigned.                        86400 NS     ns.unsigned.
+    Autoridad   R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   86400 NSEC3  0100000004a1b2c3d414db3aaa32719f8db67a745838c1477b554b4383a6000120
+    Autoridad   R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   86400 RRSIG  00320d01000151806b3910cc6b1183cc095b00ab4152ed87a0318c0e9845b6ad7ba022d6b6b714fa03a46bd5fcf55b21e268ee4a3013d998d8b29201c00310aef6fd35a96965bd7ec48928c14dbcec9fecf995
+    Adicional   ns.unsigned.                     86400 A      172.40.0.50
+
+217 10:25:07.018137 172.40.0.10:53 -> 172.40.0.101:39641  RESPUESTA
+    Pregunta: . NS  rcode=NOERROR
+    Respuesta   .                                86400 NS     ns.root.
+    Respuesta   .                                86400 RRSIG  00020d00000151806b3910cc6b1183cc095b00b34b40ed872b561f0cdbfd36a8af839589f7e6274815ee29be1e3bda4cac76186c1c0ac1cdd2d47f187181feb63089ede37de440821b25463451427b45e701db
+
+218 10:25:07.018574 172.40.0.101:58829 -> 172.40.0.50:53  CONSULTA
+    Pregunta: www.alpha.unsigned. A
+
+219 10:25:07.020065 172.40.0.50:53 -> 172.40.0.101:58829  RESPUESTA
+    Pregunta: www.alpha.unsigned. A  rcode=NOERROR
+    Autoridad   alpha.unsigned.                  86400 NS     ns.alpha.unsigned.
+    Adicional   ns.alpha.unsigned.               86400 A      172.40.0.51
+
+220 10:25:07.020395 172.40.0.101:43541 -> 172.40.0.51:53  CONSULTA
+    Pregunta: www.alpha.unsigned. A
+
+221 10:25:07.021775 172.40.0.51:53 -> 172.40.0.101:43541  RESPUESTA
+    Pregunta: www.alpha.unsigned. A  rcode=NOERROR
+    Respuesta   www.alpha.unsigned.              86400 A      172.40.0.51
+    Autoridad   alpha.unsigned.                  86400 NS     ns.alpha.unsigned.
+    Adicional   ns.alpha.unsigned.               86400 A      172.40.0.51
+
+222 10:25:07.021946 172.40.0.101:53 -> 172.40.0.101:52105  RESPUESTA
+    Pregunta: www.alpha.unsigned. A  rcode=NOERROR
+    Respuesta   www.alpha.unsigned.              86400 A      172.40.0.51
+
+223 10:25:07.255928 172.40.0.101:45636 -> 172.40.0.101:53  CONSULTA
+    Pregunta: www.expired.test. A
+
+224 10:25:07.256277 172.40.0.101:49416 -> 172.40.0.60:53  CONSULTA
+    Pregunta: www.expired.test. A
+
+225 10:25:07.256532 172.40.0.60:53 -> 172.40.0.101:49416  RESPUESTA
+    Pregunta: www.expired.test. A  rcode=NOERROR
+    Autoridad   expired.test.                    86400 NS     ns.expired.test.
+    Autoridad   expired.test.                    86400 DS     e2ab0d0272eea8b90a62e1b785c4d514683fb7fc5a612c57fe31d7973e91cf0310829903
+    Autoridad   expired.test.                    86400 RRSIG  002b0d02000151806b3910cc6b1183cc1fc2047465737400abd4d9f8919b36b4e57bd95e5662891669219d2d92366fa1b3f6b98e7682cd09e2201a47485dade97b20b21fe0438a170b2008e874bfcca53da0f07d5a98d0be
+    Adicional   ns.expired.test.                 86400 A      172.40.0.61
+
+226 10:25:07.256978 172.40.0.101:51881 -> 172.40.0.61:53  CONSULTA
+    Pregunta: www.expired.test. A
+
+227 10:25:07.257256 172.40.0.61:53 -> 172.40.0.101:51881  RESPUESTA
+    Pregunta: www.expired.test. A  rcode=NOERROR
+    Respuesta   www.expired.test.                86400 A      172.40.0.61
+    Respuesta   www.expired.test.                86400 RRSIG  00010d03000151805e0d32805e0be100aaa40765787069726564047465737400ad28bf810cc49fd7737d504e06256d7714d3c660bdf8c92b4b542070f77634b7f4f23e4b7477282682b0cc4c1459acaf815cfa0f77c2dccfe6dc02f72f069b8c
+    Autoridad   expired.test.                    86400 NS     ns.expired.test.
+    Autoridad   expired.test.                    86400 RRSIG  00020d02000151805e0d32805e0be100aaa40765787069726564047465737400a7013338623f5f1eafd6d8a18c87bcc64f7fac2224655dbc614aea9c1d8dbd06f41630c810ff0ca11f47b0a3ad0f66e4f32f7705a4315c0915f45a5dcf5352df
+    Adicional   ns.expired.test.                 86400 A      172.40.0.61
+    Adicional   ns.expired.test.                 86400 RRSIG  00010d03000151805e0d32805e0be100aaa40765787069726564047465737400dc5b9a8355ace08215725087c64d1d2147734991aa32c81b7fbf29c003597c7b15684f84c858bc0acbf10343e845a6db4facc4a8cf5477d74094cefad2369642
+
+228 10:25:07.257540 172.40.0.101:53 -> 172.40.0.101:45636  RESPUESTA
+    Pregunta: www.expired.test. A  rcode=NOERROR
+    Respuesta   www.expired.test.                86400 A      172.40.0.61
+    Respuesta   www.expired.test.                86400 RRSIG  00010d03000151805e0d32805e0be100aaa40765787069726564047465737400ad28bf810cc49fd7737d504e06256d7714d3c660bdf8c92b4b542070f77634b7f4f23e4b7477282682b0cc4c1459acaf815cfa0f77c2dccfe6dc02f72f069b8c
+
+229 10:25:07.491996 172.40.0.101:60092 -> 172.40.0.101:53  CONSULTA
+    Pregunta: www.badalg.test. A
+
+230 10:25:07.494637 172.40.0.101:47711 -> 172.40.0.60:53  CONSULTA
+    Pregunta: www.badalg.test. A
+
+231 10:25:07.494879 172.40.0.60:53 -> 172.40.0.101:47711  RESPUESTA
+    Pregunta: www.badalg.test. A  rcode=NOERROR
+    Autoridad   badalg.test.                     86400 NS     ns.badalg.test.
+    Autoridad   badalg.test.                     86400 DS     69fe0502ccc0e9b0e8d01ee5d8606fffa029e95036692437c50e2f61731154c733e7d5c1
+    Autoridad   badalg.test.                     86400 RRSIG  002b0d02000151806b3910cc6b1183cc1fc2047465737400870862381cc5260fc69348cb4cba041d29bf12b8718f6f141703141c58c1fcdb9c5fc774d4ee97a52d05b0ec8160422baf6a02f699a07ca0bfb1e06bd545f1fd
+    Adicional   ns.badalg.test.                  86400 A      172.40.0.62
+
+232 10:25:07.495403 172.40.0.101:38828 -> 172.40.0.62:53  CONSULTA
+    Pregunta: www.badalg.test. A
+
+233 10:25:07.497240 172.40.0.62:53 -> 172.40.0.101:38828  RESPUESTA
+    Pregunta: www.badalg.test. A  rcode=NOERROR
+    Respuesta   www.badalg.test.                 86400 A      172.40.0.62
+    Respuesta   www.badalg.test.                 86400 RRSIG  00010503000151806b3910cb6b1183cbfe2506626164616c670474657374004c0c266f4967c46d8398e56b56a4f0671353cd48149f594a80922b81a0c2ff4f1c5ee13a36988f22c0fe9886dce63d24cc7abb77ca58066437b02c6edc8ad69e1b2730d68183bbe0ad82c8c7ee9240a84baee63920a5d01b89ad413bfc5d408178787a21af4fd817411485ab57efe4fb889d7024f2ffea643342f0a59d0b97e057de4b3c17307900f94b462d8cc1ca40016a78caf7af5413cd2973a93cf0917387fe0671ad7b75dffdbe359dd207e621ea90280fb3254b9cbd4f228949e36178dbd5007612fe616e71e05e73c8e307abbf2f903bd6324d57a77efe8c4f4a2b022fb548ed03c3679aefc40c92550b4ca08f6f0ab81bb17f9306bd7f6af11c76ba
+    Autoridad   badalg.test.                     86400 NS     ns.badalg.test.
+    Autoridad   badalg.test.                     86400 RRSIG  00020502000151806b3910cb6b1183cbfe2506626164616c6704746573740090bbaa28944c117596ca317afbd727429e336be44dd316e91a17635d3cfbdeb3cd68a689b72d30ec292de18a6cdadc47471428c553a6b231936581aa43181a0c9c76f3002851d894a64521a87c0a1ff96706529e544ca81b6995b40d880596c590860077a1138ff618bef08160dd39473deb013c93bd1cebe3bfd57ecfde1370e4eb203e2ce36efd7b42a1ea375534b9c80695539beaecabea4c2a6e64ecc764b34acea7440b934bf64998c08703dc672d205199f89aac5d9163ff6479cfe01fa6d6f9856d738ab25139e5090300d1be391f191caffaec00c34fc4d8d362beb02f00b41770ae4e0c242660696d376ddc91f08e1c6bbea9c35e31c717e428a783
+    Adicional   ns.badalg.test.                  86400 A      172.40.0.62
+    Adicional   ns.badalg.test.                  86400 RRSIG  00010503000151806b3910cb6b1183cbfe2506626164616c67047465737400b6750deb02ad2f82c26fdce1019ea3fe0bdb883a12c870e344b66f733a8482baaf40d3efa338b6a65e0a3050ab1e2ae91a32c4bd68808db0175bdbfceb8372d8459e1cc39413539954d03b3a1e283ed93dd9e3b42c144c4b1a53896e5d6342fe4b758bb5f026c8cb99a7a2cf1fb8ebe6090a3592841da33b0b0b3f0ce99303bb500566bd51eec26beb6e1bd040b3b2b5979ce98ac5955b8afff3b0fb84c179a47ae404dab7e71f6aa5de645655ade4d72d5ce02962d6d7ed8eee2458d5d788ddd2291709c211451d92d4f8475c31c23fb3b7b7d67466939c8110b1e23b7d7621e08819ee8735d6d5ceb3a5241ff258dcb42c40603d42a508ed661093293cf234
+
+234 10:25:07.497639 172.40.0.101:53 -> 172.40.0.101:60092  RESPUESTA
+    Pregunta: www.badalg.test. A  rcode=NOERROR
+    Respuesta   www.badalg.test.                 86400 A      172.40.0.62
+    Respuesta   www.badalg.test.                 86400 RRSIG  00010503000151806b3910cb6b1183cbfe2506626164616c670474657374004c0c266f4967c46d8398e56b56a4f0671353cd48149f594a80922b81a0c2ff4f1c5ee13a36988f22c0fe9886dce63d24cc7abb77ca58066437b02c6edc8ad69e1b2730d68183bbe0ad82c8c7ee9240a84baee63920a5d01b89ad413bfc5d408178787a21af4fd817411485ab57efe4fb889d7024f2ffea643342f0a59d0b97e057de4b3c17307900f94b462d8cc1ca40016a78caf7af5413cd2973a93cf0917387fe0671ad7b75dffdbe359dd207e621ea90280fb3254b9cbd4f228949e36178dbd5007612fe616e71e05e73c8e307abbf2f903bd6324d57a77efe8c4f4a2b022fb548ed03c3679aefc40c92550b4ca08f6f0ab81bb17f9306bd7f6af11c76ba
+
+235 10:25:07.732444 172.40.0.101:42409 -> 172.40.0.101:53  CONSULTA
+    Pregunta: www.nodds.test. A
+
+236 10:25:07.732758 172.40.0.101:49132 -> 172.40.0.60:53  CONSULTA
+    Pregunta: www.nodds.test. A
+
+237 10:25:07.734106 172.40.0.60:53 -> 172.40.0.101:49132  RESPUESTA
+    Pregunta: www.nodds.test. A  rcode=NOERROR
+    Autoridad   nodds.test.                      86400 NS     ns.nodds.test.
+    Autoridad   TQI26NVD4GP7IJVEAHGBSPK8MFFAB8ET.test.   86400 NSEC3  0100000004c3d4e5f614005572f219b33469a4c39c430e7d7b2c046f6bf9000120
+    Autoridad   TQI26NVD4GP7IJVEAHGBSPK8MFFAB8ET.test.   86400 RRSIG  00320d02000151806b3910cc6b1183cc1fc20474657374004e5ed4a3fff5e99afc8d99bb34476b3360df50917ae7bc6592c7cf587682e97825cec163137ffb080e3aa092b8b0f1c7bb86469576759c4abe1f6e533c1f6366
+    Adicional   ns.nodds.test.                   86400 A      172.40.0.63
+
+238 10:25:07.734378 172.40.0.101:34565 -> 172.40.0.63:53  CONSULTA
+    Pregunta: www.nodds.test. A
+
+239 10:25:07.734569 172.40.0.63:53 -> 172.40.0.101:34565  RESPUESTA
+    Pregunta: www.nodds.test. A  rcode=NOERROR
+    Respuesta   www.nodds.test.                  86400 A      172.40.0.63
+    Respuesta   www.nodds.test.                  86400 RRSIG  00010d03000151806b3910cb6b1183cb56bf056e6f646473047465737400bcb4cafb97ab665647abdf3218f1abfae0534b1feb62abac333c6906e6f12b0300d4044e6a85d634a509f09e33b4150748909366180f0c44dd7a073977d7cfc2
+    Autoridad   nodds.test.                      86400 NS     ns.nodds.test.
+    Autoridad   nodds.test.                      86400 RRSIG  00020d02000151806b3910cb6b1183cb56bf056e6f646473047465737400c8cdfdf6a4e3b2feee57e44f92eb320f2fc45d80b5043ed3c9941410de1682338e8edd1f4a4df5ccfe56121f11447c71027cbe6166f6e42b918d7c67146290cc
+    Adicional   ns.nodds.test.                   86400 A      172.40.0.63
+    Adicional   ns.nodds.test.                   86400 RRSIG  00010d03000151806b3910cb6b1183cb56bf056e6f646473047465737400ab26ba0ada5bb29377f24481bb10816db9d7e29740d4783a0696e9fa6e95f17b31149b37b5b6ccf2117c6cba66b927987246b45355fd10c200b62c9fe21d407a
+
+240 10:25:07.734843 172.40.0.101:53 -> 172.40.0.101:42409  RESPUESTA
+    Pregunta: www.nodds.test. A  rcode=NOERROR
+    Respuesta   www.nodds.test.                  86400 A      172.40.0.63
+    Respuesta   www.nodds.test.                  86400 RRSIG  00010d03000151806b3910cb6b1183cb56bf056e6f646473047465737400bcb4cafb97ab665647abdf3218f1abfae0534b1feb62abac333c6906e6f12b0300d4044e6a85d634a509f09e33b4150748909366180f0c44dd7a073977d7cfc2
+
+241 10:25:07.966681 172.40.0.101:32854 -> 172.40.0.101:53  CONSULTA
+    Pregunta: noexiste.delta.signed. A
+
+242 10:25:07.969330 172.40.0.101:54693 -> 172.40.0.21:53  CONSULTA
+    Pregunta: noexiste.delta.signed. A
+
+243 10:25:07.970690 172.40.0.21:53 -> 172.40.0.101:54693  RESPUESTA
+    Pregunta: noexiste.delta.signed. A  rcode=NXDOMAIN
+    Autoridad   delta.signed.                    86400 SOA    ns.delta.signed. admin.delta.signed. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   delta.signed.                    86400 RRSIG  00060d02000151806b3910cb6b1183cbbf800564656c7461067369676e656400e25560da85cc3f39a3e0f1f5f46b7552a5bd7249d13a2dace854d27a89bd1e96d0db01ea0b68c9576ec40005bffc927d2528afbe9544d1e05bc2204c1a227402
+    Autoridad   delta.signed.                    86400 NSEC   036170690564656c7461067369676e656400000722000000000380
+    Autoridad   delta.signed.                    86400 RRSIG  002f0d02000151806b3910cb6b1183cbbf800564656c7461067369676e656400f4f9fd4aa8ca82298b4de50bb5b5b3b822a089a19af589d905d39954b0ec35883bacc9cc684cbda3042c0853766c3d1f1f6d3bac28833c4e0c862a1b061ca713
+    Autoridad   mail.delta.signed.               86400 NSEC   026e730564656c7461067369676e6564000006400000000003
+    Autoridad   mail.delta.signed.               86400 RRSIG  002f0d03000151806b3910cb6b1183cbbf800564656c7461067369676e65640042ad47466a48ffaaf1de200ab55a5763f8d1a0383fb770b93e965bebc64aaab1292fbcec5d7f100c3f8c4c04feab2854487e54dc49375a7e89a2428413e15351
+
+244 10:25:07.971065 172.40.0.101:53 -> 172.40.0.101:32854  RESPUESTA
+    Pregunta: noexiste.delta.signed. A  rcode=NXDOMAIN
+    Autoridad   mail.delta.signed.               10800 RRSIG  002f0d03000151806b3910cb6b1183cbbf800564656c7461067369676e65640042ad47466a48ffaaf1de200ab55a5763f8d1a0383fb770b93e965bebc64aaab1292fbcec5d7f100c3f8c4c04feab2854487e54dc49375a7e89a2428413e15351
+    Autoridad   mail.delta.signed.               10800 NSEC   026e730564656c7461067369676e6564000006400000000003
+    Autoridad   delta.signed.                    10800 SOA    ns.delta.signed. admin.delta.signed. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   delta.signed.                    10800 RRSIG  00060d02000151806b3910cb6b1183cbbf800564656c7461067369676e656400e25560da85cc3f39a3e0f1f5f46b7552a5bd7249d13a2dace854d27a89bd1e96d0db01ea0b68c9576ec40005bffc927d2528afbe9544d1e05bc2204c1a227402
+    Autoridad   delta.signed.                    10800 RRSIG  002f0d02000151806b3910cb6b1183cbbf800564656c7461067369676e656400f4f9fd4aa8ca82298b4de50bb5b5b3b822a089a19af589d905d39954b0ec35883bacc9cc684cbda3042c0853766c3d1f1f6d3bac28833c4e0c862a1b061ca713
+    Autoridad   delta.signed.                    10800 NSEC   036170690564656c7461067369676e656400000722000000000380
+
+245 10:25:08.204351 172.40.0.101:37814 -> 172.40.0.101:53  CONSULTA
+    Pregunta: noexiste.epsilon.signed. A
+
+246 10:25:08.206773 172.40.0.101:37008 -> 172.40.0.22:53  CONSULTA
+    Pregunta: noexiste.epsilon.signed. A
+
+247 10:25:08.208225 172.40.0.22:53 -> 172.40.0.101:37008  RESPUESTA
+    Pregunta: noexiste.epsilon.signed. A  rcode=NXDOMAIN
+    Autoridad   epsilon.signed.                  86400 SOA    ns.epsilon.signed. admin.epsilon.signed. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   epsilon.signed.                  86400 RRSIG  00060d02000151806b3910cb6b1183cbddab07657073696c6f6e067369676e6564009caacf1abde7ad5806380df70d355bee0988031c5a592f11e8b5ade5dcb1bb6f03b26dc5bba764cd13b6e790ddd8d0b8cd4f24a37800fbe108b6c6c7b5445983
+    Autoridad   G25K27HFV852BR49MCV2M3RM8U1VI4OM.epsilon.signed.   86400 NSEC3  0100000004b2c3d4e514d524a631e395989526392cd888f0fccc74416c61000722000000000290
+    Autoridad   G25K27HFV852BR49MCV2M3RM8U1VI4OM.epsilon.signed.   86400 RRSIG  00320d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e65640045f859228cb73ceee6030d5003c89629acbf62279645cbfa0a5ef7fd20d668b1e5db0301b721c0e2bcc5a631e573b21b348e29a47fb9cbebef7d8e6163b6bddb
+    Autoridad   QKIACCF3IMC9A9HP5JC8HS7SPHQ42R31.epsilon.signed.   86400 NSEC3  0100000004b2c3d4e5142bd57037995502c87c39d4f68ab2669ff1c04d0d0006400000000002
+    Autoridad   QKIACCF3IMC9A9HP5JC8HS7SPHQ42R31.epsilon.signed.   86400 RRSIG  00320d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e656400cba02fd86ea7c3412ec56edbad0cd409209bd91c04a8d88ff5d748c1bc179598dec5354cad462dc57938449e6d17cfa03f12c9087e8a06bcd1626367089dbf2c
+
+248 10:25:08.208642 172.40.0.101:53 -> 172.40.0.101:37814  RESPUESTA
+    Pregunta: noexiste.epsilon.signed. A  rcode=NXDOMAIN
+    Autoridad   epsilon.signed.                  10800 SOA    ns.epsilon.signed. admin.epsilon.signed. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+    Autoridad   epsilon.signed.                  10800 RRSIG  00060d02000151806b3910cb6b1183cbddab07657073696c6f6e067369676e6564009caacf1abde7ad5806380df70d355bee0988031c5a592f11e8b5ade5dcb1bb6f03b26dc5bba764cd13b6e790ddd8d0b8cd4f24a37800fbe108b6c6c7b5445983
+    Autoridad   G25K27HFV852BR49MCV2M3RM8U1VI4OM.epsilon.signed.   10800 RRSIG  00320d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e65640045f859228cb73ceee6030d5003c89629acbf62279645cbfa0a5ef7fd20d668b1e5db0301b721c0e2bcc5a631e573b21b348e29a47fb9cbebef7d8e6163b6bddb
+    Autoridad   G25K27HFV852BR49MCV2M3RM8U1VI4OM.epsilon.signed.   10800 NSEC3  0100000004b2c3d4e514d524a631e395989526392cd888f0fccc74416c61000722000000000290
+    Autoridad   QKIACCF3IMC9A9HP5JC8HS7SPHQ42R31.epsilon.signed.   10800 RRSIG  00320d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e656400cba02fd86ea7c3412ec56edbad0cd409209bd91c04a8d88ff5d748c1bc179598dec5354cad462dc57938449e6d17cfa03f12c9087e8a06bcd1626367089dbf2c
+    Autoridad   QKIACCF3IMC9A9HP5JC8HS7SPHQ42R31.epsilon.signed.   10800 NSEC3  0100000004b2c3d4e5142bd57037995502c87c39d4f68ab2669ff1c04d0d0006400000000002
+
+===== Resumen por dominio =====
+
+[.]
+  .                                86400 NS     ns.root.
+  .                                86400 RRSIG  00020d00000151806b3910cc6b1183cc095b00b34b40ed872b561f0cdbfd36a8af839589f7e6274815ee29be1e3bda4cac76186c1c0ac1cdd2d47f187181feb63089ede37de440821b25463451427b45e701db
+  .                                86400 RRSIG  00300d00000151806b3910cc6b1183cc095b00904aad907102c45f2ce614b71c799b7fffa5c19502d042ef806b0b9f1bc8623ed716f6c5d04a0ba689dfbcf4864bd0918c27e5e6f9761ff3959d96da68f254f3
+  .                                86400 RRSIG  00300d00000151806b3910cc6b1183cc349c00cd5043020c3d1f7b9ba8257c1423830d58ab42978d52fb9ade53574631c199742a94208a1bcae3caec66af725ca3ff06081509d34a8cdf3daf53a08397a46cc8
+  .                                86400 DNSKEY 0100030d1c5425e57bb7ab48137fde82f23ac6ba9fff32ab0d3ed6e081b0c867c3c4d55f7cf9728ed011ef8ea014607ed5b6ee18a15b1e198f99b0198e4360090fb2e663
+  .                                86400 DNSKEY 0101030dad0dc9bb1a2e8826375f316908aff1803dcba199303336424b3dc2bdefa88745139964f583aa9f36dcce038f5c0080d382a9cf2fddf1f9cae30c08f8ac88ceee
+
+[signed.]
+  signed.                          86400 NS     ns.signed.
+  ns.signed.                       86400 A      172.40.0.20
+  signed.                          86400 RRSIG  002b0d01000151806b3910cc6b1183cc095b009623a43c166e6a2d467e87e42574d373999a1eb742a4467e6194fd731a1477b2b70890f19a92be6ec0e7cf2a4969c22f0efcceef571a667e5ccb1e8cb834c77d
+  signed.                          86400 RRSIG  00300d01000151806b3910cc6b1183cc1d38067369676e656400c1a6c4fcaaf5eba62589d680353eb9f6a39fb006ed20bc70e37df8d0a402e2687a7cd71f512dd990dfdecc56daeca4a99f376347b26e5562d04f120a33e04c43
+  signed.                          86400 RRSIG  00300d01000151806b3910cc6b1183cc6c19067369676e6564004f6a1d081208d7f47864bc42965801f03221727b4f997dc2a840d90336fdec01f42f4cd17f0934a6a73eca4f70135da72346b75ba94f867d10f9bc6a697f87aa
+  signed.                          86400 DNSKEY 0100030d95e7cc24ea9e838e7b4921f9dad68986ab2b475b39e6821566200e71883e5c6c248235e4fa442c72b42ba5b4678a427a3aad43d8c03753a416927278059e9985
+  signed.                          86400 DNSKEY 0101030d6442e7f7960bb5aec1e3f21e1cd476203e0a7b8af9b0b4d1a365aba26e1fd57562774f0fcddb112e9173a56e8279ea09416723b2f5341af645337ab7805ca4e8
+  signed.                          86400 DS     6c190d0270b3d75633f7310f4e2fbc79d3e04e7e250eb909503bf9b6bb1db9c26b2415f6
+
+[test.]
+  test.                            86400 NS     ns.test.
+  ns.test.                         86400 A      172.40.0.60
+  test.                            86400 RRSIG  002b0d01000151806b3910cc6b1183cc095b00b892349810b16dfd6811a133f2a3b404a69acdddb63d31aff63983cc91cbb2409172ad242916b4690c59bea49de6bb4ee6aea4ad5665db99cc36b21da01f31bf
+  test.                            86400 RRSIG  00300d01000151806b3910cc6b1183cc1fc20474657374001b00bb4ffa0b331ef749d607ccfe9a75c91f55cd31dc0ab39739c11c3c09dfd3880b3e5ac13eda70d0cf96dfb9a09062261eaf6400326061d35b68e457567adc
+  test.                            86400 RRSIG  00300d01000151806b3910cc6b1183cc976c047465737400d66cd46ac4506158d823de3527c322df763349331ce633aecaad2517c96258967fabd204505a0d5a73c52994dc4267b9209cf578d4cdc7f416bffa1997f56c3e
+  test.                            86400 DNSKEY 0100030de7cea3cca347395cc06ca31efb5fa0ac1da145762bac0266a8eeab0545b8701440b11ba6df5a8c8755d0792e362403b2cc847090e24c4bb5908b9f3d61134bf0
+  test.                            86400 DNSKEY 0101030de00188cabb5cd5b80f86d51f9c83998e3abc06615bddd991a63c7e3d80edecde4db6cf739314ccc78688ba6a2a2edb8d1a5f5face0c0422d38c17ba7a1b5bf23
+  test.                            86400 DS     976c0d024d82940c4dfbc4bcbc69bf344ef09331736d2061859348316f53b690f5bde920
+
+[unsigned.]
+  .                                10800 SOA    ns.root. admin.root. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+  .                                10800 RRSIG  00060d00000151806b3910cc6b1183cc095b009b8c7dbee99248b3d361df09ebbe21a5a3e63190e81e2fb757333b54a7cca7baa2ccd2af3dc167bb3cb18965320a1401ee079bfed2d2da507e50278b548281fa
+  R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   10800 RRSIG  00320d01000151806b3910cc6b1183cc095b00ab4152ed87a0318c0e9845b6ad7ba022d6b6b714fa03a46bd5fcf55b21e268ee4a3013d998d8b29201c00310aef6fd35a96965bd7ec48928c14dbcec9fecf995
+  R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   10800 NSEC3  0100000004a1b2c3d414db3aaa32719f8db67a745838c1477b554b4383a6000120
+
+[beta.signed.]
+  beta.signed.                     86400 NS     ns.beta.signed.
+  ns.beta.signed.                  86400 A      172.40.0.30
+  beta.signed.                     86400 RRSIG  002b0d02000151806b3910cc6b1183cc1d38067369676e6564008af2a338ac6311301bf435bc8bf8b6ce00a9c893a4e516624cab03ad2f618260247e9807aac4753973518af7dc87fbf71cfac75a8df1fd3bacd8c041cc47c1ae
+  beta.signed.                     86400 RRSIG  00300d02000151806b3910ca6b1183ca974a0462657461067369676e6564009d5c8da0b7d95cd0b71892ea3bb1fee40f1a4ad803530a075456e0b322c276be722851ade6f3eef35f0a555fe493a722bf29807e7a3426b095c751acaccb7c1f
+  beta.signed.                     86400 RRSIG  00300d02000151806b3910ca6b1183ca98ed0462657461067369676e656400cabb017e23f04c6ddea97a8c9269c1f22f6eea6a1606e82a4a652e9a369207575486bc22cc74f0d6d725d218cf73ba7affbbc355103ad0ad9bdf2902e58d3b17
+  beta.signed.                     86400 DNSKEY 0100030d07cc48fea8edb2e41bca717d1d787f85fbf787e6ac7f69d18317dadd48bfdfd5d2e9505bb8360329d26849529fc48d65dd69fe2b1186b158a73f9bf66c6f25fd
+  beta.signed.                     86400 DNSKEY 0101030d27e0685c78049849c3465861880b8e0fb8935f4369327003f1008c7a75f5fe05f082b6395b9b4948510d7490867b05e03f6164dab0abee35aa731bb130b3087f
+  beta.signed.                     86400 DS     98ed0d0202b12dcd32d922bf24983f86124aad724f8131fa14188a56062a44403e666f3e
+
+[delta.signed.]
+  delta.signed.                    86400 NS     ns.delta.signed.
+  ns.delta.signed.                 86400 A      172.40.0.21
+  delta.signed.                    86400 RRSIG  002b0d02000151806b3910cc6b1183cc1d38067369676e656400b435b98234cd6508e2745481d9eba5cf009f7dfd1f8be66a091f7e449e9622e27d1a23d40cdddacd72c05c6ff19ade91261b06184b5b36823b86fbfaf2a05888
+  delta.signed.                    86400 RRSIG  00300d02000151806b3910cb6b1183cb627d0564656c7461067369676e656400e4a3727a1e6b1ba6e8638d7e48a1c09b70db4905d38538216d0aa6f1337f53aba6cd37076cc08ce89c4f027a3ae4160a684216052d5abea049d304fc52ba84ce
+  delta.signed.                    86400 RRSIG  00300d02000151806b3910cb6b1183cbbf800564656c7461067369676e656400d4ac8a1457d576fd74134f0a08547541dd971ad183ad4127282e4a3d88d61e4ca5e54d9542410c13ac67f01930ed8bf8fbb5d9055bbf4342a9dbe040eaf3095e
+  delta.signed.                    86400 DNSKEY 0100030dd58fc8f85126b9ec4615ecf04e88c9a3bafd83c8e4a4076d69b5d98cdcfc67d783d653a3081688029249742b67e8a868571e862c891a782850fe7002e483114c
+  delta.signed.                    86400 DNSKEY 0101030d8f967d545c221d14dbef6a42506d93ceb6329d352b6de77bf3c9ba94e03b6aba4eafd2fd6c88a94ae8ef4521576cacc4b3e732e4db6731f2b5ca36e917b4ebe8
+  delta.signed.                    86400 DS     627d0d027094c0c55869aee7e1e67b79b3f9224234226b94560d3f57158d94e0c823ff59
+
+[epsilon.signed.]
+  epsilon.signed.                  86400 NS     ns.epsilon.signed.
+  ns.epsilon.signed.               86400 A      172.40.0.22
+  epsilon.signed.                  86400 RRSIG  002b0d02000151806b3910cc6b1183cc1d38067369676e656400a8e2dad7e8c6c8cd85fc33a85b67c3faadf12390f7963aad899d6fceb14160f643ed247b71c140055cf0fd2700f188421cac5526856b53be0445ba0bf0570ea0
+  epsilon.signed.                  86400 RRSIG  00300d02000151806b3910cb6b1183cb605307657073696c6f6e067369676e656400558a6736a4018d8b718f888565d260ef38b27859f55a4de6d5d457bc576b2af9712023efb1d66b1ba48e3011ca7712bb72b5abc13cb73d1409300d763a160ac8
+  epsilon.signed.                  86400 RRSIG  00300d02000151806b3910cb6b1183cbddab07657073696c6f6e067369676e65640006ad02736da54ca3b3334df3ea6114d518807756e6be6ec3c32b374c8b5c164862c07d560e4cb62dd3316d7d7d9716714367e5e7f8c2e8bfefa4d6e8d62e0f17
+  epsilon.signed.                  86400 DNSKEY 0100030d54424ecbd21d412b66ba98e725d94c510e7eb09c9a349db593aeab715993829e22573cd06a717211cc410d672e7a07de1bee4639d2b307025c282820b312e040
+  epsilon.signed.                  86400 DNSKEY 0101030d7e1f8e478147891d31b72f2bf373c20fe8240f83498789f764e503543bb145b9b304ec29998cf1e6ec7c35489ff9e67eac678375af2bf3f4366cbf8079be64bf
+  epsilon.signed.                  86400 DS     60530d02f72b97eba5e07d931f6093b9b8f7d837f43948ef4ee352de6c78dbf2bb9aac34
+
+[www.beta.signed.]
+  beta.signed.                     86400 NS     ns.beta.signed.
+  ns.beta.signed.                  86400 A      172.40.0.30
+  www.beta.signed.                 86400 A      172.40.0.30
+  beta.signed.                     86400 RRSIG  00020d02000151806b3910ca6b1183ca974a0462657461067369676e6564007f84985c6ee1201991a9b301fcaedd6529fbefc0e135ab533056c093c74017c88a81a5053f060bb056ef6d0dff8f5f8510fc24b3f3bc5963b708a6f04a90f066
+  ns.beta.signed.                  86400 RRSIG  00010d03000151806b3910ca6b1183ca974a0462657461067369676e656400807190bdd60de7f8403b9016afbdc58842016e166d8c704ec614d35c5af869385085f47465af1c144a0a407d1f67c42ef6df1048e09e4933dbfd6d0d3dbec26b
+  www.beta.signed.                 86400 RRSIG  00010d03000151806b3910ca6b1183ca974a0462657461067369676e65640084fa34986e2cce16f86a2e89ea94c32f1ffc358e94fef7b5e9f21941d2774f04f8af7321f6a62862c97b47cd2963b9a57011f367acb44d0c1a59311a96276ed4
+
+[www.delta.signed.]
+  delta.signed.                    86400 NS     ns.delta.signed.
+  ns.delta.signed.                 86400 A      172.40.0.21
+  www.delta.signed.                86400 A      172.40.0.21
+  delta.signed.                    86400 RRSIG  00020d02000151806b3910cb6b1183cbbf800564656c7461067369676e6564008884f4284e0bb9aa14a336ed7a20da0ed3cfca345c4ac0bd0a98fdd4611353bc98a93d4eae3f9356c0db3068426404271ddc95272f249c4be7d8e4c1bd9a0080
+  ns.delta.signed.                 86400 RRSIG  00010d03000151806b3910cb6b1183cbbf800564656c7461067369676e656400e4e85b8416ec7b1cf896a9a0cfe14eda8a79983ed3ccbf0a57fcaa8455834058027535893f16abc295ba9a0cb98ee2bbed09190e6cf989e31ad60a61ad5cbd73
+  www.delta.signed.                86400 RRSIG  00010d03000151806b3910cb6b1183cbbf800564656c7461067369676e656400804160c6f2b157670b94800478318120456a5080ca3b013745c88de5de30b6cc5457bd1ec1edbde6e3a084d136731b465981c1809368234fe1ae34977b63778b
+
+[www.epsilon.signed.]
+  epsilon.signed.                  86400 NS     ns.epsilon.signed.
+  ns.epsilon.signed.               86400 A      172.40.0.22
+  www.epsilon.signed.              86400 A      172.40.0.22
+  epsilon.signed.                  86400 RRSIG  00020d02000151806b3910cb6b1183cbddab07657073696c6f6e067369676e6564004576e2d3b4a6a9787ee12de9df16e58ef8332a0ca002367add26a2d266f54b8fae175ae1def9b37608480a65520f0c1daa303e5499da44d6f0d82d43cbc3e17a
+  ns.epsilon.signed.               86400 RRSIG  00010d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e656400e641a85cb7261e6a5f91ede0cb85f3f753b6dc24b4d04226b4e4e391dda5a706380f8b696e362a7b51eed4414ad3a429a0fb298576f3b6a1a366170e77c82146
+  www.epsilon.signed.              86400 RRSIG  00010d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e656400012489492291ad15a3f07b69a67d68b810c2dbf75f42cb8aad8a3a0e8cf1d39103f12779997c90a8f1183a87c7c1bd9709aab9d395eb2960b74ed6791ef35366
+
+[www.gamma.signed.]
+  gamma.signed.                    86400 NS     ns.gamma.signed.
+  ns.gamma.signed.                 86400 A      172.40.0.40
+  www.gamma.signed.                86400 A      172.40.0.40
+  UJMEHR5TUTGPPJK6L6G0VJEV49Q1G2VI.signed.   86400 RRSIG  00320d02000151806b3910cc6b1183cc1d38067369676e65640056011e69eef06052c4bbc71dbc3b3fd4043e48d10cbfdb330c19337cfd0f91159c92839cd72db58d5f844cb20e2e0e4621cd2ed880792b9e063b2427a51cebd5
+  UJMEHR5TUTGPPJK6L6G0VJEV49Q1G2VI.signed.   86400 NSEC3  0100000004a1b2c3d414323532d5f4411446b336178cb47cd1bc8ca69e6e000120
+
+[gamma.signed.]
+  signed.                          86400 SOA    ns.signed. admin.signed. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+  UJMEHR5TUTGPPJK6L6G0VJEV49Q1G2VI.signed.   86400 RRSIG  00320d02000151806b3910cc6b1183cc1d38067369676e65640056011e69eef06052c4bbc71dbc3b3fd4043e48d10cbfdb330c19337cfd0f91159c92839cd72db58d5f844cb20e2e0e4621cd2ed880792b9e063b2427a51cebd5
+  UJMEHR5TUTGPPJK6L6G0VJEV49Q1G2VI.signed.   86400 NSEC3  0100000004a1b2c3d414323532d5f4411446b336178cb47cd1bc8ca69e6e000120
+  signed.                          86400 RRSIG  00060d01000151806b3910cc6b1183cc1d38067369676e656400304e66075037892ead3f51bed841a5b182a54285559aa6b34f6a871ee310981971e4ee3b27137a742268fdbfbb29824a059aaea210a7a88c2ead3ae52b1f8f8b
+
+[www.zeta.signed.]
+  zeta.signed.                     86400 NS     ns.zeta.signed.
+  ns.zeta.signed.                  86400 A      172.40.0.23
+  www.zeta.signed.                 86400 A      172.40.0.23
+  6M0F5DS6FBAPBAHN84BTL3PQ6JNMSK0S.signed.   86400 RRSIG  00320d02000151806b3910cc6b1183cc1d38067369676e6564001ad7cfa91a7c17898f9ea3e8c1671bbd3b14ae03a126ee04aaaf6f1c493283a0cdc026fb820d3fa66d4f21c5f033427db192e8a9ab55937f2e01d53eaba2ae69
+  6M0F5DS6FBAPBAHN84BTL3PQ6JNMSK0S.signed.   86400 NSEC3  0100000004a1b2c3d41440aec2f4528cc9f317f7586414cabefe9532b213000120
+
+[zeta.signed.]
+  signed.                          86400 SOA    ns.signed. admin.signed. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+  6M0F5DS6FBAPBAHN84BTL3PQ6JNMSK0S.signed.   86400 RRSIG  00320d02000151806b3910cc6b1183cc1d38067369676e6564001ad7cfa91a7c17898f9ea3e8c1671bbd3b14ae03a126ee04aaaf6f1c493283a0cdc026fb820d3fa66d4f21c5f033427db192e8a9ab55937f2e01d53eaba2ae69
+  6M0F5DS6FBAPBAHN84BTL3PQ6JNMSK0S.signed.   86400 NSEC3  0100000004a1b2c3d41440aec2f4528cc9f317f7586414cabefe9532b213000120
+  signed.                          86400 RRSIG  00060d01000151806b3910cc6b1183cc1d38067369676e656400304e66075037892ead3f51bed841a5b182a54285559aa6b34f6a871ee310981971e4ee3b27137a742268fdbfbb29824a059aaea210a7a88c2ead3ae52b1f8f8b
+
+[www.alpha.unsigned.]
+  alpha.unsigned.                  86400 NS     ns.alpha.unsigned.
+  unsigned.                        86400 NS     ns.unsigned.
+  ns.alpha.unsigned.               86400 A      172.40.0.51
+  ns.unsigned.                     86400 A      172.40.0.50
+  www.alpha.unsigned.              86400 A      172.40.0.51
+  R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   86400 RRSIG  00320d01000151806b3910cc6b1183cc095b00ab4152ed87a0318c0e9845b6ad7ba022d6b6b714fa03a46bd5fcf55b21e268ee4a3013d998d8b29201c00310aef6fd35a96965bd7ec48928c14dbcec9fecf995
+  R08T453RSN6RGE83GT3Q6F94ETTVEDGO.   86400 NSEC3  0100000004a1b2c3d414db3aaa32719f8db67a745838c1477b554b4383a6000120
+
+[www.expired.test.]
+  expired.test.                    86400 NS     ns.expired.test.
+  ns.expired.test.                 86400 A      172.40.0.61
+  www.expired.test.                86400 A      172.40.0.61
+  expired.test.                    86400 RRSIG  00020d02000151805e0d32805e0be100aaa40765787069726564047465737400a7013338623f5f1eafd6d8a18c87bcc64f7fac2224655dbc614aea9c1d8dbd06f41630c810ff0ca11f47b0a3ad0f66e4f32f7705a4315c0915f45a5dcf5352df
+  expired.test.                    86400 RRSIG  002b0d02000151806b3910cc6b1183cc1fc2047465737400abd4d9f8919b36b4e57bd95e5662891669219d2d92366fa1b3f6b98e7682cd09e2201a47485dade97b20b21fe0438a170b2008e874bfcca53da0f07d5a98d0be
+  expired.test.                    86400 DS     e2ab0d0272eea8b90a62e1b785c4d514683fb7fc5a612c57fe31d7973e91cf0310829903
+  ns.expired.test.                 86400 RRSIG  00010d03000151805e0d32805e0be100aaa40765787069726564047465737400dc5b9a8355ace08215725087c64d1d2147734991aa32c81b7fbf29c003597c7b15684f84c858bc0acbf10343e845a6db4facc4a8cf5477d74094cefad2369642
+  www.expired.test.                86400 RRSIG  00010d03000151805e0d32805e0be100aaa40765787069726564047465737400ad28bf810cc49fd7737d504e06256d7714d3c660bdf8c92b4b542070f77634b7f4f23e4b7477282682b0cc4c1459acaf815cfa0f77c2dccfe6dc02f72f069b8c
+
+[expired.test.]
+  expired.test.                    86400 RRSIG  00300d02000151805e0d32805e0be100aaa407657870697265640474657374005ea80cdf96cb390388fdf73b5435ff9756cc9e39ac34a95d0b5088b3905cf311a2962e349a977a640120c6555b871f78b2697ca5f2b560303fa4298033de3117
+  expired.test.                    86400 RRSIG  00300d02000151805e0d32805e0be100e2ab0765787069726564047465737400ae37afe1ab75569f7493d32a060d791d56a46223a7448d10a5c2a74bb565df5cc07195d34fb4d62598f9fa30f5aca43f708a6da0f730a2aeca0fa6dddf32ff74
+  expired.test.                    86400 DNSKEY 0100030d981359b9e975be031b79a5767f6b4bb6662dd7b54ad7811b003f0c38368a2c7155281359c97a7dae5988ba482d97c8c58d23146cc01a736f685b8150c6f3c864
+  expired.test.                    86400 DNSKEY 0101030d7581994bae4c980866ee96bd8179eb1b94968e7bd36121cb999498d328da7accc7b76b7fa87c7bea3ccc7dea1f51014e215a7fe4b89462983fb6a8af94bbc46a
+
+[ns.expired.test.]
+  expired.test.                    86400 SOA    ns.expired.test. admin.expired.test. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+  expired.test.                    86400 NS     ns.expired.test.
+  test.                            86400 NS     ns.test.
+  ns.expired.test.                 86400 A      172.40.0.61
+  ns.test.                         86400 A      172.40.0.60
+  ETQNVNN7F4DABT70B1SL622LU27NR2LV.expired.test.   86400 RRSIG  00320d03000151805e0d32805e0be100aaa407657870697265640474657374000857e557b95dda4868774b2453340d8d02c06ecb66aa483bc4f9faac75d46a2f5cbfa888c9331aa5bd4c7d5fc253b5b879d75961af83b73c77c306386756bf2f
+  ETQNVNN7F4DABT70B1SL622LU27NR2LV.expired.test.   86400 NSEC3  0100000004d4e5f6a11484f88bff6b119c148a9b4f1acede34d9cc8136800006400000000002
+  expired.test.                    86400 RRSIG  00060d02000151805e0d32805e0be100aaa4076578706972656404746573740004b00363c350b0f61a499ff2a8b12201e82a1ecb45428a39a1c07399fd8efaa3a08a5d804414321b78bfaab5bfbaa50af705e629d1dcc25d8ee1a8fdc60be286
+  expired.test.                    86400 RRSIG  002b0d02000151806b3910cc6b1183cc1fc2047465737400abd4d9f8919b36b4e57bd95e5662891669219d2d92366fa1b3f6b98e7682cd09e2201a47485dade97b20b21fe0438a170b2008e874bfcca53da0f07d5a98d0be
+  expired.test.                    86400 DS     e2ab0d0272eea8b90a62e1b785c4d514683fb7fc5a612c57fe31d7973e91cf0310829903
+  test.                            86400 RRSIG  002b0d01000151806b3910cc6b1183cc095b00b892349810b16dfd6811a133f2a3b404a69acdddb63d31aff63983cc91cbb2409172ad242916b4690c59bea49de6bb4ee6aea4ad5665db99cc36b21da01f31bf
+  test.                            86400 DS     976c0d024d82940c4dfbc4bcbc69bf344ef09331736d2061859348316f53b690f5bde920
+
+[www.badalg.test.]
+  badalg.test.                     86400 NS     ns.badalg.test.
+  ns.badalg.test.                  86400 A      172.40.0.62
+  www.badalg.test.                 86400 A      172.40.0.62
+  badalg.test.                     86400 RRSIG  00020502000151806b3910cb6b1183cbfe2506626164616c6704746573740090bbaa28944c117596ca317afbd727429e336be44dd316e91a17635d3cfbdeb3cd68a689b72d30ec292de18a6cdadc47471428c553a6b231936581aa43181a0c9c76f3002851d894a64521a87c0a1ff96706529e544ca81b6995b40d880596c590860077a1138ff618bef08160dd39473deb013c93bd1cebe3bfd57ecfde1370e4eb203e2ce36efd7b42a1ea375534b9c80695539beaecabea4c2a6e64ecc764b34acea7440b934bf64998c08703dc672d205199f89aac5d9163ff6479cfe01fa6d6f9856d738ab25139e5090300d1be391f191caffaec00c34fc4d8d362beb02f00b41770ae4e0c242660696d376ddc91f08e1c6bbea9c35e31c717e428a783
+  badalg.test.                     86400 RRSIG  002b0d02000151806b3910cc6b1183cc1fc2047465737400870862381cc5260fc69348cb4cba041d29bf12b8718f6f141703141c58c1fcdb9c5fc774d4ee97a52d05b0ec8160422baf6a02f699a07ca0bfb1e06bd545f1fd
+  badalg.test.                     86400 DS     69fe0502ccc0e9b0e8d01ee5d8606fffa029e95036692437c50e2f61731154c733e7d5c1
+  ns.badalg.test.                  86400 RRSIG  00010503000151806b3910cb6b1183cbfe2506626164616c67047465737400b6750deb02ad2f82c26fdce1019ea3fe0bdb883a12c870e344b66f733a8482baaf40d3efa338b6a65e0a3050ab1e2ae91a32c4bd68808db0175bdbfceb8372d8459e1cc39413539954d03b3a1e283ed93dd9e3b42c144c4b1a53896e5d6342fe4b758bb5f026c8cb99a7a2cf1fb8ebe6090a3592841da33b0b0b3f0ce99303bb500566bd51eec26beb6e1bd040b3b2b5979ce98ac5955b8afff3b0fb84c179a47ae404dab7e71f6aa5de645655ade4d72d5ce02962d6d7ed8eee2458d5d788ddd2291709c211451d92d4f8475c31c23fb3b7b7d67466939c8110b1e23b7d7621e08819ee8735d6d5ceb3a5241ff258dcb42c40603d42a508ed661093293cf234
+  www.badalg.test.                 86400 RRSIG  00010503000151806b3910cb6b1183cbfe2506626164616c670474657374004c0c266f4967c46d8398e56b56a4f0671353cd48149f594a80922b81a0c2ff4f1c5ee13a36988f22c0fe9886dce63d24cc7abb77ca58066437b02c6edc8ad69e1b2730d68183bbe0ad82c8c7ee9240a84baee63920a5d01b89ad413bfc5d408178787a21af4fd817411485ab57efe4fb889d7024f2ffea643342f0a59d0b97e057de4b3c17307900f94b462d8cc1ca40016a78caf7af5413cd2973a93cf0917387fe0671ad7b75dffdbe359dd207e621ea90280fb3254b9cbd4f228949e36178dbd5007612fe616e71e05e73c8e307abbf2f903bd6324d57a77efe8c4f4a2b022fb548ed03c3679aefc40c92550b4ca08f6f0ab81bb17f9306bd7f6af11c76ba
+
+[badalg.test.]
+  badalg.test.                     86400 RRSIG  00300502000151806b3910cb6b1183cb69fe06626164616c6704746573740071603c28d1eaa685ee1d7862be5d52e745c1a0176d28e4fa7edc04132b9739657d05882a3811d6808a2476ec9c81f44a7b0c2292d6e8ab2252804179dfbe054ad69e3177048837725b1702661438ddcaa44fd880ae59e6be7c353829d9be5c5b677157721657bb48a3edd928c32603c0d0c672876d253a3bce62618beb38be7d5b84d3326cd3cf9c522c1e47c0a8b255751109b1a4a6b75adbb411fd5d843c4707fdf6a8b454ad3e8b0180c716462820c8bf03e184a81aac23038a9cf0c5aa5b6812ad6e04141befecc5f7d9d6515e9e8540f0970facae9c1b7964b5a281b2af362a8d93cb17a023ea48959bbde4fe1b179537d9ebbf89d771a536e09183b0d0
+  badalg.test.                     86400 RRSIG  00300502000151806b3910cb6b1183cbfe2506626164616c67047465737400437f0e7f472e7ca835a2b563c9b7017ca1f458aa19a9147eef6cb36013509b887e1dfd90e1af82c677434d4469bbba64fbaaf70bf4c1316821cc66bbd30d9650997f7c91600140ac1a29ac1736482c35c09f410dea6f9345c91b6c67eb756facd493f91828dbf479eff9bbce28924e0c5142e7c028c6851f67d208a6fc58b2742a6a8e91e9ec007473468c9612a265b61d74d59cc8100f01828032aff1a653543512d4d120cdf558551919cc3b7350cab611a052df07bbd95b84e8e3fcaf051da52df7acaa88e04c35baa21d3965c6ca84e48c17226529e59a3773a79c74ec378653e09ed235d7ceacde6796d8602be320b3a491295d3fd76d5c8df7a727fd5a
+  badalg.test.                     86400 DNSKEY 0100030503010001eb0d5145122a02661969e12c0af26bb8e2ce9445c2707405104fceaf0082b089454cc2c943a1e130e7eda77acaf7bf333186916ca25d3670bde30e486ac3c24aa0796482f74e00166718bcd24bd3c605f0afb03492c83d3f2dc04a767a4ea01c08441905a9737eb6c8f8533ba4d9e6a8391c48e1974fe2620da7171ed167107cd4b38423e1ac212a527f68906779b9d179e03dee9c5282ed2db79102780d55bc2781d46706376148678bdecdf86a12b3b0e4e0ca9c02edf83c35cc4979817b693badba6719ca2ac7c7362b957991ab7c2b214fc6a3f4320d6f7b971a00b6173a659d13004163d7b17af3efc5cf4f08be78b7bf4dd9440588e73126f645af8815
+  badalg.test.                     86400 DNSKEY 0101030503010001d314ff8e4fc5fae0ea7782f22db958c4eefabba6403282efd0441531e11db973ed27ebaf0bf06ca8135bfdd35caf5af830da54f338ff68c0b07d4734a75c70671d8a4c5b40aceef359a7b6c23d8b187273f895885033c335ed0524250be0185ed612067d83be027187bb22628ac5c1fe57232d0b467915941da46a00ba55b390e1b2c2a9ecea6cda43d1bc4044729f17c1003ad9d00626c18f506bf488d9ffe8b6ba78ed54b5567dd1f61dd68f1fd557644efd0113c9247e87556c1a5c41c096dcf2d7caf98977ea46d18372708d376c43c40a6b5cebe3a10b43f5c1b77f625d5be738434e0026fd47baa288d21ced34b1e1ebd7e9198223181bb797fc939597
+
+[www.nodds.test.]
+  nodds.test.                      86400 NS     ns.nodds.test.
+  ns.nodds.test.                   86400 A      172.40.0.63
+  www.nodds.test.                  86400 A      172.40.0.63
+  TQI26NVD4GP7IJVEAHGBSPK8MFFAB8ET.test.   86400 RRSIG  00320d02000151806b3910cc6b1183cc1fc20474657374004e5ed4a3fff5e99afc8d99bb34476b3360df50917ae7bc6592c7cf587682e97825cec163137ffb080e3aa092b8b0f1c7bb86469576759c4abe1f6e533c1f6366
+  TQI26NVD4GP7IJVEAHGBSPK8MFFAB8ET.test.   86400 NSEC3  0100000004c3d4e5f614005572f219b33469a4c39c430e7d7b2c046f6bf9000120
+  nodds.test.                      86400 RRSIG  00020d02000151806b3910cb6b1183cb56bf056e6f646473047465737400c8cdfdf6a4e3b2feee57e44f92eb320f2fc45d80b5043ed3c9941410de1682338e8edd1f4a4df5ccfe56121f11447c71027cbe6166f6e42b918d7c67146290cc
+  ns.nodds.test.                   86400 RRSIG  00010d03000151806b3910cb6b1183cb56bf056e6f646473047465737400ab26ba0ada5bb29377f24481bb10816db9d7e29740d4783a0696e9fa6e95f17b31149b37b5b6ccf2117c6cba66b927987246b45355fd10c200b62c9fe21d407a
+  www.nodds.test.                  86400 RRSIG  00010d03000151806b3910cb6b1183cb56bf056e6f646473047465737400bcb4cafb97ab665647abdf3218f1abfae0534b1feb62abac333c6906e6f12b0300d4044e6a85d634a509f09e33b4150748909366180f0c44dd7a073977d7cfc2
+
+[nodds.test.]
+  test.                            86400 SOA    ns.test. admin.test. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+  TQI26NVD4GP7IJVEAHGBSPK8MFFAB8ET.test.   86400 RRSIG  00320d02000151806b3910cc6b1183cc1fc20474657374004e5ed4a3fff5e99afc8d99bb34476b3360df50917ae7bc6592c7cf587682e97825cec163137ffb080e3aa092b8b0f1c7bb86469576759c4abe1f6e533c1f6366
+  TQI26NVD4GP7IJVEAHGBSPK8MFFAB8ET.test.   86400 NSEC3  0100000004c3d4e5f614005572f219b33469a4c39c430e7d7b2c046f6bf9000120
+  nodds.test.                      86400 RRSIG  00300d02000151806b3910cb6b1183cb56bf056e6f646473047465737400e96a6fd41d1aa4d1f7f10e57b621a744349b1046c197cfe9d5db5d1251af196c71c6974302dffe93289fa4cc9a8a516b936475f8dd31df9176c89c34a9ded38d
+  nodds.test.                      86400 RRSIG  00300d02000151806b3910cb6b1183cb95a6056e6f6464730474657374001f3d6117c675a98f872abd261bf2a375f024e9a2b157534b2c83c2b234c223c662dee934eb11710d95be48e05f4a05e05f32f61a5ba2e70c9701fb9b295e9ae0
+  nodds.test.                      86400 DNSKEY 0100030d71727329df8499d08f14fdd862bb0099ff5cd258934f81553a71326ed1e3be9e9b3087add2d6565bcde32f874aababa30a8eb362a7c4c6b7eaadb32e0cef09bf
+  nodds.test.                      86400 DNSKEY 0101030d19a320368cc946848742a44f4525cbbf7cfb2f4aa07c4d85590abc578f3a37cd7a083242e01182cca6ccc686a222a2e1bb7927728fac729f2997359a7fc24b9c
+  test.                            86400 RRSIG  00060d01000151806b3910cc6b1183cc1fc20474657374003ef837fffacf85c409c038d6886c1c3cc3f5674bbb06b81abc00ce55a3e851b5a600404fa07b3300ee9d2e7a74186f4f4d75c0cb95e38132be40f78b626c1dcb
+
+[noexiste.delta.signed.]
+  delta.signed.                    10800 SOA    ns.delta.signed. admin.delta.signed. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+  delta.signed.                    10800 RRSIG  00060d02000151806b3910cb6b1183cbbf800564656c7461067369676e656400e25560da85cc3f39a3e0f1f5f46b7552a5bd7249d13a2dace854d27a89bd1e96d0db01ea0b68c9576ec40005bffc927d2528afbe9544d1e05bc2204c1a227402
+  delta.signed.                    10800 RRSIG  002f0d02000151806b3910cb6b1183cbbf800564656c7461067369676e656400f4f9fd4aa8ca82298b4de50bb5b5b3b822a089a19af589d905d39954b0ec35883bacc9cc684cbda3042c0853766c3d1f1f6d3bac28833c4e0c862a1b061ca713
+  delta.signed.                    10800 NSEC   036170690564656c7461067369676e656400000722000000000380
+  mail.delta.signed.               10800 RRSIG  002f0d03000151806b3910cb6b1183cbbf800564656c7461067369676e65640042ad47466a48ffaaf1de200ab55a5763f8d1a0383fb770b93e965bebc64aaab1292fbcec5d7f100c3f8c4c04feab2854487e54dc49375a7e89a2428413e15351
+  mail.delta.signed.               10800 NSEC   026e730564656c7461067369676e6564000006400000000003
+
+[noexiste.epsilon.signed.]
+  epsilon.signed.                  10800 SOA    ns.epsilon.signed. admin.epsilon.signed. serial=2026120301 refresh=3600 retry=900 expire=604800 minimum=86400
+  G25K27HFV852BR49MCV2M3RM8U1VI4OM.epsilon.signed.   10800 RRSIG  00320d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e65640045f859228cb73ceee6030d5003c89629acbf62279645cbfa0a5ef7fd20d668b1e5db0301b721c0e2bcc5a631e573b21b348e29a47fb9cbebef7d8e6163b6bddb
+  G25K27HFV852BR49MCV2M3RM8U1VI4OM.epsilon.signed.   10800 NSEC3  0100000004b2c3d4e514d524a631e395989526392cd888f0fccc74416c61000722000000000290
+  QKIACCF3IMC9A9HP5JC8HS7SPHQ42R31.epsilon.signed.   10800 RRSIG  00320d03000151806b3910cb6b1183cbddab07657073696c6f6e067369676e656400cba02fd86ea7c3412ec56edbad0cd409209bd91c04a8d88ff5d748c1bc179598dec5354cad462dc57938449e6d17cfa03f12c9087e8a06bcd1626367089dbf2c
+  QKIACCF3IMC9A9HP5JC8HS7SPHQ42R31.epsilon.signed.   10800 NSEC3  0100000004b2c3d4e5142bd57037995502c87c39d4f68ab2669ff1c04d0d0006400000000002
+  epsilon.signed.                  10800 RRSIG  00060d02000151806b3910cb6b1183cbddab07657073696c6f6e067369676e6564009caacf1abde7ad5806380df70d355bee0988031c5a592f11e8b5ade5dcb1bb6f03b26dc5bba764cd13b6e790ddd8d0b8cd4f24a37800fbe108b6c6c7b5445983

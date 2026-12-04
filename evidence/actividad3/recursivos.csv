@@ -1,0 +1,23 @@
+consulta,motivo,servidor,rcode,ad,tipos
+www.beta.signed.,dominio seguro (beta),seguro,NOERROR,True,A|RRSIG
+www.beta.signed.,dominio seguro (beta),inseguro,NOERROR,False,A|RRSIG
+www.delta.signed.,dominio seguro con NSEC,seguro,NOERROR,True,A|RRSIG
+www.delta.signed.,dominio seguro con NSEC,inseguro,NOERROR,False,A|RRSIG
+www.epsilon.signed.,dominio seguro con NSEC3,seguro,NOERROR,True,A|RRSIG
+www.epsilon.signed.,dominio seguro con NSEC3,inseguro,NOERROR,False,A|RRSIG
+www.gamma.signed.,delegacion sin DS,seguro,NOERROR,False,A
+www.gamma.signed.,delegacion sin DS,inseguro,NOERROR,False,A
+www.zeta.signed.,delegacion sin DS,seguro,NOERROR,False,A
+www.zeta.signed.,delegacion sin DS,inseguro,NOERROR,False,A
+www.alpha.unsigned.,TLD unsigned sin DNSSEC,seguro,NOERROR,False,A
+www.alpha.unsigned.,TLD unsigned sin DNSSEC,inseguro,NOERROR,False,A
+www.expired.test.,firmas vencidas,seguro,SERVFAIL,False,
+www.expired.test.,firmas vencidas,inseguro,NOERROR,False,A|RRSIG
+www.badalg.test.,algoritmo RSASHA1 no autorizado,seguro,NOERROR,True,A|RRSIG
+www.badalg.test.,algoritmo RSASHA1 no autorizado,inseguro,NOERROR,False,A|RRSIG
+www.nodds.test.,zona firmada sin DS en el padre,seguro,NOERROR,False,A|RRSIG
+www.nodds.test.,zona firmada sin DS en el padre,inseguro,NOERROR,False,A|RRSIG
+noexiste.delta.signed.,prueba de inexistencia NSEC,seguro,NXDOMAIN,True,RRSIG|NSEC|SOA
+noexiste.delta.signed.,prueba de inexistencia NSEC,inseguro,NXDOMAIN,False,RRSIG|NSEC|SOA
+noexiste.epsilon.signed.,prueba de inexistencia NSEC3,seguro,NXDOMAIN,True,SOA|RRSIG|NSEC3
+noexiste.epsilon.signed.,prueba de inexistencia NSEC3,inseguro,NXDOMAIN,False,SOA|RRSIG|NSEC3

@@ -1,0 +1,14 @@
+$TTL 86400
+
+@ IN SOA ns.gamma.signed. admin.gamma.signed. (
+    2026112601
+    3600
+    900
+    604800
+    86400
+)
+
+@ IN NS ns.gamma.signed.
+
+ns.gamma.signed. IN A 172.40.0.40
+www.gamma.signed. IN A 172.40.0.40

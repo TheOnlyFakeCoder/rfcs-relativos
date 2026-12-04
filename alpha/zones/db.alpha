@@ -1,0 +1,19 @@
+$TTL 86400
+$ORIGIN alpha.unsigned.
+
+@ IN SOA ns.alpha.unsigned. admin.alpha.unsigned. (
+    2026120301
+    3600
+    900
+    604800
+    86400
+)
+
+@ IN NS ns.alpha.unsigned.
+ns.alpha.unsigned. IN A 172.40.0.51
+
+; registros locales
+www.alpha.unsigned. IN A 172.40.0.51
+mail.alpha.unsigned. IN A 172.40.0.51
+vpn.alpha.unsigned. IN A 172.40.0.51
+txt.alpha.unsigned. IN TXT "zona alpha.unsigned actividad3"

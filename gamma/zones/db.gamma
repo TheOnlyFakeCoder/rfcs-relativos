@@ -1,0 +1,19 @@
+$TTL 86400
+$ORIGIN gamma.signed.
+
+@ IN SOA ns.gamma.signed. admin.gamma.signed. (
+    2026120301
+    3600
+    900
+    604800
+    86400
+)
+
+@ IN NS ns.gamma.signed.
+ns.gamma.signed. IN A 172.40.0.40
+
+; registros locales
+www.gamma.signed. IN A 172.40.0.40
+mail.gamma.signed. IN A 172.40.0.40
+vpn.gamma.signed. IN A 172.40.0.40
+txt.gamma.signed. IN TXT "zona gamma.signed actividad3"

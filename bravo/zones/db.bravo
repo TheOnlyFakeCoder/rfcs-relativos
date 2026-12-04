@@ -1,0 +1,19 @@
+$TTL 86400
+$ORIGIN bravo.unsigned.
+
+@ IN SOA ns.bravo.unsigned. admin.bravo.unsigned. (
+    2026120301
+    3600
+    900
+    604800
+    86400
+)
+
+@ IN NS ns.bravo.unsigned.
+ns.bravo.unsigned. IN A 172.40.0.52
+
+; registros locales
+www.bravo.unsigned. IN A 172.40.0.52
+mail.bravo.unsigned. IN A 172.40.0.52
+vpn.bravo.unsigned. IN A 172.40.0.52
+txt.bravo.unsigned. IN TXT "zona bravo.unsigned actividad3"

@@ -1,0 +1,27 @@
+Registro A alterado (la firma ya no corresponde):
+www.beta.signed. 86400 IN A 172.40.0.99
+
+== www.beta.signed. por el recursivo VALIDADOR (datos manipulados) ==
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 37321
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 207c9bbddb33bcac010000006b0883a67e1373a081462757 (good)
+
+== www.beta.signed. por el recursivo SIN validacion (datos manipulados) ==
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 20254
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: ea3078f2748e4b3c010000006b0883a68e80800aa481a079 (good)
+;; ANSWER SECTION:
+www.beta.signed.	86400	IN	A	172.40.0.99
+www.beta.signed.	86400	IN	RRSIG	A 13 3 86400 20261226180542 20261126180542 38730 beta.signed. Yms/zxPm7J8KzB01TLh7hrvzuN4zbx5qIcMit1jHq0P3Q7RtPRTZ8Yeu Pyx6yO1CflRbu4YnsgaqPqa5vvJSYg==
+
+
+Zona original restaurada; reiniciando el laboratorio.
+Listo: laboratorio arriba con la zona correcta.

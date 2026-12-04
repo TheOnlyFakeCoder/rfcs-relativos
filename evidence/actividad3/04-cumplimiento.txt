@@ -1,0 +1,86 @@
+CUMPLIMIENTO DE LA ACTIVIDAD 3 (VERSION 2)
+==========================================
+
+1) Respaldo de la version 2
+   backup/actividad3-v2/ y backup/actividad3-v2.tar.gz
+   (se generaron antes de modificar el arbol de la Actividad 3 v1).
+
+2) Arbol DNS generado
+   - La raiz "." se mantiene firmada con NSEC3, pero fue actualizada y
+     re-firmada porque ahora delega signed., unsigned. y test.
+   - Se incorpora el TLD unsigned. (sin DNSSEC), configurado en la Actividad 2.
+   - Se agrega el gTLD test., firmado con DNSSEC y con DS en la raiz.
+   - Debajo de signed. hay 3 dominios adicionales: delta.signed.,
+     epsilon.signed. y zeta.signed.
+       * delta.signed. y epsilon.signed. se firmaron con DNSSEC (aparte de beta).
+       * zeta.signed. queda como delegacion sin DS.
+   - Debajo de unsigned. hay 3 dominios: alpha.unsigned., bravo.unsigned.
+     y charlie.unsigned.
+   - La zona signed. fue actualizada y re-firmada por las nuevas delegaciones.
+   - Total: 15 zonas; 9 firmadas (root, signed, beta, delta, epsilon, test,
+     expired, badalg, nodds). El manifiesto reproducible es lab.conf.
+
+3) Consultas con los dos servidores recursivos
+   - 172.40.0.100 recursivo con validacion DNSSEC.
+   - 172.40.0.101 recursivo sin validacion DNSSEC.
+   - Evidencia: evidence/actividad3/01-consultas-recursivos.txt,
+     evidence/actividad3/02-captura.txt y evidence/actividad3/recursivos.csv.
+   - Resultado: el validador devuelve AD=1 solo para cadenas seguras y
+     SERVFAIL para expired.test.; el no validador nunca pone AD y acepta
+     todos los datos.
+
+4) Tres dominios con mala configuracion DNSSEC debajo de test.
+   - expired.test. : firmas caducas (RRSIG del 1 al 2 de enero de 2020).
+   - badalg.test.  : firmado con RSASHA1 (algoritmo no autorizado por la
+     politica RFC 8624 adoptada); BIND 9.20 todavia lo acepta, pero la
+     herramienta lo reporta como politica no autorizada.
+   - nodds.test.   : zona firmada pero SIN registro DS en test. (delegacion
+     insegura, error tipico de configuracion).
+
+5) Herramienta de verificacion
+   bin/dnssec_audit.py (comando ./dnssec-lab.sh audit)
+   Verifica:
+   - DNSKEY: algoritmos autorizados (RSA-SHA256/512 y curvas ECDSA/EdDSA),
+     familia, tipo KSK/ZSK, flags, protocolo, revocacion y estado
+     valida/expirada/invalida.
+   - RRSIG: clave que firma cada RRSet, keyid, tipo de clave, fechas de
+     inicio/expiracion, autor (signer), verificacion criptografica y de fechas.
+   - NSEC/NSEC3/NSEC3PARAM: version, salt, iteraciones y tipo de negacion.
+   - DS: digest del DS contra el KSK del hijo, firma del RRSet DS con las
+     llaves del padre y estado de la cadena completa raiz -> TLD -> hijo.
+   - Zone walking con NSEC (delta.signed.: 10 nombres; badalg.test.: 6) y
+     mitigacion con NSEC3 (solo hashes; no se enumera sin diccionario).
+   - TTL de cada registro, contrastado con el TTL original del RRSIG.
+   - Arbol de dependencias y comparacion de ambos recursivos.
+
+6) TTL, arbol y metricas
+   - El informe incluye el arbol con marcas [S] segura, [I] insegura,
+     [B] bogus y [!] politica no autorizada.
+   - Cada enlace padre-hijo muestra el DS, TTL, firma del DS, coincidencia
+     con el DNSKEY del hijo y estado de la cadena.
+   - Metricas observadas en la ultima ejecucion:
+       Zonas totales: 15
+       Zonas firmadas: 9
+       Cadenas seguras: 6
+       Delegaciones inseguras: 7
+       Zonas bogus: 1 (expired.test.)
+       Zonas con politica no autorizada: 1 (badalg.test.)
+       Enlaces DS validos: 6/7 (el septimo es expired.test., DS presente
+         pero la cadena falla por firmas vencidas)
+       NSEC: delta.signed. y badalg.test. (zone walking posible)
+       NSEC3: raiz, signed, beta, epsilon, test, expired y nodds
+       Recursivo seguro: AD=6 y SERVFAIL=1 en la matriz de consultas
+       Recursivo inseguro: AD=0 y SERVFAIL=0
+   - Los resultados son consistentes con el diseno: las delegaciones sin DS
+     son inseguras, las firmadas con DS y firmas vigentes son seguras,
+     expired.test. es bogus y badalg.test. incumple la politica de algoritmos.
+
+Archivos principales
+--------------------
+  lab.conf                         manifiesto de las 15 zonas
+  bin/build-tree.sh                genera directorios, named.conf y zonas fuente
+  bin/sign-zones.sh                genera llaves, DS, firmas y trust anchor
+  bin/lab-ns.sh                    levanta los 17 servidores named en la red aislada
+  bin/dnssec_audit.py              herramienta de auditoria DNSSEC
+  evidence/actividad3/00-audit-report.txt  informe completo de la auditoria
+  evidence/actividad3/audit.json           datos estructurados

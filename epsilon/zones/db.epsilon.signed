@@ -1,0 +1,124 @@
+; File written on Thu Dec  3 09:59:23 2026
+; dnssec-signzone version 9.20.31
+epsilon.signed.		86400	IN SOA	ns.epsilon.signed. admin.epsilon.signed. (
+					2026120301 ; serial
+					3600       ; refresh (1 hour)
+					900        ; retry (15 minutes)
+					604800     ; expire (1 week)
+					86400      ; minimum (1 day)
+					)
+			86400	RRSIG	SOA 13 2 86400 (
+					20270102145923 20261203145923 56747 epsilon.signed.
+					nKrPGr3nrVgGOA33DTVb7gmIAxxaWS8R6LWt
+					5dyxu28Dsm3Fu6dkzRO255Dd2NC4zU8ko3gA
+					++EItsbHtURZgw== )
+			86400	NS	ns.epsilon.signed.
+			86400	RRSIG	NS 13 2 86400 (
+					20270102145923 20261203145923 56747 epsilon.signed.
+					RXbi07SmqXh+4S3p3xbljvgzKgygAjZ63Sai
+					0mb1S4+uF1rh3vmzdghICmVSDwwdqjA+VJna
+					RNbw2C1Dy8Pheg== )
+			86400	DNSKEY	257 3 13 (
+					fh+OR4FHiR0xty8r83PCD+gkD4NJh4n3ZOUD
+					VDuxRbmzBOwpmYzx5ux8NUif+eZ+rGeDda8r
+					8/Q2bL+Aeb5kvw==
+					) ; KSK; alg = ECDSAP256SHA256 ; key id = 24659
+			86400	DNSKEY	256 3 13 (
+					VEJOy9IdQStmupjnJdlMUQ5+sJyaNJ21k66r
+					cVmTgp4iVzzQanFyEcxBDWcuegfeG+5GOdKz
+					BwJcKCggsxLgQA==
+					) ; ZSK; alg = ECDSAP256SHA256 ; key id = 56747
+			86400	RRSIG	DNSKEY 13 2 86400 (
+					20270102145923 20261203145923 24659 epsilon.signed.
+					VYpnNqQBjYtxj4iFZdJg7ziyeFn1Wk3m1dRX
+					vFdrKvlxICPvsdZrG6SOMBHKdxK7crWrwTy3
+					PRQJMA12OhYKyA== )
+			86400	RRSIG	DNSKEY 13 2 86400 (
+					20270102145923 20261203145923 56747 epsilon.signed.
+					Bq0Cc22lTKOzM03z6mEU1RiAd1bmvm7Dwys3
+					TItcFkhiwH1WDky2LdMxbX19lxZxQ2fl5/jC
+					6L/vpNbo1i4PFw== )
+			0	NSEC3PARAM 1 0 0 B2C3D4E5
+			0	RRSIG	NSEC3PARAM 13 2 0 (
+					20270102145923 20261203145923 56747 epsilon.signed.
+					sGEp1SOZH3TTPla/hMSY1ntDFsjHIDGZA6Hk
+					iSCxsAj9ENSnNTEqqFuKd3qH6fSmcXvfvfmM
+					rYpzxJq/IUqcfg== )
+mail.epsilon.signed.	86400	IN A	172.40.0.22
+			86400	RRSIG	A 13 3 86400 (
+					20270102145923 20261203145923 56747 epsilon.signed.
+					tqeIBjw5aEb0bCRvK3VsJgD1VMj//GUGaUxV
+					xhVDGDXva6yctOFtWYOJJxt+Z7JD1mDtPDqC
+					kjVN2P+BTKf2Qw== )
+ns.epsilon.signed.	86400	IN A	172.40.0.22
+			86400	RRSIG	A 13 3 86400 (
+					20270102145923 20261203145923 56747 epsilon.signed.
+					5kGoXLcmHmpfke3gy4Xz91O23CS00EImtOTj
+					kd2lpwY4D4tpbjYqe1Hu1EFK06QpoPsphXbz
+					tqGjZhcOd8ghRg== )
+txt.epsilon.signed.	86400	IN TXT	"zona epsilon.signed actividad3"
+			86400	RRSIG	TXT 13 3 86400 (
+					20270102145923 20261203145923 56747 epsilon.signed.
+					bB/2t7db/KNDTt0l1GAF1eM06mQhXRZPlTFq
+					NBhH7b/oX8n1Ncejssy0BtCrbSSZMxFAljNu
+					oljbtQtUQHn52Q== )
+vpn.epsilon.signed.	86400	IN A	172.40.0.22
+			86400	RRSIG	A 13 3 86400 (
+					20270102145923 20261203145923 56747 epsilon.signed.
+					uZtnsv0DG4C+haYErMQScMkhzHZ+MOP/WjdR
+					36WB+6yqy5nzYirTyFlkb2K8QsDC830tSu0R
+					60pQFWp1IVcdIw== )
+www.epsilon.signed.	86400	IN A	172.40.0.22
+			86400	RRSIG	A 13 3 86400 (
+					20270102145923 20261203145923 56747 epsilon.signed.
+					ASSJSSKRrRWj8Htppn1ouBDC2/dfQsuKrYo6
+					Dozx05ED8Sd5mXyQqPEYOofHwb2XCaq505Xr
+					KWC3TtZ5HvNTZg== )
+5FAN0DSPAK1CGV1PQJR8LCJ6JVOS0J8D.epsilon.signed. 86400 IN NSEC3	1 0 0 B2C3D4E5 (
+					5JL3KGKVDKMSAC571KQLLGEGN05LFNPR
+					A RRSIG )
+			86400	RRSIG	NSEC3 13 3 86400 (
+					20270102145923 20261203145923 56747 epsilon.signed.
+					qj+mwMpE364Qt/hkRdFBd5046GxNWBzjdwtW
+					hHN/UydfHNdXWxS40qqZwHGbHUcQGnOrUxTK
+					OuWlhYyTWspHBg== )
+5JL3KGKVDKMSAC571KQLLGEGN05LFNPR.epsilon.signed. 86400 IN NSEC3	1 0 0 B2C3D4E5 (
+					67C603DJC0CS19TMKLH3NUECA5CHGNCO
+					A RRSIG )
+			86400	RRSIG	NSEC3 13 3 86400 (
+					20270102145923 20261203145923 56747 epsilon.signed.
+					fnRDzhT4Xr6h2oxK9ziVUOIAWRJ/Y/Y1Kvie
+					fiVHdpvarTIArBjtUhJ43J9caKW2bjZpY+bd
+					i0VfSpoBjIiBbQ== )
+67C603DJC0CS19TMKLH3NUECA5CHGNCO.epsilon.signed. 86400 IN NSEC3	1 0 0 B2C3D4E5 (
+					F3NTMECNKNSUOAQ1LHNGIL1DVI7MGGNU
+					TXT RRSIG )
+			86400	RRSIG	NSEC3 13 3 86400 (
+					20270102145923 20261203145923 56747 epsilon.signed.
+					UxNeL07t6qN33xkBNn/bW6Adpqqf2xKmsnOh
+					nnBB1TYUlvSOixd1S9W3AI0F1O3+WONcPWUq
+					NgYE/4fpYo6guw== )
+F3NTMECNKNSUOAQ1LHNGIL1DVI7MGGNU.epsilon.signed. 86400 IN NSEC3	1 0 0 B2C3D4E5 (
+					G25K27HFV852BR49MCV2M3RM8U1VI4OM
+					A RRSIG )
+			86400	RRSIG	NSEC3 13 3 86400 (
+					20270102145923 20261203145923 56747 epsilon.signed.
+					OV7k+p4U0rtJim2k3NYcDhBsDEWac9Q8dbAV
+					SfeSUCZ64PSTGtOkQic1uv4Hxvmxd/DrKYP7
+					ujzoFcXaQncb9w== )
+G25K27HFV852BR49MCV2M3RM8U1VI4OM.epsilon.signed. 86400 IN NSEC3	1 0 0 B2C3D4E5 (
+					QKIACCF3IMC9A9HP5JC8HS7SPHQ42R31
+					NS SOA RRSIG DNSKEY NSEC3PARAM )
+			86400	RRSIG	NSEC3 13 3 86400 (
+					20270102145923 20261203145923 56747 epsilon.signed.
+					RfhZIoy3PO7mAw1QA8iWKay/YieWRcv6Cl73
+					/SDWaLHl2wMBtyHA4rzFpjHlc7IbNI4ppH+5
+					y+vvfY5hY7a92w== )
+QKIACCF3IMC9A9HP5JC8HS7SPHQ42R31.epsilon.signed. 86400 IN NSEC3	1 0 0 B2C3D4E5 (
+					5FAN0DSPAK1CGV1PQJR8LCJ6JVOS0J8D
+					A RRSIG )
+			86400	RRSIG	NSEC3 13 3 86400 (
+					20270102145923 20261203145923 56747 epsilon.signed.
+					y6Av2G6nw0EuxW7brQzUCSCb2RwEqNiP9ddI
+					wbwXlZjexTVMrUYtxXk4RJ5tF8+gPxLJCH6K
+					BrzRYmNnCJ2/LA== )

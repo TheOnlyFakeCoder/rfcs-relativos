@@ -1,0 +1,14 @@
+$TTL 86400
+
+@ IN SOA ns.beta.signed. admin.beta.signed. (
+    2026112601
+    3600
+    900
+    604800
+    86400
+)
+
+@ IN NS ns.beta.signed.
+
+ns.beta.signed. IN A 172.40.0.30
+www.beta.signed. IN A 172.40.0.30

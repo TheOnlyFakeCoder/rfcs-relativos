@@ -1,0 +1,31 @@
+$TTL 86400
+$ORIGIN test.
+
+@ IN SOA ns.test. admin.test. (
+    2026120301
+    3600
+    900
+    604800
+    86400
+)
+
+@ IN NS ns.test.
+ns.test. IN A 172.40.0.60
+
+; delegacion expired.test. (DS se agrega en la firma si corresponde)
+expired.test. IN NS ns.expired.test.
+ns.expired.test. IN A 172.40.0.61
+
+; delegacion badalg.test. (DS se agrega en la firma si corresponde)
+badalg.test. IN NS ns.badalg.test.
+ns.badalg.test. IN A 172.40.0.62
+
+; delegacion nodds.test. (DS se agrega en la firma si corresponde)
+nodds.test. IN NS ns.nodds.test.
+ns.nodds.test. IN A 172.40.0.63
+
+; registros locales
+www.test. IN A 172.40.0.60
+mail.test. IN A 172.40.0.60
+vpn.test. IN A 172.40.0.60
+txt.test. IN TXT "zona test actividad3"

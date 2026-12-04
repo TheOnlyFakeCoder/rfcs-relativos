@@ -1,0 +1,225 @@
+; File written on Thu Dec  3 09:59:23 2026
+; dnssec-signzone version 9.20.31
+badalg.test.		86400	IN SOA	ns.badalg.test. admin.badalg.test. (
+					2026120301 ; serial
+					3600       ; refresh (1 hour)
+					900        ; retry (15 minutes)
+					604800     ; expire (1 week)
+					86400      ; minimum (1 day)
+					)
+			86400	RRSIG	SOA 5 2 86400 (
+					20270102145923 20261203145923 65061 badalg.test.
+					H6BStRWySAIT6PGXioIfY6A0mIwzn9itmsO5
+					FgPHLsYi4ANBKr3fh07LMHhMBMpeuTx2HmD1
+					UgH9X3/hZ/ImUB9W1VrBDpas4zS6iF4jF1F1
+					7kA90JCOAg4poAIWDmIvPNhSRtC7t8O75yvq
+					vmbWWtbqFqleCSwPc4sLC46HEQx8n2LL3mta
+					B5LjzGMqHDSpmkBV/BFUCSO0s5kW0W/px3lA
+					VM+Q1IZVi4cqTNI5CWujSb9jGAjYKt2jFl9A
+					UOm4Mx/depW3ZOWK2sa8DKdArBnHck+zfVAY
+					x3lgP6zHHZi0c2P21J8ZREA0q0EmBBWFbgcR
+					aEBfP+hupWgvtsPcwQ== )
+			86400	NS	ns.badalg.test.
+			86400	RRSIG	NS 5 2 86400 (
+					20270102145923 20261203145923 65061 badalg.test.
+					kLuqKJRMEXWWyjF6+9cnQp4za+RN0xbpGhdj
+					XTz73rPNaKaJty0w7Ckt4Yps2txHRxQoxVOm
+					sjGTZYGqQxgaDJx28wAoUdiUpkUhqHwKH/ln
+					BlKeVEyoG2mVtA2IBZbFkIYAd6ETj/YYvvCB
+					YN05Rz3rATyTvRzr47/Vfs/eE3Dk6yA+LONu
+					/XtCoeo3VTS5yAaVU5vq7KvqTCpuZOzHZLNK
+					zqdEC5NL9kmYwIcD3GctIFGZ+JqsXZFj/2R5
+					z+Afptb5hW1zirJROeUJAwDRvjkfGRyv+uwA
+					w0/E2NNivrAvALQXcK5ODCQmYGltN23ckfCO
+					HGu+qcNeMccX5Cingw== )
+			86400	NSEC	mail.badalg.test. NS SOA RRSIG NSEC DNSKEY
+			86400	RRSIG	NSEC 5 2 86400 (
+					20270102145923 20261203145923 65061 badalg.test.
+					fOr4M4byhAoS4im/T++p7V5pr2KmtdE+Tktj
+					xXkAhXOo+1uW3nyRLYw5JF5z2+i1/Dx7Oxeu
+					wd78HnuXT2crczw0fCsjPu9g3iTaUMettifB
+					g7bqPIF+pY+c9E05nKxuibIIG73yCg79POXf
+					p9WcMExF4aZAKoh9d1MUT6rHNM0tYOr9Om/J
+					vVQ5+mryNtoaEtzKj8xeAL6iLbVBjgXhqVG/
+					nSRwYkUbSkCWLLOm/YojiGvMiAIMF22YQb/H
+					ycovJiv0ryUBdP32KMY+/UsP7hqbhnE8ajXJ
+					kXi0xS/mkVIkkmIO7cCejB6xxVd2UXZ5QY1x
+					zpEUvj6tPuwcD6zEvA== )
+			86400	DNSKEY	257 3 5 (
+					AwEAAdMU/45Pxfrg6neC8i25WMTu+rumQDKC
+					79BEFTHhHblz7SfrrwvwbKgTW/3TXK9a+DDa
+					VPM4/2jAsH1HNKdccGcdikxbQKzu81mntsI9
+					ixhyc/iViFAzwzXtBSQlC+AYXtYSBn2DvgJx
+					h7siYorFwf5XIy0LRnkVlB2kagC6VbOQ4bLC
+					qezqbNpD0bxARHKfF8EAOtnQBibBj1Br9IjZ
+					/+i2unjtVLVWfdH2HdaPH9VXZE79ARPJJH6H
+					VWwaXEHAltzy18r5iXfqRtGDcnCNN2xDxApr
+					XOvjoQtD9cG3f2JdW+c4Q04AJv1HuqKI0hzt
+					NLHh69fpGYIjGBu3l/yTlZc=
+					) ; KSK; alg = RSASHA1 ; key id = 27134
+			86400	DNSKEY	256 3 5 (
+					AwEAAesNUUUSKgJmGWnhLArya7jizpRFwnB0
+					BRBPzq8AgrCJRUzCyUOh4TDn7ad6yve/MzGG
+					kWyiXTZwveMOSGrDwkqgeWSC904AFmcYvNJL
+					08YF8K+wNJLIPT8twEp2ek6gHAhEGQWpc362
+					yPhTO6TZ5qg5HEjhl0/iYg2nFx7RZxB81LOE
+					I+GsISpSf2iQZ3m50XngPe6cUoLtLbeRAngN
+					VbwngdRnBjdhSGeL3s34ahKzsOTgypwC7fg8
+					NcxJeYF7aTutumcZyirHxzYrlXmRq3wrIU/G
+					o/QyDW97lxoAthc6ZZ0TAEFj17F68+/Fz08I
+					vni3v03ZRAWI5zEm9kWviBU=
+					) ; ZSK; alg = RSASHA1 ; key id = 65061
+			86400	RRSIG	DNSKEY 5 2 86400 (
+					20270102145923 20261203145923 27134 badalg.test.
+					cWA8KNHqpoXuHXhivl1S50XBoBdtKOT6ftwE
+					EyuXOWV9BYgqOBHWgIokduycgfRKewwiktbo
+					qyJSgEF5374FStaeMXcEiDdyWxcCZhQ43cqk
+					T9iArlnmvnw1OCnZvlxbZ3FXchZXu0ij7dko
+					wyYDwNDGcodtJTo7zmJhi+s4vn1bhNMybNPP
+					nFIsHkfAqLJVdREJsaSmt1rbtBH9XYQ8Rwf9
+					9qi0VK0+iwGAxxZGKCDIvwPhhKgarCMDipzw
+					xapbaBKtbgQUG+/sxffZ1lFenoVA8JcPrK6c
+					G3lktaKBsq82Ko2TyxegI+pIlZu95P4bF5U3
+					2eu/iddxpTbgkYOw0A== )
+			86400	RRSIG	DNSKEY 5 2 86400 (
+					20270102145923 20261203145923 65061 badalg.test.
+					Q38Of0cufKg1orVjybcBfKH0WKoZqRR+72yz
+					YBNQm4h+Hf2Q4a+CxndDTURpu7pk+6r3C/TB
+					MWghzGa70w2WUJl/fJFgAUCsGimsFzZILDXA
+					n0EN6m+TRckbbGfrdW+s1JP5GCjb9Hnv+bvO
+					KJJODFFC58AoxoUfZ9IIpvxYsnQqao6R6ewA
+					dHNGjJYSomW2HXTVnMgQDwGCgDKv8aZTVDUS
+					1NEgzfVYVRkZzDtzUMq2EaBS3we72VuE6OP8
+					rwUdpS33rKqI4Ew1uqIdOWXGyoTkjBciZSnl
+					mjdzp5x07DeGU+Ce0jXXzqzeZ5bYYCvjILOk
+					kSldP9dtXI33pyf9Wg== )
+mail.badalg.test.	86400	IN A	172.40.0.62
+			86400	RRSIG	A 5 3 86400 (
+					20270102145923 20261203145923 65061 badalg.test.
+					fp7Gg+w2U9I8sNYNSoy+8yEfu5jrqTjg/jHq
+					rjbIhpWKJLjKYE/iAFpgocNGyl8gVrJG1rmm
+					rFGQSeR8SnasX0ujlb9KCPA0A7M0FPeNwocJ
+					H+1XKhO0B+Xa0MdtRZiSO+8zpajlkCDucjkY
+					hJ8cwEpXzTmmCLJRLjXSoEXiMSd2iNzNhyj9
+					90EOiVW/+h7pgn6875T4DlIaSQbMrAFurGvz
+					lE7PbcD9MOmzIjdNht4g6hR+7TGtKCse3Cex
+					1BOUH9yhojb0HqzVOQ+TFq3d5/93FPrSQb0R
+					c3FLpXLnda8bB86MG9sSYfDYsxFwjmEBAWpd
+					6RNab7AWJ44mwHFSgw== )
+			86400	NSEC	ns.badalg.test. A RRSIG NSEC
+			86400	RRSIG	NSEC 5 3 86400 (
+					20270102145923 20261203145923 65061 badalg.test.
+					XNyiyf7FCt2RtbE37a9T83kyOWHpgdrxoFIs
+					o+RSPj52z3Ryq7jP0z/C2WQgsyL9xmW9ricJ
+					yGZ3cTtzQdUNUeoAZFpS/QLm2U3wNNIw6I67
+					glNOSZUz/2h7XcD+nQu8BgP3SJRdJaY0MAzP
+					wrTcWWKBZKQh+nwNP0S8J4T57U203n8s+Dni
+					YMU8Kmc1P+87W4b4gx4V7Xb1KcD9nZvRKa8/
+					ttluCWHMRfOy27uscIKw7BgKIi8VuGxTPg0F
+					T34fDzQPslQAg1vVYrepB/e5yk/+2L2kaWju
+					6fYflnmIWGOdpLWbPxfcGzKwwIMo2/IzEspb
+					NgdSjmp2FRoGCJYV9Q== )
+ns.badalg.test.		86400	IN A	172.40.0.62
+			86400	RRSIG	A 5 3 86400 (
+					20270102145923 20261203145923 65061 badalg.test.
+					tnUN6wKtL4LCb9zhAZ6j/gvbiDoSyHDjRLZv
+					czqEgrqvQNPvozi2pl4KMFCrHirpGjLEvWiA
+					jbAXW9v864Ny2EWeHMOUE1OZVNA7Oh4oPtk9
+					2eO0LBRMSxpTiW5dY0L+S3WLtfAmyMuZp6LP
+					H7jr5gkKNZKEHaM7Cws/DOmTA7tQBWa9Ue7C
+					a+tuG9BAs7K1l5zpisWVW4r/87D7hMF5pHrk
+					BNq35x9qpd5kVlWt5NctXOApYtbX7Y7uJFjV
+					14jd0ikXCcIRRR2S1PhHXDHCP7O3t9Z0ZpOc
+					gRCx4jt9diHgiBnuhzXW1c6zpSQf8ljctCxA
+					YD1CpQjtZhCTKTzyNA== )
+			86400	NSEC	txt.badalg.test. A RRSIG NSEC
+			86400	RRSIG	NSEC 5 3 86400 (
+					20270102145923 20261203145923 65061 badalg.test.
+					xuDWYn+xADvAeymii58NK13OfFeF3xZ/Kb91
+					/2yqZDLVM5Li3yiS1cisL+Au4eH8oObUgttY
+					vurTDOxaZBJW2vAW8/Z7JvnupasVnEtFaSe+
+					8wOpkUvd/Kvi3iUtGf7FxwsJmfXdWANKh07x
+					1tObxg2XM4Tda86YAaPKb0pxuhCPft0cQOcf
+					3lakjLpIktSidhDqAIL2bW2dDRTePZp5/McQ
+					f8I2qR1EbacDRro/6bkiMxC9ZTSNZ3T0jvou
+					gQNvA6ZJJYxSww3wmRFllV3Badjl6PgES6A2
+					FJSnR/EMDyhSdQIOS0Ugw8uUmMCi+xPQYm34
+					vX7Z1Zk8nFB5h3GYOw== )
+txt.badalg.test.	86400	IN TXT	"zona badalg.test actividad3"
+			86400	RRSIG	TXT 5 3 86400 (
+					20270102145923 20261203145923 65061 badalg.test.
+					FJLNFIwBagUGIgZt1VF4Zre/CvX9KJj+iZjN
+					YXDgzcDUDD/H3CEHJsU3sjLumG4RDN1CYzUM
+					rcOnz640n3trx5Dqq94pxciwLDWsClu4dm/o
+					hfeoA2Cb8SBNyybwqf3KgKQUFJ4fgO2TqXQS
+					uQbvzobBEFf4zV8Hst0kYTGldB0xY2+64/ol
+					iq0+8JX3wxitAWwNh6elpio4TqPdUoUFc+P9
+					yPvGcLm9LWfXcKm/sNEeI/rS+t0ObOIyh65m
+					k6iFSBjKT8S2cIvryrSlILhRr2Iy2PUW8CF4
+					lSDpm5mfFtVR02DeQGy11hHjPxJFM6THaeqv
+					t0Igig4gb0c8IWwHJg== )
+			86400	NSEC	vpn.badalg.test. TXT RRSIG NSEC
+			86400	RRSIG	NSEC 5 3 86400 (
+					20270102145923 20261203145923 65061 badalg.test.
+					vg/lHTJ+4rZw1rxah6CtkX3KFhCJRFBceIqh
+					jWZVqcHlb26a6Z+XecxvrfFF+ANq3h46l/69
+					s8R7qIwFfED2RyvGZv0EiEd+s0SSdYTOlAuC
+					Nh6sApP6XPTXfqPb08yeNGXMYserUmh+yyBK
+					qwtIjVEY1hAQkOZdz6uE/U4bDQvlF5MOiRd2
+					40uyD7YZlY0CQ3oRi1EVFHAnjGjXwujnXK5N
+					Ued9XKBCTSwRpp8MJa4sA/Q5DMEajguWFrxy
+					T+1wWUUK24uQl82P3JkW14ueJIKPd9kDI5VD
+					Oicyr1BqCRZODB2VQ/GMC5b5WH7I0aqvaqju
+					XagLFA21yXnRpvv8nQ== )
+vpn.badalg.test.	86400	IN A	172.40.0.62
+			86400	RRSIG	A 5 3 86400 (
+					20270102145923 20261203145923 65061 badalg.test.
+					vvc7e+oJeYp6lC5utZiTAywl39mKTG4WqEjR
+					Y0GYh4VlHn+N1uAREeDec+hV9D6u+bc6BVTw
+					hg1ZDSXzBoaLzssmu41tkfQ/YNM5QE3pp8E2
+					qzF6VstukkePAQNSZnHqoJfkxdDSo9ZuuHH/
+					1OPTkc3+Yb/89lbJBaJZwQZzIwxIBfS1JUa0
+					FLg4rMiFAqwr76gFKAy7mCE8Wgl3Vwj9acG1
+					rFWgxBU84NYAYQYwMAx2CbndLlLZZuH0HLL8
+					/VMjjayN7da0PUUkAchPSRmB6x8G7wh4C5Cd
+					LFtDCQ1iMmr7ea6ylNXhfGJiG8fymvC+9NfG
+					FxWaf5jrv3aJeLaWjA== )
+			86400	NSEC	www.badalg.test. A RRSIG NSEC
+			86400	RRSIG	NSEC 5 3 86400 (
+					20270102145923 20261203145923 65061 badalg.test.
+					ZvWHd1lfeb0vdPA7K7gpOL5sflPVjJBYrFRz
+					Km/Ayw7Kh/v326Nawvl6E8ZruwXcI51N7qe1
+					QgLP+U2b+0TNnSpAqLKwVNLD5NGHhAFqlQD9
+					/gn21nKsXyvWjVigX0kiKzENgK39u3vU/Gf4
+					/juyvOc/UfRbCdX+UT7NazNfo9/Nf9MbrBh4
+					ut8VFVLMfnGK0oSr2e2hlar0VrPB5St+VwCz
+					Ni3XYqzlUvWfK6tOZuizuyaaFDG/MU+GNvlD
+					kSws47VB/5HsvholoJKVzp1jzHz5L3ZYkigN
+					kVWRq0JEcu8lzBhYSceAiMMfDTMWH8S+9qQJ
+					oMHa8u9KiG065MmMNQ== )
+www.badalg.test.	86400	IN A	172.40.0.62
+			86400	RRSIG	A 5 3 86400 (
+					20270102145923 20261203145923 65061 badalg.test.
+					TAwmb0lnxG2DmOVrVqTwZxNTzUgUn1lKgJIr
+					gaDC/08cXuE6NpiPIsD+mIbc5j0kzHq7d8pY
+					BmQ3sCxu3IrWnhsnMNaBg7vgrYLIx+6SQKhL
+					ruY5IKXQG4mtQTv8XUCBeHh6Ia9P2BdBFIWr
+					V+/k+4idcCTy/+pkM0LwpZ0Ll+BX3ks8FzB5
+					APlLRi2MwcpAAWp4yvevVBPNKXOpPPCRc4f+
+					BnGte3Xf/b41ndIH5iHqkCgPsyVLnL1PIolJ
+					42F429UAdhL+YW5x4F5zyOMHq78vkDvWMk1X
+					p37+jE9KKwIvtUjtA8Nnmu/EDJJVC0ygj28K
+					uBuxf5MGvX9q8Rx2ug== )
+			86400	NSEC	badalg.test. A RRSIG NSEC
+			86400	RRSIG	NSEC 5 3 86400 (
+					20270102145923 20261203145923 65061 badalg.test.
+					IZfra4Tz+ob2q/m54TkW2meD/2SXjHFSpalJ
+					kbuupK+8Wx3l3VKWCYNBwhTyJ5GZL+UtYjYS
+					+vLpQGVqJRw/i8GSHKsv9+4PMUEPpxdB5reM
+					Tpv4d4HsyNDnypGC/nou2iy5CS0yiriTtMEI
+					7QsYooz6J512hOsnTx36ccqM559bYRKFpfT2
+					l0K56HizIhwweId87InRwWFeFTad8uTuyREw
+					jhi2jpyA8/njPON7dA76OTqyzhzFOfdWrITx
+					MzcVcSy23UbhROSN5+z/nST82ueCNx46vBoU
+					2vVzqftIh/L4TsVRS+EpNHleq6CIdMR3F0YT
+					w9k0tkZ6Dt292aK67w== )

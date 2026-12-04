@@ -1,0 +1,529 @@
+Laboratorio levantado.
+
+########## RESOLUTIVO 172.40.0.100 ##########
+>> dig @172.40.0.100 . DNSKEY
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 3477
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 1de10e0145ea699e010000006b1197da12e1970c427d9cdb (good)
+;; ANSWER SECTION:
+.			86400	IN	DNSKEY	257 3 13 rQ3JuxouiCY3XzFpCK/xgD3LoZkwMzZCSz3Cve+oh0UTmWT1g6qfNtzO A49cAIDTgqnPL93x+crjDAj4rIjO7g==
+.			86400	IN	DNSKEY	256 3 13 HFQl5Xu3q0gTf96C8jrGup//MqsNPtbggbDIZ8PE1V98+XKO0BHvjqAU YH7Vtu4YoVseGY+ZsBmOQ2AJD7LmYw==
+.			86400	IN	RRSIG	DNSKEY 13 0 86400 20270102145924 20261203145924 2395 . kEqtkHECxF8s5hS3HHmbf/+lwZUC0ELvgGsLnxvIYj7XFvbF0EoLponf vPSGS9CRjCfl5vl2H/OVnZbaaPJU8w==
+.			86400	IN	RRSIG	DNSKEY 13 0 86400 20270102145924 20261203145924 13468 . zVBDAgw9H3ubqCV8FCODDVirQpeNUvua3lNXRjHBmXQqlCCKG8rjyuxm r3Jco/8GCBUJ00qM3z2vU6CDl6RsyA==
+
+>> dig @172.40.0.100 signed. DNSKEY
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 10939
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 16ea634ccba16084010000006b1197db76adf2b2a86f0ca2 (good)
+;; ANSWER SECTION:
+signed.			86400	IN	DNSKEY	256 3 13 lefMJOqeg457SSH52taJhqsrR1s55oIVZiAOcYg+XGwkgjXk+kQscrQr pbRnikJ6Oq1D2MA3U6QWknJ4BZ6ZhQ==
+signed.			86400	IN	DNSKEY	257 3 13 ZELn95YLta7B4/IeHNR2ID4Ke4r5sLTRo2Wrom4f1XVid08PzdsRLpFz pW6CeeoJQWcjsvU0GvZFM3q3gFyk6A==
+signed.			86400	IN	RRSIG	DNSKEY 13 1 86400 20270102145924 20261203145924 7480 signed. wabE/Kr166YlidaANT659qOfsAbtILxw43340KQC4mh6fNcfUS3ZkN/e zFba7KSpnzdjR7JuVWLQTxIKM+BMQw==
+signed.			86400	IN	RRSIG	DNSKEY 13 1 86400 20270102145924 20261203145924 27673 signed. T2odCBII1/R4ZLxCllgB8DIhcntPmX3CqEDZAzb97AH0L0zRfwk0pqc+ yk9wE12nI0a3W6lPhn0Q+bxqaX+Hqg==
+
+>> dig @172.40.0.100 test. DNSKEY
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25446
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: a30f61b28609bc28010000006b1197dba8a207fff0838c96 (good)
+;; ANSWER SECTION:
+test.			86400	IN	DNSKEY	256 3 13 586jzKNHOVzAbKMe+1+grB2hRXYrrAJmqO6rBUW4cBRAsRum31qMh1XQ eS42JAOyzIRwkOJMS7WQi589YRNL8A==
+test.			86400	IN	DNSKEY	257 3 13 4AGIyrtc1bgPhtUfnIOZjjq8BmFb3dmRpjx+PYDt7N5Nts9zkxTMx4aI umoqLtuNGl9frODAQi04wXunobW/Iw==
+test.			86400	IN	RRSIG	DNSKEY 13 1 86400 20270102145924 20261203145924 8130 test. GwC7T/oLMx73SdYHzP6adckfVc0x3AqzlznBHDwJ39OICz5awT7acNDP lt+5oJBiJh6vZAAyYGHTW2jkV1Z63A==
+test.			86400	IN	RRSIG	DNSKEY 13 1 86400 20270102145924 20261203145924 38764 test. 1mzUasRQYVjYI941J8Mi33YzSTMc5jOuyq0lF8liWJZ/q9IEUFoNWnPF KZTcQme5IJz1eNTNx/QWv/oZl/VsPg==
+
+>> dig @172.40.0.100 signed. DS
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 17329
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 6e9b0e8b2f2877bc010000006b1197db62fcc8a2da74713b (good)
+;; ANSWER SECTION:
+signed.			86400	IN	DS	27673 13 2 70B3D75633F7310F4E2FBC79D3E04E7E250EB909503BF9B6BB1DB9C2 6B2415F6
+signed.			86400	IN	RRSIG	DS 13 1 86400 20270102145924 20261203145924 2395 . liOkPBZuai1GfofkJXTTc5maHrdCpEZ+YZT9cxoUd7K3CJDxmpK+bsDn zypJacIvDvzO71caZn5cyx6MuDTHfQ==
+
+>> dig @172.40.0.100 test. DS
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 24580
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: d89368312a16ccbd010000006b1197db0e991aac904c4e63 (good)
+;; ANSWER SECTION:
+test.			86400	IN	DS	38764 13 2 4D82940C4DFBC4BCBC69BF344EF09331736D2061859348316F53B690 F5BDE920
+test.			86400	IN	RRSIG	DS 13 1 86400 20270102145924 20261203145924 2395 . uJI0mBCxbf1oEaEz8qO0BKaazd22PTGv9jmDzJHLskCRcq0kKRa0aQxZ vqSd5rtO5q6krVZl25nMNrIdoB8xvw==
+
+>> dig @172.40.0.100 unsigned. DS
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 12528
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 0, AUTHORITY: 4, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: ea2b042c488a25f4010000006b1197dc0f15930a5236810d (good)
+>> dig @172.40.0.100 beta.signed. DNSKEY
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 30588
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 41dc4983ca8b1367010000006b1197dce509c669a638a2dd (good)
+;; ANSWER SECTION:
+beta.signed.		86400	IN	DNSKEY	257 3 13 J+BoXHgEmEnDRlhhiAuOD7iTX0NpMnAD8QCMenX1/gXwgrY5W5tJSFEN dJCGewXgP2Fk2rCr7jWqcxuxMLMIfw==
+beta.signed.		86400	IN	DNSKEY	256 3 13 B8xI/qjtsuQbynF9HXh/hfv3h+asf2nRgxfa3Ui/39XS6VBbuDYDKdJo SVKfxI1l3Wn+KxGGsVinP5v2bG8l/Q==
+beta.signed.		86400	IN	RRSIG	DNSKEY 13 2 86400 20270102145922 20261203145922 38730 beta.signed. nVyNoLfZXNC3GJLqO7H+5A8aStgDUwoHVFbgsyLCdr5yKFGt5vPu818K VV/kk6civymAfno0JrCVx1GsrMt8Hw==
+beta.signed.		86400	IN	RRSIG	DNSKEY 13 2 86400 20270102145922 20261203145922 39149 beta.signed. yrsBfiPwTG3eqXqMkmnB8i9u6moWBugqSmUumjaSB1dUhrwizHTw1tcl 0hjPc7p6/7vDVRA60K2b3ykC5Y07Fw==
+
+>> dig @172.40.0.100 delta.signed. DNSKEY
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 18090
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: f45f6df27410c86d010000006b1197dc0db4d554ede2d068 (good)
+;; ANSWER SECTION:
+delta.signed.		86400	IN	DNSKEY	256 3 13 1Y/I+FEmuexGFezwTojJo7r9g8jkpAdtabXZjNz8Z9eD1lOjCBaIApJJ dCtn6KhoVx6GLIkaeChQ/nAC5IMRTA==
+delta.signed.		86400	IN	DNSKEY	257 3 13 j5Z9VFwiHRTb72pCUG2TzrYynTUrbed788m6lOA7arpOr9L9bIipSujv RSFXbKzEs+cy5NtnMfK1yjbpF7Tr6A==
+delta.signed.		86400	IN	RRSIG	DNSKEY 13 2 86400 20270102145923 20261203145923 25213 delta.signed. 5KNyeh5rG6boY41+SKHAm3DbSQXThTghbQqm8TN/U6umzTcHbMCM6JxP Ano65BYKaEIWBS1avqBJ0wT8UrqEzg==
+delta.signed.		86400	IN	RRSIG	DNSKEY 13 2 86400 20270102145923 20261203145923 49024 delta.signed. 1KyKFFfVdv10E08KCFR1Qd2XGtGDrUEnKC5KPYjWHkyl5U2VQkEME6xn 8Bkw7Yv4+7XZBVu/Q0Kp2+BA6vMJXg==
+
+>> dig @172.40.0.100 epsilon.signed. DNSKEY
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 59358
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 2dd295b9897c94f9010000006b1197dc8e48be14203f1586 (good)
+;; ANSWER SECTION:
+epsilon.signed.		86400	IN	DNSKEY	257 3 13 fh+OR4FHiR0xty8r83PCD+gkD4NJh4n3ZOUDVDuxRbmzBOwpmYzx5ux8 NUif+eZ+rGeDda8r8/Q2bL+Aeb5kvw==
+epsilon.signed.		86400	IN	DNSKEY	256 3 13 VEJOy9IdQStmupjnJdlMUQ5+sJyaNJ21k66rcVmTgp4iVzzQanFyEcxB DWcuegfeG+5GOdKzBwJcKCggsxLgQA==
+epsilon.signed.		86400	IN	RRSIG	DNSKEY 13 2 86400 20270102145923 20261203145923 24659 epsilon.signed. VYpnNqQBjYtxj4iFZdJg7ziyeFn1Wk3m1dRXvFdrKvlxICPvsdZrG6SO MBHKdxK7crWrwTy3PRQJMA12OhYKyA==
+epsilon.signed.		86400	IN	RRSIG	DNSKEY 13 2 86400 20270102145923 20261203145923 56747 epsilon.signed. Bq0Cc22lTKOzM03z6mEU1RiAd1bmvm7Dwys3TItcFkhiwH1WDky2LdMx bX19lxZxQ2fl5/jC6L/vpNbo1i4PFw==
+
+>> dig @172.40.0.100 www.beta.signed. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 36204
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 2f4f9f4f4d05c30e010000006b1197dd5bbd2a97a508f082 (good)
+;; ANSWER SECTION:
+www.beta.signed.	86400	IN	A	172.40.0.30
+www.beta.signed.	86400	IN	RRSIG	A 13 3 86400 20270102145922 20261203145922 38730 beta.signed. hPo0mG4szhb4ai6J6pTDLx/8NY6U/ve16fIZQdJ3TwT4r3Mh9qYoYsl7 R80pY7mlcBHzZ6y0TQwaWTEalidu1A==
+
+>> dig @172.40.0.100 www.delta.signed. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 25948
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 68daa97950b5a1cb010000006b1197ddb0c6f2be025279d0 (good)
+;; ANSWER SECTION:
+www.delta.signed.	86400	IN	A	172.40.0.21
+www.delta.signed.	86400	IN	RRSIG	A 13 3 86400 20270102145923 20261203145923 49024 delta.signed. gEFgxvKxV2cLlIAEeDGBIEVqUIDKOwE3RciN5d4wtsxUV70ewe295uOg hNE2cxtGWYHBgJNoI0/hrjSXe2N3iw==
+
+>> dig @172.40.0.100 www.epsilon.signed. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 22414
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: a9a8a4c74b6716c0010000006b1197dd44600807426db691 (good)
+;; ANSWER SECTION:
+www.epsilon.signed.	86400	IN	A	172.40.0.22
+www.epsilon.signed.	86400	IN	RRSIG	A 13 3 86400 20270102145923 20261203145923 56747 epsilon.signed. ASSJSSKRrRWj8Htppn1ouBDC2/dfQsuKrYo6Dozx05ED8Sd5mXyQqPEY OofHwb2XCaq505XrKWC3TtZ5HvNTZg==
+
+>> dig @172.40.0.100 www.gamma.signed. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 54767
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 1bc41115467251f0010000006b1197dde1ea73ae1b78d3fb (good)
+;; ANSWER SECTION:
+www.gamma.signed.	86400	IN	A	172.40.0.40
+
+>> dig @172.40.0.100 www.zeta.signed. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 29947
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 5c48b6c23c188e82010000006b1197de26e687f02cbb0ebb (good)
+;; ANSWER SECTION:
+www.zeta.signed.	86400	IN	A	172.40.0.23
+
+>> dig @172.40.0.100 www.alpha.unsigned. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 29787
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 26c2cdcf9b139f44010000006b1197de0a612b18ebc72dd1 (good)
+;; ANSWER SECTION:
+www.alpha.unsigned.	86400	IN	A	172.40.0.51
+
+>> dig @172.40.0.100 www.expired.test. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: SERVFAIL, id: 61214
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 1c2307ae7ec1d861010000006b1197de66264e6e4bb7c376 (good)
+; EDE: 7 (Signature Expired): (expired.test/DNSKEY)
+>> dig @172.40.0.100 www.badalg.test. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 44455
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 8d6eca12f2859002010000006b1197dec2620e60fb8b5cae (good)
+;; ANSWER SECTION:
+www.badalg.test.	86400	IN	A	172.40.0.62
+www.badalg.test.	86400	IN	RRSIG	A 5 3 86400 20270102145923 20261203145923 65061 badalg.test. TAwmb0lnxG2DmOVrVqTwZxNTzUgUn1lKgJIrgaDC/08cXuE6NpiPIsD+ mIbc5j0kzHq7d8pYBmQ3sCxu3IrWnhsnMNaBg7vgrYLIx+6SQKhLruY5 IKXQG4mtQTv8XUCBeHh6Ia9P2BdBFIWrV+/k+4idcCTy/+pkM0LwpZ0L l+BX3ks8FzB5APlLRi2MwcpAAWp4yvevVBPNKXOpPPCRc4f+BnGte3Xf /b41ndIH5iHqkCgPsyVLnL1PIolJ42F429UAdhL+YW5x4F5zyOMHq78v kDvWMk1Xp37+jE9KKwIvtUjtA8Nnmu/EDJJVC0ygj28KuBuxf5MGvX9q 8Rx2ug==
+
+>> dig @172.40.0.100 www.nodds.test. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 36029
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 79db249ca904e861010000006b1197de5bd4f58444683dfc (good)
+;; ANSWER SECTION:
+www.nodds.test.		86400	IN	A	172.40.0.63
+www.nodds.test.		86400	IN	RRSIG	A 13 3 86400 20270102145923 20261203145923 22207 nodds.test. vLTK+5erZlZHq98yGPGr+uBTSx/rYqusMzxpBubxKwMA1AROaoXWNKUJ 8J4ztBUHSJCTZhgPDETdegc5d9fPwg==
+
+>> dig @172.40.0.100 noexiste.delta.signed. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 61148
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 0, AUTHORITY: 6, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: edd9a3b0286dc528010000006b1197dfe689ac9627c43fe4 (good)
+>> dig @172.40.0.100 noexiste.epsilon.signed. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 65385
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 0, AUTHORITY: 6, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 979194b65eb314c1010000006b1197df912644457a776c36 (good)
+
+########## RESOLUTIVO 172.40.0.101 ##########
+>> dig @172.40.0.101 . DNSKEY
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 18165
+;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 0e6c6c81b7bbcbf1010000006b1197dfa1bad54746eaee32 (good)
+;; ANSWER SECTION:
+.			86400	IN	DNSKEY	257 3 13 rQ3JuxouiCY3XzFpCK/xgD3LoZkwMzZCSz3Cve+oh0UTmWT1g6qfNtzO A49cAIDTgqnPL93x+crjDAj4rIjO7g==
+.			86400	IN	DNSKEY	256 3 13 HFQl5Xu3q0gTf96C8jrGup//MqsNPtbggbDIZ8PE1V98+XKO0BHvjqAU YH7Vtu4YoVseGY+ZsBmOQ2AJD7LmYw==
+.			86400	IN	RRSIG	DNSKEY 13 0 86400 20270102145924 20261203145924 2395 . kEqtkHECxF8s5hS3HHmbf/+lwZUC0ELvgGsLnxvIYj7XFvbF0EoLponf vPSGS9CRjCfl5vl2H/OVnZbaaPJU8w==
+.			86400	IN	RRSIG	DNSKEY 13 0 86400 20270102145924 20261203145924 13468 . zVBDAgw9H3ubqCV8FCODDVirQpeNUvua3lNXRjHBmXQqlCCKG8rjyuxm r3Jco/8GCBUJ00qM3z2vU6CDl6RsyA==
+
+>> dig @172.40.0.101 signed. DNSKEY
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 52886
+;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: f1e4a30a6be250eb010000006b1197df816ddd64a73a9d7f (good)
+;; ANSWER SECTION:
+signed.			86400	IN	DNSKEY	257 3 13 ZELn95YLta7B4/IeHNR2ID4Ke4r5sLTRo2Wrom4f1XVid08PzdsRLpFz pW6CeeoJQWcjsvU0GvZFM3q3gFyk6A==
+signed.			86400	IN	DNSKEY	256 3 13 lefMJOqeg457SSH52taJhqsrR1s55oIVZiAOcYg+XGwkgjXk+kQscrQr pbRnikJ6Oq1D2MA3U6QWknJ4BZ6ZhQ==
+signed.			86400	IN	RRSIG	DNSKEY 13 1 86400 20270102145924 20261203145924 7480 signed. wabE/Kr166YlidaANT659qOfsAbtILxw43340KQC4mh6fNcfUS3ZkN/e zFba7KSpnzdjR7JuVWLQTxIKM+BMQw==
+signed.			86400	IN	RRSIG	DNSKEY 13 1 86400 20270102145924 20261203145924 27673 signed. T2odCBII1/R4ZLxCllgB8DIhcntPmX3CqEDZAzb97AH0L0zRfwk0pqc+ yk9wE12nI0a3W6lPhn0Q+bxqaX+Hqg==
+
+>> dig @172.40.0.101 test. DNSKEY
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 10529
+;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: fd7f80f168d8e0ae010000006b1197e018f14f9c2da0ca7c (good)
+;; ANSWER SECTION:
+test.			86400	IN	DNSKEY	256 3 13 586jzKNHOVzAbKMe+1+grB2hRXYrrAJmqO6rBUW4cBRAsRum31qMh1XQ eS42JAOyzIRwkOJMS7WQi589YRNL8A==
+test.			86400	IN	DNSKEY	257 3 13 4AGIyrtc1bgPhtUfnIOZjjq8BmFb3dmRpjx+PYDt7N5Nts9zkxTMx4aI umoqLtuNGl9frODAQi04wXunobW/Iw==
+test.			86400	IN	RRSIG	DNSKEY 13 1 86400 20270102145924 20261203145924 8130 test. GwC7T/oLMx73SdYHzP6adckfVc0x3AqzlznBHDwJ39OICz5awT7acNDP lt+5oJBiJh6vZAAyYGHTW2jkV1Z63A==
+test.			86400	IN	RRSIG	DNSKEY 13 1 86400 20270102145924 20261203145924 38764 test. 1mzUasRQYVjYI941J8Mi33YzSTMc5jOuyq0lF8liWJZ/q9IEUFoNWnPF KZTcQme5IJz1eNTNx/QWv/oZl/VsPg==
+
+>> dig @172.40.0.101 signed. DS
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 64445
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: ecf55b4cfe3ea648010000006b1197e02aa6578142b4d499 (good)
+;; ANSWER SECTION:
+signed.			86400	IN	DS	27673 13 2 70B3D75633F7310F4E2FBC79D3E04E7E250EB909503BF9B6BB1DB9C2 6B2415F6
+signed.			86400	IN	RRSIG	DS 13 1 86400 20270102145924 20261203145924 2395 . liOkPBZuai1GfofkJXTTc5maHrdCpEZ+YZT9cxoUd7K3CJDxmpK+bsDn zypJacIvDvzO71caZn5cyx6MuDTHfQ==
+
+>> dig @172.40.0.101 test. DS
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 47268
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 612000a6651486f2010000006b1197e0b778a41d696d0200 (good)
+;; ANSWER SECTION:
+test.			86400	IN	DS	38764 13 2 4D82940C4DFBC4BCBC69BF344EF09331736D2061859348316F53B690 F5BDE920
+test.			86400	IN	RRSIG	DS 13 1 86400 20270102145924 20261203145924 2395 . uJI0mBCxbf1oEaEz8qO0BKaazd22PTGv9jmDzJHLskCRcq0kKRa0aQxZ vqSd5rtO5q6krVZl25nMNrIdoB8xvw==
+
+>> dig @172.40.0.101 unsigned. DS
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 27423
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 4, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 4d360e2c35b4ffe5010000006b1197e0e0e6e2beab508466 (good)
+>> dig @172.40.0.101 beta.signed. DNSKEY
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 38837
+;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 78cbdef3aee989a8010000006b1197e13e10823d108ba19c (good)
+;; ANSWER SECTION:
+beta.signed.		86400	IN	DNSKEY	256 3 13 B8xI/qjtsuQbynF9HXh/hfv3h+asf2nRgxfa3Ui/39XS6VBbuDYDKdJo SVKfxI1l3Wn+KxGGsVinP5v2bG8l/Q==
+beta.signed.		86400	IN	DNSKEY	257 3 13 J+BoXHgEmEnDRlhhiAuOD7iTX0NpMnAD8QCMenX1/gXwgrY5W5tJSFEN dJCGewXgP2Fk2rCr7jWqcxuxMLMIfw==
+beta.signed.		86400	IN	RRSIG	DNSKEY 13 2 86400 20270102145922 20261203145922 38730 beta.signed. nVyNoLfZXNC3GJLqO7H+5A8aStgDUwoHVFbgsyLCdr5yKFGt5vPu818K VV/kk6civymAfno0JrCVx1GsrMt8Hw==
+beta.signed.		86400	IN	RRSIG	DNSKEY 13 2 86400 20270102145922 20261203145922 39149 beta.signed. yrsBfiPwTG3eqXqMkmnB8i9u6moWBugqSmUumjaSB1dUhrwizHTw1tcl 0hjPc7p6/7vDVRA60K2b3ykC5Y07Fw==
+
+>> dig @172.40.0.101 delta.signed. DNSKEY
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 27046
+;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 1f88572d289cd38f010000006b1197e1ac3238c45a8865cc (good)
+;; ANSWER SECTION:
+delta.signed.		86400	IN	DNSKEY	256 3 13 1Y/I+FEmuexGFezwTojJo7r9g8jkpAdtabXZjNz8Z9eD1lOjCBaIApJJ dCtn6KhoVx6GLIkaeChQ/nAC5IMRTA==
+delta.signed.		86400	IN	DNSKEY	257 3 13 j5Z9VFwiHRTb72pCUG2TzrYynTUrbed788m6lOA7arpOr9L9bIipSujv RSFXbKzEs+cy5NtnMfK1yjbpF7Tr6A==
+delta.signed.		86400	IN	RRSIG	DNSKEY 13 2 86400 20270102145923 20261203145923 25213 delta.signed. 5KNyeh5rG6boY41+SKHAm3DbSQXThTghbQqm8TN/U6umzTcHbMCM6JxP Ano65BYKaEIWBS1avqBJ0wT8UrqEzg==
+delta.signed.		86400	IN	RRSIG	DNSKEY 13 2 86400 20270102145923 20261203145923 49024 delta.signed. 1KyKFFfVdv10E08KCFR1Qd2XGtGDrUEnKC5KPYjWHkyl5U2VQkEME6xn 8Bkw7Yv4+7XZBVu/Q0Kp2+BA6vMJXg==
+
+>> dig @172.40.0.101 epsilon.signed. DNSKEY
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 64420
+;; flags: qr rd ra; QUERY: 1, ANSWER: 4, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 666b407e57a24252010000006b1197e1601fc505340581f2 (good)
+;; ANSWER SECTION:
+epsilon.signed.		86400	IN	DNSKEY	257 3 13 fh+OR4FHiR0xty8r83PCD+gkD4NJh4n3ZOUDVDuxRbmzBOwpmYzx5ux8 NUif+eZ+rGeDda8r8/Q2bL+Aeb5kvw==
+epsilon.signed.		86400	IN	DNSKEY	256 3 13 VEJOy9IdQStmupjnJdlMUQ5+sJyaNJ21k66rcVmTgp4iVzzQanFyEcxB DWcuegfeG+5GOdKzBwJcKCggsxLgQA==
+epsilon.signed.		86400	IN	RRSIG	DNSKEY 13 2 86400 20270102145923 20261203145923 24659 epsilon.signed. VYpnNqQBjYtxj4iFZdJg7ziyeFn1Wk3m1dRXvFdrKvlxICPvsdZrG6SO MBHKdxK7crWrwTy3PRQJMA12OhYKyA==
+epsilon.signed.		86400	IN	RRSIG	DNSKEY 13 2 86400 20270102145923 20261203145923 56747 epsilon.signed. Bq0Cc22lTKOzM03z6mEU1RiAd1bmvm7Dwys3TItcFkhiwH1WDky2LdMx bX19lxZxQ2fl5/jC6L/vpNbo1i4PFw==
+
+>> dig @172.40.0.101 www.beta.signed. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 60736
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 0d830e85c207d13e010000006b1197e16fe7cadcf4e174fb (good)
+;; ANSWER SECTION:
+www.beta.signed.	86400	IN	A	172.40.0.30
+www.beta.signed.	86400	IN	RRSIG	A 13 3 86400 20270102145922 20261203145922 38730 beta.signed. hPo0mG4szhb4ai6J6pTDLx/8NY6U/ve16fIZQdJ3TwT4r3Mh9qYoYsl7 R80pY7mlcBHzZ6y0TQwaWTEalidu1A==
+
+>> dig @172.40.0.101 www.delta.signed. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 8825
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 3e3e5c7e272e6fa1010000006b1197e2365fa5377592621b (good)
+;; ANSWER SECTION:
+www.delta.signed.	86400	IN	A	172.40.0.21
+www.delta.signed.	86400	IN	RRSIG	A 13 3 86400 20270102145923 20261203145923 49024 delta.signed. gEFgxvKxV2cLlIAEeDGBIEVqUIDKOwE3RciN5d4wtsxUV70ewe295uOg hNE2cxtGWYHBgJNoI0/hrjSXe2N3iw==
+
+>> dig @172.40.0.101 www.epsilon.signed. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55776
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 2c974c041d83a2da010000006b1197e2426333587f0ced26 (good)
+;; ANSWER SECTION:
+www.epsilon.signed.	86400	IN	A	172.40.0.22
+www.epsilon.signed.	86400	IN	RRSIG	A 13 3 86400 20270102145923 20261203145923 56747 epsilon.signed. ASSJSSKRrRWj8Htppn1ouBDC2/dfQsuKrYo6Dozx05ED8Sd5mXyQqPEY OofHwb2XCaq505XrKWC3TtZ5HvNTZg==
+
+>> dig @172.40.0.101 www.gamma.signed. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 1366
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 3bb118473c9b703f010000006b1197e25ad0c767f049c9e7 (good)
+;; ANSWER SECTION:
+www.gamma.signed.	86400	IN	A	172.40.0.40
+
+>> dig @172.40.0.101 www.zeta.signed. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 64627
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: f86cc1025f107ac4010000006b1197e2c6b8c3d179bb8db3 (good)
+;; ANSWER SECTION:
+www.zeta.signed.	86400	IN	A	172.40.0.23
+
+>> dig @172.40.0.101 www.alpha.unsigned. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 7749
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 619a4b7d3d8297d5010000006b1197e3252ad771eda90caf (good)
+;; ANSWER SECTION:
+www.alpha.unsigned.	86400	IN	A	172.40.0.51
+
+>> dig @172.40.0.101 www.expired.test. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 49248
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 85cc0e3c898b9aa0010000006b1197e3316624db33f17456 (good)
+;; ANSWER SECTION:
+www.expired.test.	86400	IN	A	172.40.0.61
+www.expired.test.	86400	IN	RRSIG	A 13 3 86400 20200102000000 20200101000000 43684 expired.test. rSi/gQzEn9dzfVBOBiVtdxTTxmC9+MkrS1QgcPd2NLf08j5LdHcoJoKw zEwUWayvgVz6D3fC3M/m3AL3LwabjA==
+
+>> dig @172.40.0.101 www.badalg.test. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 42371
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: f405edbe0cea05e6010000006b1197e3726984f3f9d5c59a (good)
+;; ANSWER SECTION:
+www.badalg.test.	86400	IN	A	172.40.0.62
+www.badalg.test.	86400	IN	RRSIG	A 5 3 86400 20270102145923 20261203145923 65061 badalg.test. TAwmb0lnxG2DmOVrVqTwZxNTzUgUn1lKgJIrgaDC/08cXuE6NpiPIsD+ mIbc5j0kzHq7d8pYBmQ3sCxu3IrWnhsnMNaBg7vgrYLIx+6SQKhLruY5 IKXQG4mtQTv8XUCBeHh6Ia9P2BdBFIWrV+/k+4idcCTy/+pkM0LwpZ0L l+BX3ks8FzB5APlLRi2MwcpAAWp4yvevVBPNKXOpPPCRc4f+BnGte3Xf /b41ndIH5iHqkCgPsyVLnL1PIolJ42F429UAdhL+YW5x4F5zyOMHq78v kDvWMk1Xp37+jE9KKwIvtUjtA8Nnmu/EDJJVC0ygj28KuBuxf5MGvX9q 8Rx2ug==
+
+>> dig @172.40.0.101 www.nodds.test. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 50167
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 7005f5b5c8efea9d010000006b1197e3e4244e73db1c3d9f (good)
+;; ANSWER SECTION:
+www.nodds.test.		86400	IN	A	172.40.0.63
+www.nodds.test.		86400	IN	RRSIG	A 13 3 86400 20270102145923 20261203145923 22207 nodds.test. vLTK+5erZlZHq98yGPGr+uBTSx/rYqusMzxpBubxKwMA1AROaoXWNKUJ 8J4ztBUHSJCTZhgPDETdegc5d9fPwg==
+
+>> dig @172.40.0.101 noexiste.delta.signed. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 58178
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 6, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: d5d8044d6a4869f9010000006b1197e3e541ddb23973d3ae (good)
+>> dig @172.40.0.101 noexiste.epsilon.signed. A
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 299
+;; flags: qr rd ra; QUERY: 1, ANSWER: 0, AUTHORITY: 6, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 07dff0103b279f48010000006b1197e4fd47f4b260862f7b (good)
+Capturados 248 paquetes DNS en /home/mrcomputer/dnssec-lab/captures/dnssec-lab.pcap
+
+================ RESPUESTAS DE LOS RECURSIVOS AL CLIENTE (tshark) ================
+
+RECURSIVO    CONSULTA                   RCODE  AD   ANSWERS  TIPOS
+172.40.0.100 <Root>                     0      1    4        48,48,46,46,41
+172.40.0.100 signed                     0      1    4        48,48,46,46,41
+172.40.0.100 test                       0      1    4        48,48,46,46,41
+172.40.0.100 signed                     0      1    2        43,46,41
+172.40.0.100 test                       0      1    2        43,46,41
+172.40.0.100 unsigned                   0      1    0        6,46,46,50,2,41
+172.40.0.100 beta.signed                0      1    4        48,48,46,46,41
+172.40.0.100 delta.signed               0      1    4        48,48,46,46,41
+172.40.0.100 epsilon.signed             0      1    4        48,48,46,46,41
+172.40.0.100 www.beta.signed            0      1    2        1,46,41
+172.40.0.100 www.delta.signed           0      1    2        1,46,41
+172.40.0.100 www.epsilon.signed         0      1    2        1,46,41
+172.40.0.100 www.gamma.signed           0      0    1        1,41
+172.40.0.100 www.zeta.signed            0      0    1        1,41
+172.40.0.100 www.alpha.unsigned         0      0    1        1,41
+172.40.0.100 www.expired.test           2      0    0        41
+172.40.0.100 www.badalg.test            0      1    2        1,46,41
+172.40.0.100 www.nodds.test             0      0    2        1,46,41
+172.40.0.100 noexiste.delta.signed      3      1    0        46,47,1,46,47,6,46,46,47,2,6,46,47,48,41
+172.40.0.100 noexiste.epsilon.signed    3      1    0        6,46,46,50,2,6,46,48,51,46,50,1,46,41
+172.40.0.101 <Root>                     0      0    4        48,48,46,46,41
+172.40.0.101 signed                     0      0    4        48,48,46,46,41
+172.40.0.101 test                       0      0    4        48,48,46,46,41
+172.40.0.101 signed                     0      0    2        43,46,41
+172.40.0.101 test                       0      0    2        43,46,41
+172.40.0.101 unsigned                   0      0    0        6,46,46,50,2,41
+172.40.0.101 beta.signed                0      0    4        48,48,46,46,41
+172.40.0.101 delta.signed               0      0    4        48,48,46,46,41
+172.40.0.101 epsilon.signed             0      0    4        48,48,46,46,41
+172.40.0.101 www.beta.signed            0      0    2        1,46,41
+172.40.0.101 www.delta.signed           0      0    2        1,46,41
+172.40.0.101 www.epsilon.signed         0      0    2        1,46,41
+172.40.0.101 www.gamma.signed           0      0    1        1,41
+172.40.0.101 www.zeta.signed            0      0    1        1,41
+172.40.0.101 www.alpha.unsigned         0      0    1        1,41
+172.40.0.101 www.expired.test           0      0    2        1,46,41
+172.40.0.101 www.badalg.test            0      0    2        1,46,41
+172.40.0.101 www.nodds.test             0      0    2        1,46,41
+172.40.0.101 noexiste.delta.signed      3      0    0        46,47,1,46,47,6,46,46,47,2,6,46,47,48,41
+172.40.0.101 noexiste.epsilon.signed    3      0    0        6,46,46,50,2,6,46,48,51,46,50,1,46,41
+
+================ CONTEO DE VALIDACION ================
+Resolutivo 172.40.0.100 -> respuestas con RRSIG: 16 | respuestas con AD=1 (validadas): 15
+Resolutivo 172.40.0.101 -> respuestas con RRSIG: 17 | respuestas con AD=1 (validadas): 0
+
+Traza completa guardada en: /home/mrcomputer/dnssec-lab/captures/dnssec-lab.pcap
+Abrir en Wireshark:  wireshark "/home/mrcomputer/dnssec-lab/captures/dnssec-lab.pcap"
+Filtro sugerido:     dns.flags.response==1 && (dns.flags.ad==1 || dns.resp.type==46)

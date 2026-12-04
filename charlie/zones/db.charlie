@@ -1,0 +1,19 @@
+$TTL 86400
+$ORIGIN charlie.unsigned.
+
+@ IN SOA ns.charlie.unsigned. admin.charlie.unsigned. (
+    2026120301
+    3600
+    900
+    604800
+    86400
+)
+
+@ IN NS ns.charlie.unsigned.
+ns.charlie.unsigned. IN A 172.40.0.53
+
+; registros locales
+www.charlie.unsigned. IN A 172.40.0.53
+mail.charlie.unsigned. IN A 172.40.0.53
+vpn.charlie.unsigned. IN A 172.40.0.53
+txt.charlie.unsigned. IN TXT "zona charlie.unsigned actividad3"

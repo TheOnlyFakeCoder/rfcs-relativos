@@ -1,0 +1,158 @@
+################ RAIZ FIRMADA ################
+== DNSKEY de la raiz (.): flags, algoritmo, RRSIG ==
+.			86400	IN	DNSKEY	256 3 13 HFQl5Xu3q0gTf96C8jrGup//MqsNPtbggbDIZ8PE1V98+XKO0BHvjqAU YH7Vtu4YoVseGY+ZsBmOQ2AJD7LmYw==
+.			86400	IN	DNSKEY	257 3 13 rQ3JuxouiCY3XzFpCK/xgD3LoZkwMzZCSz3Cve+oh0UTmWT1g6qfNtzO A49cAIDTgqnPL93x+crjDAj4rIjO7g==
+.			86400	IN	RRSIG	DNSKEY 13 0 86400 20261226180543 20261126180543 2395 . 5UAoPu9z3481qzOpzsbcKyFQNwNzoix087uCYy6x40tPp7WQiR3MiMEw dzesUM9ASB/6ol7M/gDOdIQhyjcH2A==
+.			86400	IN	RRSIG	DNSKEY 13 0 86400 20261226180543 20261126180543 13468 . CrHDdqvlCVmGNa7cxHz6+hkdS+GHU3sOpe7Q8pISupbhKrSdySz98Auj +AQBN2hGB+eDixw3NdEciu576zeLNg==
+
+== DS de signed. publicado en la raiz ==
+27673 13 2 70B3D75633F7310F4E2FBC79D3E04E7E250EB909503BF9B6BB1DB9C2 6B2415F6
+
+################ TLD SIGNED ################
+== DNSKEY de signed. (firmado, NSEC3) ==
+signed.			86400	IN	DNSKEY	257 3 13 ZELn95YLta7B4/IeHNR2ID4Ke4r5sLTRo2Wrom4f1XVid08PzdsRLpFz pW6CeeoJQWcjsvU0GvZFM3q3gFyk6A==
+signed.			86400	IN	DNSKEY	256 3 13 lefMJOqeg457SSH52taJhqsrR1s55oIVZiAOcYg+XGwkgjXk+kQscrQr pbRnikJ6Oq1D2MA3U6QWknJ4BZ6ZhQ==
+signed.			86400	IN	RRSIG	DNSKEY 13 1 86400 20261226180542 20261126180542 7480 signed. l0MJ5EPwopBs7UuTLH4Z4hzRkNnEAeNg2Bd7t4VqAvFXqWPwZJXz1VPA XdfrolLEKiv1WD+0RKuAbF/zyNsm3Q==
+signed.			86400	IN	RRSIG	DNSKEY 13 1 86400 20261226180542 20261126180542 27673 signed. flOYL/m8zJFSTwFUt831JnBjdoZ1ITjUBnm+p3rhDooB1cOjqPD96WSc 6p7w1SyJiDAhQv2CnH1EmaMMWtr9iw==
+
+== DS de beta.signed. publicado en signed. ==
+39149 13 2 02B12DCD32D922BF24983F86124AAD724F8131FA14188A56062A4440 3E666F3E
+
+== gamma.signed. NO tiene DS (delegacion insegura) ==
+signed.			86400	IN	SOA	ns.signed. admin.signed. 2026112601 3600 900 604800 86400
+signed.			86400	IN	RRSIG	SOA 13 1 86400 20261226180542 20261126180542 7480 signed. MvGeLHZWXDPbT4Rg4zVCWh0XzuTBoELy6DbIj7eU4apcpohRTfIdE4fS vqWIDomxqF5oBY3167nIdgA61fyPSQ==
+UJMEHR5TUTGPPJK6L6G0VJEV49Q1G2VI.signed. 86400 IN NSEC3	1 0 0 A1B2C3D4 82NC5T2IHJ4V65VNB1I19ILUVQAJ5CGJ NS
+UJMEHR5TUTGPPJK6L6G0VJEV49Q1G2VI.signed. 86400 IN RRSIG	NSEC3 13 2 86400 20261226180542 20261126180542 7480 signed. rUiyZHH6uHUdT3ehPc9cdOMsQNV6WAOfFvZgDcflqJAgdxPi3rEB7eDJ A9oGMl+dgzFjoD21qJPiDRRwy1EZZQ==
+
+################ AUTORITATIVOS ################
+www.beta.signed.  A -> 172.40.0.30
+www.gamma.signed. A -> 172.40.0.40
+
+################ RECURSIVO VALIDADOR (172.40.0.100) ################
+== www.beta.signed. (firmado: se espera flags ... ad y RRSIG) ==
+
+; <<>> DiG 9.20.31 <<>> +time=3 +tries=1 @172.40.0.100 www.beta.signed. A +dnssec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 13262
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 0e7cd0178d09eadc010000006b0883a0e086c7abbab55498 (good)
+;; QUESTION SECTION:
+;www.beta.signed.		IN	A
+
+;; ANSWER SECTION:
+www.beta.signed.	86336	IN	A	172.40.0.30
+www.beta.signed.	86336	IN	RRSIG	A 13 3 86400 20261226180542 20261126180542 38730 beta.signed. Yms/zxPm7J8KzB01TLh7hrvzuN4zbx5qIcMit1jHq0P3Q7RtPRTZ8Yeu Pyx6yO1CflRbu4YnsgaqPqa5vvJSYg==
+
+;; Query time: 0 msec
+;; SERVER: 172.40.0.100#53(172.40.0.100) (UDP)
+;; WHEN: Thu Nov 26 13:08:16 CST 2026
+;; MSG SIZE  rcvd: 195
+
+
+== www.gamma.signed. (delegacion insegura: se espera ad=0) ==
+
+; <<>> DiG 9.20.31 <<>> +time=3 +tries=1 @172.40.0.100 www.gamma.signed. A +dnssec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 12212
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 9158eaf327e57460010000006b0883a0ae3cae0d6b4ee381 (good)
+;; QUESTION SECTION:
+;www.gamma.signed.		IN	A
+
+;; ANSWER SECTION:
+www.gamma.signed.	86336	IN	A	172.40.0.40
+
+;; Query time: 0 msec
+;; SERVER: 172.40.0.100#53(172.40.0.100) (UDP)
+;; WHEN: Thu Nov 26 13:08:16 CST 2026
+;; MSG SIZE  rcvd: 89
+
+
+== noexiste.beta.signed. (NXDOMAIN con prueba NSEC3) ==
+
+; <<>> DiG 9.20.31 <<>> +time=3 +tries=1 @172.40.0.100 noexiste.beta.signed. A +dnssec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NXDOMAIN, id: 39430
+;; flags: qr rd ra ad; QUERY: 1, ANSWER: 0, AUTHORITY: 6, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: a6d6497f14e01c3a010000006b0883a0260e50091d8a67e4 (good)
+;; QUESTION SECTION:
+;noexiste.beta.signed.		IN	A
+
+;; AUTHORITY SECTION:
+beta.signed.		10737	IN	SOA	ns.beta.signed. admin.beta.signed. 2026112601 3600 900 604800 86400
+beta.signed.		10737	IN	RRSIG	SOA 13 2 86400 20261226180542 20261126180542 38730 beta.signed. 3g2QofDDIXc251PtaIuITpjQQvsG6d6todFr5gYezuJW6X6PLz0nUO+S kEsDsQoDJ6ubECjx5Itk4J9R01dFZw==
+82NC5T2IHJ4V65VNB1I19ILUVQAJ5CGJ.beta.signed. 10737 IN RRSIG NSEC3 13 3 86400 20261226180542 20261126180542 38730 beta.signed. 8MGtaSo3y5go13VcFFRwMoENNwbRB+emriclHh4MMk0GGY5EVAHYvnsn gAQm5eXKaWy1xWAGBc5EyJqJC3lMVg==
+82NC5T2IHJ4V65VNB1I19ILUVQAJ5CGJ.beta.signed. 10737 IN NSEC3 1 0 0 A1B2C3D4 DV94B1ORVNBKSSUO1I6RDHCS8HR8NLQO NS SOA RRSIG DNSKEY NSEC3PARAM
+DV94B1ORVNBKSSUO1I6RDHCS8HR8NLQO.beta.signed. 10737 IN RRSIG NSEC3 13 3 86400 20261226180542 20261126180542 38730 beta.signed. ZiIBhRN1SniC2V4E/2N4jNO9n5YRE0xpsww3NZq2Xaip36B7b7yl1OKs uAWVfUPjEkAkAHBg5XfZTOcp5zlDIg==
+DV94B1ORVNBKSSUO1I6RDHCS8HR8NLQO.beta.signed. 10737 IN NSEC3 1 0 0 A1B2C3D4 5C7H19BKOMARHV4F5V11KJ43F0KNHQ5Q A RRSIG
+
+;; Query time: 0 msec
+;; SERVER: 172.40.0.100#53(172.40.0.100) (UDP)
+;; WHEN: Thu Nov 26 13:08:16 CST 2026
+;; MSG SIZE  rcvd: 610
+
+
+################ RECURSIVO SIN VALIDACION (172.40.0.101) ################
+== www.beta.signed. (sin AD; no valida firmas) ==
+
+; <<>> DiG 9.20.31 <<>> +time=3 +tries=1 @172.40.0.101 www.beta.signed. A +dnssec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 55533
+;; flags: qr rd ra; QUERY: 1, ANSWER: 2, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 146f144b8bc0563a010000006b0883a009f142b51e5b86c5 (good)
+;; QUESTION SECTION:
+;www.beta.signed.		IN	A
+
+;; ANSWER SECTION:
+www.beta.signed.	86338	IN	A	172.40.0.30
+www.beta.signed.	86338	IN	RRSIG	A 13 3 86400 20261226180542 20261126180542 38730 beta.signed. Yms/zxPm7J8KzB01TLh7hrvzuN4zbx5qIcMit1jHq0P3Q7RtPRTZ8Yeu Pyx6yO1CflRbu4YnsgaqPqa5vvJSYg==
+
+;; Query time: 0 msec
+;; SERVER: 172.40.0.101#53(172.40.0.101) (UDP)
+;; WHEN: Thu Nov 26 13:08:16 CST 2026
+;; MSG SIZE  rcvd: 195
+
+
+== www.gamma.signed. ==
+
+; <<>> DiG 9.20.31 <<>> +time=3 +tries=1 @172.40.0.101 www.gamma.signed. A +dnssec
+; (1 server found)
+;; global options: +cmd
+;; Got answer:
+;; ->>HEADER<<- opcode: QUERY, status: NOERROR, id: 17810
+;; flags: qr rd ra; QUERY: 1, ANSWER: 1, AUTHORITY: 0, ADDITIONAL: 1
+
+;; OPT PSEUDOSECTION:
+; EDNS: version: 0, flags: do; udp: 1232
+; COOKIE: 525feecdd6671108010000006b0883a03b60db3d83ca6d15 (good)
+;; QUESTION SECTION:
+;www.gamma.signed.		IN	A
+
+;; ANSWER SECTION:
+www.gamma.signed.	86338	IN	A	172.40.0.40
+
+;; Query time: 0 msec
+;; SERVER: 172.40.0.101#53(172.40.0.101) (UDP)
+;; WHEN: Thu Nov 26 13:08:16 CST 2026
+;; MSG SIZE  rcvd: 89
+

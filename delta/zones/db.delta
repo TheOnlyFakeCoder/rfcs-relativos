@@ -1,0 +1,23 @@
+$TTL 86400
+$ORIGIN delta.signed.
+
+@ IN SOA ns.delta.signed. admin.delta.signed. (
+    2026120301
+    3600
+    900
+    604800
+    86400
+)
+
+@ IN NS ns.delta.signed.
+ns.delta.signed. IN A 172.40.0.21
+
+; registros locales
+www.delta.signed. IN A 172.40.0.21
+mail.delta.signed. IN A 172.40.0.21
+vpn.delta.signed. IN A 172.40.0.21
+txt.delta.signed. IN TXT "zona delta.signed actividad3"
+api.delta.signed. IN A 172.40.0.21
+db.delta.signed. IN A 172.40.0.21
+ftp.delta.signed. IN A 172.40.0.21
+portal.delta.signed. IN A 172.40.0.21

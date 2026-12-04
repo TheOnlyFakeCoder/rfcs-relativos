@@ -1,0 +1,19 @@
+$TTL 86400
+$ORIGIN beta.signed.
+
+@ IN SOA ns.beta.signed. admin.beta.signed. (
+    2026120301
+    3600
+    900
+    604800
+    86400
+)
+
+@ IN NS ns.beta.signed.
+ns.beta.signed. IN A 172.40.0.30
+
+; registros locales
+www.beta.signed. IN A 172.40.0.30
+mail.beta.signed. IN A 172.40.0.30
+vpn.beta.signed. IN A 172.40.0.30
+txt.beta.signed. IN TXT "zona beta.signed actividad3"

@@ -1,0 +1,164 @@
+LABORATORIO DNSSEC - Actividad 3 (version 2)
+============================================
+
+Respaldo de la version 2
+------------------------
+  backup/actividad3-v2/          copia completa del arbol antes de ampliarlo
+  backup/actividad3-v2.tar.gz    respaldo comprimido
+  (El respaldo de la Actividad 2 sigue en backup/actividad2-v1*.)
+
+Topologia (red aislada sin privilegios, 172.40.0.0/24)
+-----------------------------------------------------
+  IP            directorio        zona                      DNSSEC
+  172.40.0.10   root              .  (raiz)                 FIRMADA, NSEC3
+  172.40.0.20   signed            signed.                   FIRMADA, NSEC3
+  172.40.0.30   beta              beta.signed.              FIRMADA, NSEC3
+  172.40.0.21   delta             delta.signed.             FIRMADA, NSEC
+  172.40.0.22   epsilon           epsilon.signed.           FIRMADA, NSEC3
+  172.40.0.40   gamma             gamma.signed.             SIN FIRMAR (sin DS)
+  172.40.0.23   zeta              zeta.signed.              SIN FIRMAR (sin DS)
+  172.40.0.50   unsigned          unsigned.                 SIN FIRMAR (sin DS)
+  172.40.0.51   alpha             alpha.unsigned.           SIN FIRMAR
+  172.40.0.52   bravo             bravo.unsigned.           SIN FIRMAR
+  172.40.0.53   charlie           charlie.unsigned.         SIN FIRMAR
+  172.40.0.60   test              test.                     FIRMADA, NSEC3
+  172.40.0.61   expired           expired.test.             FIRMADA CON FIRMAS VENCIDAS
+  172.40.0.62   badalg            badalg.test.              FIRMADA CON RSASHA1
+  172.40.0.63   nodds             nodds.test.               FIRMADA PERO SIN DS
+  172.40.0.100  recursive-secure  recursivo CON validacion  (dnssec-validation yes)
+  172.40.0.101  recursive-insecure recursivo SIN validacion (dnssec-validation no)
+
+Arbol y cadena de confianza
+---------------------------
+  .
+  |-- signed.            DS en la raiz            -> cadena segura
+  |   |-- beta.signed.      DS en signed.         -> cadena segura
+  |   |-- delta.signed.     DS en signed.         -> cadena segura (NSEC)
+  |   |-- epsilon.signed.   DS en signed.         -> cadena segura (NSEC3)
+  |   |-- gamma.signed.     SIN DS                -> delegacion insegura
+  |   `-- zeta.signed.      SIN DS                -> delegacion insegura
+  |-- test.              DS en la raiz            -> cadena segura
+  |   |-- expired.test.     DS en test.           -> BOGUS (firmas vencidas)
+  |   |-- badalg.test.      DS en test.           -> cripto OK, politica NO (RSASHA1)
+  |   `-- nodds.test.       SIN DS                -> delegacion insegura
+  `-- unsigned.          SIN DS                   -> delegacion insegura
+      |-- alpha.unsigned.   SIN DS                -> insegura
+      |-- bravo.unsigned.   SIN DS                -> insegura
+      `-- charlie.unsigned. SIN DS                -> insegura
+
+  Nota: los 3 dominios bajo test. SON LAS PRUEBAS DE MALA CONFIGURACION:
+    expired.test. : firmas caducas (RRSIG con inicio/fin en 2020)
+    badalg.test.  : algoritmo RSASHA1 (no autorizado por la politica RFC 8624)
+    nodds.test.   : zona firmada sin DS en la zona padre (mala configuracion)
+
+Decisiones de diseno
+--------------------
+  * Algoritmo principal : ECDSAP256SHA256 (13), recomendado por RFC 8624.
+  * Llaves              : KSK + ZSK por zona.
+  * Negacion            : NSEC3 con salt por zona (RFC 5155), salvo delta.signed.
+                          y badalg.test. que usan NSEC para demostrar walking.
+  * DS                  : digest SHA-256 (tipo 2, RFC 4509).
+  * Raiz estatica       : el recursivo validador confia en el KSK de la raiz
+                          mediante recursive-secure/trust-anchors.conf.
+  * El manifiesto del arbol esta en lab.conf (15 zonas). Permite regenerar
+    todo el arbol de forma reproducible con ./dnssec-lab.sh build.
+
+Uso
+---
+  cd ~/dnssec-lab
+
+  ./dnssec-lab.sh sign       # genera llaves, firma y crea el trust anchor
+  ./dnssec-lab.sh start      # firma si hace falta, levanta y ejecuta test
+  ./dnssec-lab.sh test       # consultas dig de verificacion (ambos recursivos)
+  ./dnssec-lab.sh audit      # AUDITORIA DNSSEC COMPLETA (herramienta nueva)
+  ./dnssec-lab.sh capture    # captura DNS y resume validacion de ambos recursivos
+  ./dnssec-lab.sh analyze    # analisis de captures/dnssec-lab.pcap
+  ./dnssec-lab.sh tamper     # altera beta sin re-firmar: validador => SERVFAIL
+  ./dnssec-lab.sh build      # regenera zonas desde lab.conf y vuelve a firmar
+  ./dnssec-lab.sh digsec www.beta.signed A +dnssec
+  ./dnssec-lab.sh digplain www.beta.signed A +dnssec
+  ./dnssec-lab.sh dig <consulta>   # usa el recursivo validador por defecto
+  ./dnssec-lab.sh logs [servidor]
+  ./dnssec-lab.sh stop
+
+Herramienta de auditoria (punto 5 y 6)
+--------------------------------------
+  bin/dnssec_audit.py verifica mediante consultas a los servidores autoritativos:
+    * DNSKEY: algoritmo autorizado (RSA/curvas), tipo KSK/ZSK, uso (ZONE,
+      protocolo 3), revocacion y estado (valida/expirada/invalida).
+    * RRSIG: que clave (keyid y tipo) firma cada RRSet, fechas de inicio y
+      expiracion, autor de la firma y verificacion criptografica.
+    * NSEC/NSEC3/NSEC3PARAM: version, salt, iteraciones y modo de negacion.
+    * DS y cadena de confianza: compara el digest del DS con el KSK del hijo,
+      valida la firma del RRSet DS con las llaves del padre y construye el
+      arbol raiz -> TLD -> hijos.
+    * NSEC: ejecuta zone walking real y enumera los nombres.
+      NSEC3: demuestra que solo se publican hashes y no se enumera sin diccionario.
+    * TTL de cada RRSet y comparacion con el TTL original del RRSIG.
+    * Consulta los DOS recursivos y resume rcode y flag AD.
+
+  La herramienta escribe en evidence/actividad3/:
+    00-audit-report.txt    informe legible completo
+    audit.json             resultados estructurados para verificacion
+    ttl.csv                TTL por registro
+    recursivos.csv         comparacion de ambos recursivos
+
+Evidencia de la actividad
+-------------------------
+  evidence/actividad3/00-audit-report.txt       auditoria DNSSEC completa
+  evidence/actividad3/audit.json                datos estructurados
+  evidence/actividad3/ttl.csv                   TTL por registro
+  evidence/actividad3/recursivos.csv            rcode/AD de ambos recursivos
+  evidence/actividad3/01-consultas-recursivos.txt  salida de dig de ./test
+  evidence/actividad3/02-captura.txt            resumen de tshark
+  evidence/actividad3/03-analisis-pcap.txt      analisis de la traza
+  evidence/actividad3/dnssec-actividad3.pcap    traza para Wireshark
+  captures/dnssec-lab.pcap                      ultima captura
+
+Resultado esperado
+------------------
+  Recursivo validador (172.40.0.100):
+    www.beta/delta/epsilon.signed.  -> NOERROR, AD=1, con RRSIG
+    www.gamma/zeta.signed.          -> NOERROR, AD=0 (sin DS)
+    www.alpha.unsigned.             -> NOERROR, AD=0 (sin DNSSEC)
+    www.expired.test.               -> SERVFAIL (firmas vencidas)
+    www.badalg.test.                -> NOERROR, AD=1 pero politica no autorizada
+    www.nodds.test.                 -> NOERROR, AD=0 (firmado sin DS)
+    noexiste.delta.signed.          -> NXDOMAIN, AD=1, prueba NSEC
+    noexiste.epsilon.signed.        -> NXDOMAIN, AD=1, prueba NSEC3
+
+  Recursivo sin validacion (172.40.0.101):
+    todas las consultas -> NOERROR/NXDOMAIN con AD=0; incluso devuelve
+    datos vencidos (no valida firmas).
+
+Filtro Wireshark sugerido
+-------------------------
+  dns.flags.response==1 && (dns.flags.authenticated==1 || dns.resp.type==46)
+
+Generador Rust del arbol (cantidad variable de dominios)
+--------------------------------------------------------
+  Proyecto: ~/dnssec-labgen (binario dnssec-labgen, repositorio aparte)
+  Compilar: cd ~/dnssec-labgen && cargo build --release
+  Ver opciones: ./target/release/dnssec-labgen options
+
+  Ejemplos:
+    # Reproducir este laboratorio (15 zonas)
+    ./target/release/dnssec-labgen generate --preset activity3 --out lab.conf --force
+
+    # 20 dominios con todos los algoritmos, NSEC/NSEC3 y malas configuraciones
+    ./target/release/dnssec-labgen generate --all-options --out lab.conf --force
+
+    # Aplicarlo directamente al laboratorio (ejecuta dnssec-lab.sh build)
+    ./target/release/dnssec-labgen generate --domains 20 \
+      --bad-configs expired,future,alg,nods,badds,tamper \
+      --lab-dir ~/dnssec-lab --apply --force
+
+    # Validar y visualizar
+    ./target/release/dnssec-labgen validate ~/dnssec-lab/lab.conf
+    ./target/release/dnssec-labgen plan ~/dnssec-lab/lab.conf
+
+  Opciones principales: --domains, --children-per-tld, --signed-tlds,
+  --unsigned-tlds, --signed-children, --algorithm, --algorithms, --denial,
+  --denials, --bad-configs, --bad-algorithm, --ip-prefix, --root-ip,
+  --child (control por dominio), --all-options y --preset basic|activity3|full.
+  Soporta NSEC3 con iteraciones: nsec3:SALT:ITER.

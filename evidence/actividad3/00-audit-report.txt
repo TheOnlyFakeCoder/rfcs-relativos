@@ -1,0 +1,563 @@
+==============================================================================
+AUDITORIA DNSSEC - ACTIVIDAD 3 (VERSION 2)
+Arbol DNS del laboratorio: raiz, signed, unsigned, test y descendientes
+Fecha de auditoria: 2026-12-03 16:26:47 UTC
+==============================================================================
+
+1. RESUMEN Y METRICAS
+------------------------------------------------------------------------------
+Zonas totales          : 15
+Zonas firmadas         : 9
+Cadenas seguras        : 6
+Delegaciones inseguras : 7
+Zonas bogus            : 1
+Zonas con politica no autorizada: 1
+Enlaces DS validos     : 6/7
+TTL min/max/promedio   : 0/86400/83478.26 s
+RRSet con TTL inconsistente: 0
+Algoritmos DNSKEY      : {'13 (ECDSAP256SHA256)': 16, '5 (RSASHA1)': 2}
+Negacion de existencia : {'NSEC': 2, 'NSEC3': 7, 'sin DNSSEC': 6}
+NSEC con zone walking  : {'delta.signed.': 10, 'badalg.test.': 6}
+Recursivo seguro        : AD=6 SERVFAIL=1
+Recursivo inseguro      : AD=0 SERVFAIL=0
+
+2. ARBOL DE DEPENDENCIAS Y ESTADO DE CADENA
+------------------------------------------------------------------------------
+Marcas: [S]=segura, [I]=insegura (sin DS o padre inseguro),
+        [B]=bogus, [!]=cripto valida pero politica de algoritmo no autorizada
+`- . [S]  :: trust anchor verificado
+   |- signed. [S]  DS keyid=27673 alg=13 digest=2  :: cadena DS -> DNSKEY -> RRSIG verificada
+   |  |- beta.signed. [S]  DS keyid=39149 alg=13 digest=2  :: cadena DS -> DNSKEY -> RRSIG verificada
+   |  |- delta.signed. [S]  DS keyid=25213 alg=13 digest=2  :: cadena DS -> DNSKEY -> RRSIG verificada
+   |  |- epsilon.signed. [S]  DS keyid=24659 alg=13 digest=2  :: cadena DS -> DNSKEY -> RRSIG verificada
+   |  |- gamma.signed. [I]  :: no existe DS en la zona padre
+   |  `- zeta.signed. [I]  :: no existe DS en la zona padre
+   |- test. [S]  DS keyid=38764 alg=13 digest=2  :: cadena DS -> DNSKEY -> RRSIG verificada
+   |  |- badalg.test. [!]  DS keyid=27134 alg=5 digest=2  :: cadena DS -> DNSKEY -> RRSIG verificada
+   |  |- expired.test. [B]  DS keyid=58027 alg=13 digest=2  :: DNSKEY del hijo no validado por el KSK del DS: RRSIG criptograficamente valida pero VENCIDA
+   |  `- nodds.test. [I]  :: no existe DS en la zona padre
+   `- unsigned. [I]  :: no existe DS en la zona padre
+      |- alpha.unsigned. [I]  :: no existe DS en la zona padre
+      |- bravo.unsigned. [I]  :: no existe DS en la zona padre
+      `- charlie.unsigned. [I]  :: no existe DS en la zona padre
+
+3. DNSKEY: ALGORITMO, TIPO, USO Y ESTADO
+------------------------------------------------------------------------------
+[.]
+  keyid=13468 KSK flags=257 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=valida (firmas validas=1, vencidas=0, invalidas=0)
+  keyid=2395 ZSK flags=256 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=valida (firmas validas=13, vencidas=0, invalidas=0)
+
+[signed.]
+  keyid=7480 ZSK flags=256 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=valida (firmas validas=16, vencidas=0, invalidas=0)
+  keyid=27673 KSK flags=257 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=valida (firmas validas=1, vencidas=0, invalidas=0)
+
+[beta.signed.]
+  keyid=39149 KSK flags=257 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=valida (firmas validas=1, vencidas=0, invalidas=0)
+  keyid=38730 ZSK flags=256 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=valida (firmas validas=15, vencidas=0, invalidas=0)
+
+[delta.signed.]
+  keyid=25213 KSK flags=257 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=valida (firmas validas=1, vencidas=0, invalidas=0)
+  keyid=49024 ZSK flags=256 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=valida (firmas validas=14, vencidas=0, invalidas=0)
+
+[epsilon.signed.]
+  keyid=56747 ZSK flags=256 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=valida (firmas validas=15, vencidas=0, invalidas=0)
+  keyid=24659 KSK flags=257 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=valida (firmas validas=1, vencidas=0, invalidas=0)
+
+[test.]
+  keyid=38764 KSK flags=257 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=valida (firmas validas=1, vencidas=0, invalidas=0)
+  keyid=8130 ZSK flags=256 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=valida (firmas validas=16, vencidas=0, invalidas=0)
+
+[expired.test.]
+  keyid=58027 KSK flags=257 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=expirada (firmas validas=0, vencidas=1, invalidas=0)
+  keyid=43684 ZSK flags=256 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=expirada (firmas validas=0, vencidas=16, invalidas=0)
+
+[badalg.test.]
+  keyid=27134 KSK flags=257 proto=3 alg=5 (RSASHA1) familia=RSA autorizado=NO revocada=no estado=no autorizada por politica (firmas validas=1, vencidas=0, invalidas=0)
+  keyid=65061 ZSK flags=256 proto=3 alg=5 (RSASHA1) familia=RSA autorizado=NO revocada=no estado=no autorizada por politica (firmas validas=14, vencidas=0, invalidas=0)
+
+[nodds.test.]
+  keyid=22207 ZSK flags=256 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=valida (firmas validas=15, vencidas=0, invalidas=0)
+  keyid=38310 KSK flags=257 proto=3 alg=13 (ECDSAP256SHA256) familia=CURVA (ECDSA) autorizado=si revocada=no estado=valida (firmas validas=1, vencidas=0, invalidas=0)
+
+4. RRSIG: CLAVE, FECHAS, AUTOR Y VALIDEZ
+------------------------------------------------------------------------------
+[.]
+  .                            SOA    ttl=86400  keyid=2395  ZSK alg=13 autor=.                    inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  .                            NS     ttl=86400  keyid=2395  ZSK alg=13 autor=.                    inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  ns.root.                     A      ttl=86400  keyid=2395  ZSK alg=13 autor=.                    inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  .                            DNSKEY ttl=86400  keyid=2395  ZSK alg=13 autor=.                    inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  .                            DNSKEY ttl=86400  keyid=13468 KSK alg=13 autor=.                    inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  .                            NSEC3PARAM ttl=0      keyid=2395  ZSK alg=13 autor=.                    inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  .                            NS     ttl=86400  keyid=2395  ZSK alg=13 autor=.                    inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  ns.root.                     A      ttl=86400  keyid=2395  ZSK alg=13 autor=.                    inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  .                            NS     ttl=86400  keyid=2395  ZSK alg=13 autor=.                    inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  ns.root.                     A      ttl=86400  keyid=2395  ZSK alg=13 autor=.                    inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  .                            NS     ttl=86400  keyid=2395  ZSK alg=13 autor=.                    inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  .                            SOA    ttl=86400  keyid=2395  ZSK alg=13 autor=.                    inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  FKN10I9M02R9OT7G9D5NBQK2VKES1I51. NSEC3  ttl=86400  keyid=2395  ZSK alg=13 autor=.                    inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  54EE70PBDSP7V9Q04OJ77EAU4BO4CFIH. NSEC3  ttl=86400  keyid=2395  ZSK alg=13 autor=.                    inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+
+[signed.]
+  signed.                      SOA    ttl=86400  keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  signed.                      NS     ttl=86400  keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  ns.signed.                   A      ttl=86400  keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  signed.                      DNSKEY ttl=86400  keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  signed.                      DNSKEY ttl=86400  keyid=27673 KSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  signed.                      NSEC3PARAM ttl=0      keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  signed.                      NS     ttl=86400  keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  ns.signed.                   A      ttl=86400  keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  signed.                      NS     ttl=86400  keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  ns.signed.                   A      ttl=86400  keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  www.signed.                  A      ttl=86400  keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  signed.                      NS     ttl=86400  keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  ns.signed.                   A      ttl=86400  keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  signed.                      SOA    ttl=86400  keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  RCTAKCJHJU6RCUJKB0SC2HRRAL5K70T6.signed. NSEC3  ttl=86400  keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  MQBSU6HKKEDESGI7KAP02NL7U5OE0USR.signed. NSEC3  ttl=86400  keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  AVSQJRVJO85O7H8PR90Q5QT6ND4SLP01.signed. NSEC3  ttl=86400  keyid=7480  ZSK alg=13 autor=signed.              inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+
+[beta.signed.]
+  beta.signed.                 SOA    ttl=86400  keyid=38730 ZSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+  beta.signed.                 NS     ttl=86400  keyid=38730 ZSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+  ns.beta.signed.              A      ttl=86400  keyid=38730 ZSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+  beta.signed.                 DNSKEY ttl=86400  keyid=38730 ZSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+  beta.signed.                 DNSKEY ttl=86400  keyid=39149 KSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+  beta.signed.                 NSEC3PARAM ttl=0      keyid=38730 ZSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+  beta.signed.                 NS     ttl=86400  keyid=38730 ZSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+  ns.beta.signed.              A      ttl=86400  keyid=38730 ZSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+  beta.signed.                 NS     ttl=86400  keyid=38730 ZSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+  ns.beta.signed.              A      ttl=86400  keyid=38730 ZSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+  www.beta.signed.             A      ttl=86400  keyid=38730 ZSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+  beta.signed.                 NS     ttl=86400  keyid=38730 ZSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+  ns.beta.signed.              A      ttl=86400  keyid=38730 ZSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+  beta.signed.                 SOA    ttl=86400  keyid=38730 ZSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+  82NC5T2IHJ4V65VNB1I19ILUVQAJ5CGJ.beta.signed. NSEC3  ttl=86400  keyid=38730 ZSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+  FBKNF4LB71UVGV9UVGU2LJ4NGIF5DDV3.beta.signed. NSEC3  ttl=86400  keyid=38730 ZSK alg=13 autor=beta.signed.         inicio=2026-12-03 14:59:22 UTC fin=2027-01-02 14:59:22 UTC fecha_ok=si firma_ok=si
+
+[delta.signed.]
+  delta.signed.                SOA    ttl=86400  keyid=49024 ZSK alg=13 autor=delta.signed.        inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  delta.signed.                NS     ttl=86400  keyid=49024 ZSK alg=13 autor=delta.signed.        inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  ns.delta.signed.             A      ttl=86400  keyid=49024 ZSK alg=13 autor=delta.signed.        inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  delta.signed.                DNSKEY ttl=86400  keyid=25213 KSK alg=13 autor=delta.signed.        inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  delta.signed.                DNSKEY ttl=86400  keyid=49024 ZSK alg=13 autor=delta.signed.        inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  delta.signed.                SOA    ttl=86400  keyid=49024 ZSK alg=13 autor=delta.signed.        inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  delta.signed.                NSEC   ttl=86400  keyid=49024 ZSK alg=13 autor=delta.signed.        inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  delta.signed.                NS     ttl=86400  keyid=49024 ZSK alg=13 autor=delta.signed.        inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  ns.delta.signed.             A      ttl=86400  keyid=49024 ZSK alg=13 autor=delta.signed.        inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  www.delta.signed.            A      ttl=86400  keyid=49024 ZSK alg=13 autor=delta.signed.        inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  delta.signed.                NS     ttl=86400  keyid=49024 ZSK alg=13 autor=delta.signed.        inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  ns.delta.signed.             A      ttl=86400  keyid=49024 ZSK alg=13 autor=delta.signed.        inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  delta.signed.                SOA    ttl=86400  keyid=49024 ZSK alg=13 autor=delta.signed.        inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  delta.signed.                NSEC   ttl=86400  keyid=49024 ZSK alg=13 autor=delta.signed.        inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  mail.delta.signed.           NSEC   ttl=86400  keyid=49024 ZSK alg=13 autor=delta.signed.        inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+
+[epsilon.signed.]
+  epsilon.signed.              SOA    ttl=86400  keyid=56747 ZSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  epsilon.signed.              NS     ttl=86400  keyid=56747 ZSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  ns.epsilon.signed.           A      ttl=86400  keyid=56747 ZSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  epsilon.signed.              DNSKEY ttl=86400  keyid=24659 KSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  epsilon.signed.              DNSKEY ttl=86400  keyid=56747 ZSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  epsilon.signed.              NSEC3PARAM ttl=0      keyid=56747 ZSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  epsilon.signed.              NS     ttl=86400  keyid=56747 ZSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  ns.epsilon.signed.           A      ttl=86400  keyid=56747 ZSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  epsilon.signed.              NS     ttl=86400  keyid=56747 ZSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  ns.epsilon.signed.           A      ttl=86400  keyid=56747 ZSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  www.epsilon.signed.          A      ttl=86400  keyid=56747 ZSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  epsilon.signed.              NS     ttl=86400  keyid=56747 ZSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  ns.epsilon.signed.           A      ttl=86400  keyid=56747 ZSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  epsilon.signed.              SOA    ttl=86400  keyid=56747 ZSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  G25K27HFV852BR49MCV2M3RM8U1VI4OM.epsilon.signed. NSEC3  ttl=86400  keyid=56747 ZSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  QKIACCF3IMC9A9HP5JC8HS7SPHQ42R31.epsilon.signed. NSEC3  ttl=86400  keyid=56747 ZSK alg=13 autor=epsilon.signed.      inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+
+[test.]
+  test.                        SOA    ttl=86400  keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  test.                        NS     ttl=86400  keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  ns.test.                     A      ttl=86400  keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  test.                        DNSKEY ttl=86400  keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  test.                        DNSKEY ttl=86400  keyid=38764 KSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  test.                        NSEC3PARAM ttl=0      keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  test.                        NS     ttl=86400  keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  ns.test.                     A      ttl=86400  keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  test.                        NS     ttl=86400  keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  ns.test.                     A      ttl=86400  keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  www.test.                    A      ttl=86400  keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  test.                        NS     ttl=86400  keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  ns.test.                     A      ttl=86400  keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  test.                        SOA    ttl=86400  keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  MTPH8O4AD7EFNQME0PI6MVABFD7T3HOO.test. NSEC3  ttl=86400  keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  DGT4CHRFL718BHEKACQL596FDF7V72QO.test. NSEC3  ttl=86400  keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+  FN79VT1TUMQSN33Q9OMFEHD19H5R43UI.test. NSEC3  ttl=86400  keyid=8130  ZSK alg=13 autor=test.                inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC fecha_ok=si firma_ok=si
+
+[expired.test.]
+  expired.test.                SOA    ttl=86400  keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  expired.test.                NS     ttl=86400  keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  ns.expired.test.             A      ttl=86400  keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  expired.test.                DNSKEY ttl=86400  keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  expired.test.                DNSKEY ttl=86400  keyid=58027 KSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  expired.test.                NSEC3PARAM ttl=0      keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  expired.test.                NS     ttl=86400  keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  ns.expired.test.             A      ttl=86400  keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  expired.test.                NS     ttl=86400  keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  ns.expired.test.             A      ttl=86400  keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  www.expired.test.            A      ttl=86400  keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  expired.test.                NS     ttl=86400  keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  ns.expired.test.             A      ttl=86400  keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  expired.test.                SOA    ttl=86400  keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  VBSKEDTH7NT0ACMVM25VAJFHK8EFR9J0.expired.test. NSEC3  ttl=86400  keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  S6SRT94147SIL38D3PHHRK00B3FH1JQ6.expired.test. NSEC3  ttl=86400  keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+  D1N5DBSD7MME713RJ6J1CI05RUCHL836.expired.test. NSEC3  ttl=86400  keyid=43684 ZSK alg=13 autor=expired.test.        inicio=2020-01-01 00:00:00 UTC fin=2020-01-02 00:00:00 UTC fecha_ok=NO firma_ok=NO
+
+[badalg.test.]
+  badalg.test.                 SOA    ttl=86400  keyid=65061 ZSK alg=5  autor=badalg.test.         inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  badalg.test.                 NS     ttl=86400  keyid=65061 ZSK alg=5  autor=badalg.test.         inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  ns.badalg.test.              A      ttl=86400  keyid=65061 ZSK alg=5  autor=badalg.test.         inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  badalg.test.                 DNSKEY ttl=86400  keyid=27134 KSK alg=5  autor=badalg.test.         inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  badalg.test.                 DNSKEY ttl=86400  keyid=65061 ZSK alg=5  autor=badalg.test.         inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  badalg.test.                 SOA    ttl=86400  keyid=65061 ZSK alg=5  autor=badalg.test.         inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  badalg.test.                 NSEC   ttl=86400  keyid=65061 ZSK alg=5  autor=badalg.test.         inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  badalg.test.                 NS     ttl=86400  keyid=65061 ZSK alg=5  autor=badalg.test.         inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  ns.badalg.test.              A      ttl=86400  keyid=65061 ZSK alg=5  autor=badalg.test.         inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  www.badalg.test.             A      ttl=86400  keyid=65061 ZSK alg=5  autor=badalg.test.         inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  badalg.test.                 NS     ttl=86400  keyid=65061 ZSK alg=5  autor=badalg.test.         inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  ns.badalg.test.              A      ttl=86400  keyid=65061 ZSK alg=5  autor=badalg.test.         inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  badalg.test.                 SOA    ttl=86400  keyid=65061 ZSK alg=5  autor=badalg.test.         inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  badalg.test.                 NSEC   ttl=86400  keyid=65061 ZSK alg=5  autor=badalg.test.         inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  mail.badalg.test.            NSEC   ttl=86400  keyid=65061 ZSK alg=5  autor=badalg.test.         inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+
+[nodds.test.]
+  nodds.test.                  SOA    ttl=86400  keyid=22207 ZSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  nodds.test.                  NS     ttl=86400  keyid=22207 ZSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  ns.nodds.test.               A      ttl=86400  keyid=22207 ZSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  nodds.test.                  DNSKEY ttl=86400  keyid=22207 ZSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  nodds.test.                  DNSKEY ttl=86400  keyid=38310 KSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  nodds.test.                  NSEC3PARAM ttl=0      keyid=22207 ZSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  nodds.test.                  NS     ttl=86400  keyid=22207 ZSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  ns.nodds.test.               A      ttl=86400  keyid=22207 ZSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  nodds.test.                  NS     ttl=86400  keyid=22207 ZSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  ns.nodds.test.               A      ttl=86400  keyid=22207 ZSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  www.nodds.test.              A      ttl=86400  keyid=22207 ZSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  nodds.test.                  NS     ttl=86400  keyid=22207 ZSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  ns.nodds.test.               A      ttl=86400  keyid=22207 ZSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  nodds.test.                  SOA    ttl=86400  keyid=22207 ZSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  DJK599IHDRNGDDHEIROSOC4L4P0QR291.nodds.test. NSEC3  ttl=86400  keyid=22207 ZSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+  2KEB2G2LG4V90R8C25P0J9J03VICJMAV.nodds.test. NSEC3  ttl=86400  keyid=22207 ZSK alg=13 autor=nodds.test.          inicio=2026-12-03 14:59:23 UTC fin=2027-01-02 14:59:23 UTC fecha_ok=si firma_ok=si
+
+5. NSEC / NSEC3 / NSEC3PARAM Y ZONE WALKING
+------------------------------------------------------------------------------
+[.] modo=NSEC3 NSEC=0 NSEC3=2
+  NSEC3PARAM version=1 hash=1 flags=0 iteraciones=0 salt=A1B2C3D4
+  walking no directo: los propietarios NSEC3 son hashes SHA-1; no se enumera sin invertir el hash
+  NSEC3 mitiga walking: 6 propietarios-hash; nombres conocidos identificados 4/4 (sin diccionario no se pueden enumerar)
+
+[signed.] modo=NSEC3 NSEC=0 NSEC3=3
+  NSEC3PARAM version=1 hash=1 flags=0 iteraciones=0 salt=A1B2C3D4
+  walking no directo: los propietarios NSEC3 son hashes SHA-1; no se enumera sin invertir el hash
+  NSEC3 mitiga walking: 11 propietarios-hash; nombres conocidos identificados 11/11 (sin diccionario no se pueden enumerar)
+
+[beta.signed.] modo=NSEC3 NSEC=0 NSEC3=2
+  NSEC3PARAM version=1 hash=1 flags=0 iteraciones=0 salt=A1B2C3D4
+  walking no directo: los propietarios NSEC3 son hashes SHA-1; no se enumera sin invertir el hash
+  NSEC3 mitiga walking: 6 propietarios-hash; nombres conocidos identificados 6/6 (sin diccionario no se pueden enumerar)
+
+[gamma.signed.] modo=sin DNSSEC NSEC=0 NSEC3=0
+
+[delta.signed.] modo=NSEC NSEC=2 NSEC3=0
+  ZONE WALKING POSIBLE con NSEC: 10 nombres enumerados
+    delta.signed., api.delta.signed., db.delta.signed., ftp.delta.signed., mail.delta.signed., ns.delta.signed., portal.delta.signed., txt.delta.signed., vpn.delta.signed., www.delta.signed.
+
+[epsilon.signed.] modo=NSEC3 NSEC=0 NSEC3=2
+  NSEC3PARAM version=1 hash=1 flags=0 iteraciones=0 salt=B2C3D4E5
+  walking no directo: los propietarios NSEC3 son hashes SHA-1; no se enumera sin invertir el hash
+  NSEC3 mitiga walking: 6 propietarios-hash; nombres conocidos identificados 6/6 (sin diccionario no se pueden enumerar)
+
+[zeta.signed.] modo=sin DNSSEC NSEC=0 NSEC3=0
+
+[unsigned.] modo=sin DNSSEC NSEC=0 NSEC3=0
+
+[alpha.unsigned.] modo=sin DNSSEC NSEC=0 NSEC3=0
+
+[bravo.unsigned.] modo=sin DNSSEC NSEC=0 NSEC3=0
+
+[charlie.unsigned.] modo=sin DNSSEC NSEC=0 NSEC3=0
+
+[test.] modo=NSEC3 NSEC=0 NSEC3=3
+  NSEC3PARAM version=1 hash=1 flags=0 iteraciones=0 salt=C3D4E5F6
+  walking no directo: los propietarios NSEC3 son hashes SHA-1; no se enumera sin invertir el hash
+  NSEC3 mitiga walking: 9 propietarios-hash; nombres conocidos identificados 9/9 (sin diccionario no se pueden enumerar)
+
+[expired.test.] modo=NSEC3 NSEC=0 NSEC3=3
+  NSEC3PARAM version=1 hash=1 flags=0 iteraciones=0 salt=D4E5F6A1
+  walking no directo: los propietarios NSEC3 son hashes SHA-1; no se enumera sin invertir el hash
+  NSEC3 mitiga walking: 6 propietarios-hash; nombres conocidos identificados 6/6 (sin diccionario no se pueden enumerar)
+
+[badalg.test.] modo=NSEC NSEC=2 NSEC3=0
+  ZONE WALKING POSIBLE con NSEC: 6 nombres enumerados
+    badalg.test., mail.badalg.test., ns.badalg.test., txt.badalg.test., vpn.badalg.test., www.badalg.test.
+
+[nodds.test.] modo=NSEC3 NSEC=0 NSEC3=2
+  NSEC3PARAM version=1 hash=1 flags=0 iteraciones=0 salt=E5F6A1B2
+  walking no directo: los propietarios NSEC3 son hashes SHA-1; no se enumera sin invertir el hash
+  NSEC3 mitiga walking: 6 propietarios-hash; nombres conocidos identificados 6/6 (sin diccionario no se pueden enumerar)
+
+6. DS Y CADENA DE CONFIANZA PADRE-HIJO
+------------------------------------------------------------------------------
+.                      RAIZ  estado=segura    trust anchor verificado
+signed.                padre=.               DS keyid=27673 alg=13 digest=2 ttl=86400 firmaDS=OK firmante=. keyid_firma=2395 inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC match=OK estado=segura
+beta.signed.           padre=signed.         DS keyid=39149 alg=13 digest=2 ttl=86400 firmaDS=OK firmante=signed. keyid_firma=7480 inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC match=OK estado=segura
+gamma.signed.          padre=signed.         SIN DS -> insegura (no existe DS en la zona padre)
+delta.signed.          padre=signed.         DS keyid=25213 alg=13 digest=2 ttl=86400 firmaDS=OK firmante=signed. keyid_firma=7480 inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC match=OK estado=segura
+epsilon.signed.        padre=signed.         DS keyid=24659 alg=13 digest=2 ttl=86400 firmaDS=OK firmante=signed. keyid_firma=7480 inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC match=OK estado=segura
+zeta.signed.           padre=signed.         SIN DS -> insegura (no existe DS en la zona padre)
+unsigned.              padre=.               SIN DS -> insegura (no existe DS en la zona padre)
+alpha.unsigned.        padre=unsigned.       SIN DS -> insegura (no existe DS en la zona padre)
+bravo.unsigned.        padre=unsigned.       SIN DS -> insegura (no existe DS en la zona padre)
+charlie.unsigned.      padre=unsigned.       SIN DS -> insegura (no existe DS en la zona padre)
+test.                  padre=.               DS keyid=38764 alg=13 digest=2 ttl=86400 firmaDS=OK firmante=. keyid_firma=2395 inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC match=OK estado=segura
+expired.test.          padre=test.           DS keyid=58027 alg=13 digest=2 ttl=86400 firmaDS=OK firmante=test. keyid_firma=8130 inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC match=OK estado=bogus
+badalg.test.           padre=test.           DS keyid=27134 alg=5 digest=2 ttl=86400 firmaDS=OK firmante=test. keyid_firma=8130 inicio=2026-12-03 14:59:24 UTC fin=2027-01-02 14:59:24 UTC match=OK estado=segura
+nodds.test.            padre=test.           SIN DS -> insegura (no existe DS en la zona padre)
+
+7. TTL POR REGISTRO
+------------------------------------------------------------------------------
+Nota: el TTL 0 de NSEC3PARAM es el valor recomendado para ese tipo de
+registro; el resto de RRSet usa 86400 s. TTL_ORIG es el TTL original
+declarado en el RRSIG (RFC 4034); debe ser >= al TTL servido.
+PROPIETARIO                      TIPO        TTL  TTL_ORIG OK
+.                                SOA       86400     86400 si
+.                                NS        86400     86400 si
+ns.root.                         A         86400     86400 si
+.                                DNSKEY    86400     86400 si
+.                                NSEC3PARAM       0         0 si
+.                                NS        86400     86400 si
+ns.root.                         A         86400     86400 si
+.                                NS        86400     86400 si
+ns.root.                         A         86400     86400 si
+.                                NS        86400     86400 si
+.                                SOA       86400     86400 si
+FKN10I9M02R9OT7G9D5NBQK2VKES1I51. NSEC3     86400     86400 si
+54EE70PBDSP7V9Q04OJ77EAU4BO4CFIH. NSEC3     86400     86400 si
+signed.                          SOA       86400     86400 si
+signed.                          NS        86400     86400 si
+ns.signed.                       A         86400     86400 si
+signed.                          DNSKEY    86400     86400 si
+signed.                          NSEC3PARAM       0         0 si
+signed.                          NS        86400     86400 si
+ns.signed.                       A         86400     86400 si
+signed.                          NS        86400     86400 si
+ns.signed.                       A         86400     86400 si
+www.signed.                      A         86400     86400 si
+signed.                          NS        86400     86400 si
+ns.signed.                       A         86400     86400 si
+signed.                          SOA       86400     86400 si
+RCTAKCJHJU6RCUJKB0SC2HRRAL5K70T6.signed. NSEC3     86400     86400 si
+MQBSU6HKKEDESGI7KAP02NL7U5OE0USR.signed. NSEC3     86400     86400 si
+AVSQJRVJO85O7H8PR90Q5QT6ND4SLP01.signed. NSEC3     86400     86400 si
+signed.                          DS        86400     86400 si
+beta.signed.                     SOA       86400     86400 si
+beta.signed.                     NS        86400     86400 si
+ns.beta.signed.                  A         86400     86400 si
+beta.signed.                     DNSKEY    86400     86400 si
+beta.signed.                     NSEC3PARAM       0         0 si
+beta.signed.                     NS        86400     86400 si
+ns.beta.signed.                  A         86400     86400 si
+beta.signed.                     NS        86400     86400 si
+ns.beta.signed.                  A         86400     86400 si
+www.beta.signed.                 A         86400     86400 si
+beta.signed.                     NS        86400     86400 si
+ns.beta.signed.                  A         86400     86400 si
+beta.signed.                     SOA       86400     86400 si
+82NC5T2IHJ4V65VNB1I19ILUVQAJ5CGJ.beta.signed. NSEC3     86400     86400 si
+FBKNF4LB71UVGV9UVGU2LJ4NGIF5DDV3.beta.signed. NSEC3     86400     86400 si
+beta.signed.                     DS        86400     86400 si
+gamma.signed.                    SOA       86400      None si
+gamma.signed.                    NS        86400      None si
+ns.gamma.signed.                 A         86400      None si
+gamma.signed.                    SOA       86400      None si
+gamma.signed.                    SOA       86400      None si
+gamma.signed.                    NS        86400      None si
+ns.gamma.signed.                 A         86400      None si
+www.gamma.signed.                A         86400      None si
+gamma.signed.                    NS        86400      None si
+ns.gamma.signed.                 A         86400      None si
+gamma.signed.                    SOA       86400      None si
+delta.signed.                    SOA       86400     86400 si
+delta.signed.                    NS        86400     86400 si
+ns.delta.signed.                 A         86400     86400 si
+delta.signed.                    DNSKEY    86400     86400 si
+delta.signed.                    SOA       86400     86400 si
+delta.signed.                    NSEC      86400     86400 si
+delta.signed.                    NS        86400     86400 si
+ns.delta.signed.                 A         86400     86400 si
+www.delta.signed.                A         86400     86400 si
+delta.signed.                    NS        86400     86400 si
+ns.delta.signed.                 A         86400     86400 si
+delta.signed.                    SOA       86400     86400 si
+delta.signed.                    NSEC      86400     86400 si
+mail.delta.signed.               NSEC      86400     86400 si
+delta.signed.                    DS        86400     86400 si
+epsilon.signed.                  SOA       86400     86400 si
+epsilon.signed.                  NS        86400     86400 si
+ns.epsilon.signed.               A         86400     86400 si
+epsilon.signed.                  DNSKEY    86400     86400 si
+epsilon.signed.                  NSEC3PARAM       0         0 si
+epsilon.signed.                  NS        86400     86400 si
+ns.epsilon.signed.               A         86400     86400 si
+epsilon.signed.                  NS        86400     86400 si
+ns.epsilon.signed.               A         86400     86400 si
+www.epsilon.signed.              A         86400     86400 si
+epsilon.signed.                  NS        86400     86400 si
+ns.epsilon.signed.               A         86400     86400 si
+epsilon.signed.                  SOA       86400     86400 si
+G25K27HFV852BR49MCV2M3RM8U1VI4OM.epsilon.signed. NSEC3     86400     86400 si
+QKIACCF3IMC9A9HP5JC8HS7SPHQ42R31.epsilon.signed. NSEC3     86400     86400 si
+epsilon.signed.                  DS        86400     86400 si
+zeta.signed.                     SOA       86400      None si
+zeta.signed.                     NS        86400      None si
+ns.zeta.signed.                  A         86400      None si
+zeta.signed.                     SOA       86400      None si
+zeta.signed.                     SOA       86400      None si
+zeta.signed.                     NS        86400      None si
+ns.zeta.signed.                  A         86400      None si
+www.zeta.signed.                 A         86400      None si
+zeta.signed.                     NS        86400      None si
+ns.zeta.signed.                  A         86400      None si
+zeta.signed.                     SOA       86400      None si
+unsigned.                        SOA       86400      None si
+unsigned.                        NS        86400      None si
+ns.unsigned.                     A         86400      None si
+unsigned.                        SOA       86400      None si
+unsigned.                        SOA       86400      None si
+unsigned.                        NS        86400      None si
+ns.unsigned.                     A         86400      None si
+www.unsigned.                    A         86400      None si
+unsigned.                        NS        86400      None si
+ns.unsigned.                     A         86400      None si
+unsigned.                        SOA       86400      None si
+alpha.unsigned.                  SOA       86400      None si
+alpha.unsigned.                  NS        86400      None si
+ns.alpha.unsigned.               A         86400      None si
+alpha.unsigned.                  SOA       86400      None si
+alpha.unsigned.                  SOA       86400      None si
+alpha.unsigned.                  NS        86400      None si
+ns.alpha.unsigned.               A         86400      None si
+www.alpha.unsigned.              A         86400      None si
+alpha.unsigned.                  NS        86400      None si
+ns.alpha.unsigned.               A         86400      None si
+alpha.unsigned.                  SOA       86400      None si
+bravo.unsigned.                  SOA       86400      None si
+bravo.unsigned.                  NS        86400      None si
+ns.bravo.unsigned.               A         86400      None si
+bravo.unsigned.                  SOA       86400      None si
+bravo.unsigned.                  SOA       86400      None si
+bravo.unsigned.                  NS        86400      None si
+ns.bravo.unsigned.               A         86400      None si
+www.bravo.unsigned.              A         86400      None si
+bravo.unsigned.                  NS        86400      None si
+ns.bravo.unsigned.               A         86400      None si
+bravo.unsigned.                  SOA       86400      None si
+charlie.unsigned.                SOA       86400      None si
+charlie.unsigned.                NS        86400      None si
+ns.charlie.unsigned.             A         86400      None si
+charlie.unsigned.                SOA       86400      None si
+charlie.unsigned.                SOA       86400      None si
+charlie.unsigned.                NS        86400      None si
+ns.charlie.unsigned.             A         86400      None si
+www.charlie.unsigned.            A         86400      None si
+charlie.unsigned.                NS        86400      None si
+ns.charlie.unsigned.             A         86400      None si
+charlie.unsigned.                SOA       86400      None si
+test.                            SOA       86400     86400 si
+test.                            NS        86400     86400 si
+ns.test.                         A         86400     86400 si
+test.                            DNSKEY    86400     86400 si
+test.                            NSEC3PARAM       0         0 si
+test.                            NS        86400     86400 si
+ns.test.                         A         86400     86400 si
+test.                            NS        86400     86400 si
+ns.test.                         A         86400     86400 si
+www.test.                        A         86400     86400 si
+test.                            NS        86400     86400 si
+ns.test.                         A         86400     86400 si
+test.                            SOA       86400     86400 si
+MTPH8O4AD7EFNQME0PI6MVABFD7T3HOO.test. NSEC3     86400     86400 si
+DGT4CHRFL718BHEKACQL596FDF7V72QO.test. NSEC3     86400     86400 si
+FN79VT1TUMQSN33Q9OMFEHD19H5R43UI.test. NSEC3     86400     86400 si
+test.                            DS        86400     86400 si
+expired.test.                    SOA       86400     86400 si
+expired.test.                    NS        86400     86400 si
+ns.expired.test.                 A         86400     86400 si
+expired.test.                    DNSKEY    86400     86400 si
+expired.test.                    NSEC3PARAM       0         0 si
+expired.test.                    NS        86400     86400 si
+ns.expired.test.                 A         86400     86400 si
+expired.test.                    NS        86400     86400 si
+ns.expired.test.                 A         86400     86400 si
+www.expired.test.                A         86400     86400 si
+expired.test.                    NS        86400     86400 si
+ns.expired.test.                 A         86400     86400 si
+expired.test.                    SOA       86400     86400 si
+VBSKEDTH7NT0ACMVM25VAJFHK8EFR9J0.expired.test. NSEC3     86400     86400 si
+S6SRT94147SIL38D3PHHRK00B3FH1JQ6.expired.test. NSEC3     86400     86400 si
+D1N5DBSD7MME713RJ6J1CI05RUCHL836.expired.test. NSEC3     86400     86400 si
+expired.test.                    DS        86400     86400 si
+badalg.test.                     SOA       86400     86400 si
+badalg.test.                     NS        86400     86400 si
+ns.badalg.test.                  A         86400     86400 si
+badalg.test.                     DNSKEY    86400     86400 si
+badalg.test.                     SOA       86400     86400 si
+badalg.test.                     NSEC      86400     86400 si
+badalg.test.                     NS        86400     86400 si
+ns.badalg.test.                  A         86400     86400 si
+www.badalg.test.                 A         86400     86400 si
+badalg.test.                     NS        86400     86400 si
+ns.badalg.test.                  A         86400     86400 si
+badalg.test.                     SOA       86400     86400 si
+badalg.test.                     NSEC      86400     86400 si
+mail.badalg.test.                NSEC      86400     86400 si
+badalg.test.                     DS        86400     86400 si
+nodds.test.                      SOA       86400     86400 si
+nodds.test.                      NS        86400     86400 si
+ns.nodds.test.                   A         86400     86400 si
+nodds.test.                      DNSKEY    86400     86400 si
+nodds.test.                      NSEC3PARAM       0         0 si
+nodds.test.                      NS        86400     86400 si
+ns.nodds.test.                   A         86400     86400 si
+nodds.test.                      NS        86400     86400 si
+ns.nodds.test.                   A         86400     86400 si
+www.nodds.test.                  A         86400     86400 si
+nodds.test.                      NS        86400     86400 si
+ns.nodds.test.                   A         86400     86400 si
+nodds.test.                      SOA       86400     86400 si
+DJK599IHDRNGDDHEIROSOC4L4P0QR291.nodds.test. NSEC3     86400     86400 si
+2KEB2G2LG4V90R8C25P0J9J03VICJMAV.nodds.test. NSEC3     86400     86400 si
+
+8. CONSULTAS CON LOS DOS SERVIDORES RECURSIVOS
+------------------------------------------------------------------------------
+CONSULTA                     MOTIVO                             SEGURO               INSEGURO            
+www.beta.signed.             dominio seguro (beta)              NOERROR AD=1         NOERROR AD=0        
+www.delta.signed.            dominio seguro con NSEC            NOERROR AD=1         NOERROR AD=0        
+www.epsilon.signed.          dominio seguro con NSEC3           NOERROR AD=1         NOERROR AD=0        
+www.gamma.signed.            delegacion sin DS                  NOERROR AD=0         NOERROR AD=0        
+www.zeta.signed.             delegacion sin DS                  NOERROR AD=0         NOERROR AD=0        
+www.alpha.unsigned.          TLD unsigned sin DNSSEC            NOERROR AD=0         NOERROR AD=0        
+www.expired.test.            firmas vencidas                    SERVFAIL AD=0        NOERROR AD=0        
+www.badalg.test.             algoritmo RSASHA1 no autorizado    NOERROR AD=1         NOERROR AD=0        
+www.nodds.test.              zona firmada sin DS en el padre    NOERROR AD=0         NOERROR AD=0        
+noexiste.delta.signed.       prueba de inexistencia NSEC        NXDOMAIN AD=1        NXDOMAIN AD=0       
+noexiste.epsilon.signed.     prueba de inexistencia NSEC3       NXDOMAIN AD=1        NXDOMAIN AD=0       
+
+9. CONCLUSIONES
+------------------------------------------------------------------------------
+* Los DNSKEY se validaron contra la politica de algoritmos: solo se aceptan
+  RSA-SHA256/SHA512 y curvas elipticas (ECDSA/EdDSA); RSASHA1 se reporta como
+  no autorizado aunque BIND 9.20 aun lo valide criptograficamente.
+* Los RRSIG se verificaron criptograficamente y se contrastaron sus fechas;
+  expired.test. produce firmas vencidas y el validador responde SERVFAIL.
+* DS: la cadena raiz -> signed/test -> hijos seguros se verifico comparando
+  el digest del DS con el KSK del hijo y validando la firma del RRSet DS.
+* gamma, zeta, nodds y todo unsigned carecen de DS: son delegaciones inseguras
+  (se resuelven, pero sin AD). nodds demuestra una mala configuracion tipica.
+* delta.signed. usa NSEC y se pudo enumerar con zone walking; epsilon.signed.
+  usa NSEC3 y solo expone hashes, mitigando la enumeracion.
+* El recursivo validador marca AD=1 solo en cadenas seguras; el recursivo sin
+  validacion nunca marca AD y acepta datos vencidos/manipulados.

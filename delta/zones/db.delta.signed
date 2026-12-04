@@ -1,0 +1,154 @@
+; File written on Thu Dec  3 09:59:23 2026
+; dnssec-signzone version 9.20.31
+delta.signed.		86400	IN SOA	ns.delta.signed. admin.delta.signed. (
+					2026120301 ; serial
+					3600       ; refresh (1 hour)
+					900        ; retry (15 minutes)
+					604800     ; expire (1 week)
+					86400      ; minimum (1 day)
+					)
+			86400	RRSIG	SOA 13 2 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					4lVg2oXMPzmj4PH19Gt1UqW9cknROi2s6FTS
+					eom9HpbQ2wHqC2jJV27EAAW//JJ9JSivvpVE
+					0eBbwiBMGiJ0Ag== )
+			86400	NS	ns.delta.signed.
+			86400	RRSIG	NS 13 2 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					iIT0KE4LuaoUozbteiDaDtPPyjRcSsC9Cpj9
+					1GETU7yYqT1Orj+TVsDbMGhCZAQnHdyVJy8k
+					nEvn2OTBvZoAgA== )
+			86400	NSEC	api.delta.signed. NS SOA RRSIG NSEC DNSKEY
+			86400	RRSIG	NSEC 13 2 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					9Pn9SqjKgimLTeULtbWzuCKgiaGa9YnZBdOZ
+					VLDsNYg7rMnMaEy9owQsCFN2bD0fH207rCiD
+					PE4MhiobBhynEw== )
+			86400	DNSKEY	256 3 13 (
+					1Y/I+FEmuexGFezwTojJo7r9g8jkpAdtabXZ
+					jNz8Z9eD1lOjCBaIApJJdCtn6KhoVx6GLIka
+					eChQ/nAC5IMRTA==
+					) ; ZSK; alg = ECDSAP256SHA256 ; key id = 49024
+			86400	DNSKEY	257 3 13 (
+					j5Z9VFwiHRTb72pCUG2TzrYynTUrbed788m6
+					lOA7arpOr9L9bIipSujvRSFXbKzEs+cy5Ntn
+					MfK1yjbpF7Tr6A==
+					) ; KSK; alg = ECDSAP256SHA256 ; key id = 25213
+			86400	RRSIG	DNSKEY 13 2 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					1KyKFFfVdv10E08KCFR1Qd2XGtGDrUEnKC5K
+					PYjWHkyl5U2VQkEME6xn8Bkw7Yv4+7XZBVu/
+					Q0Kp2+BA6vMJXg== )
+			86400	RRSIG	DNSKEY 13 2 86400 (
+					20270102145923 20261203145923 25213 delta.signed.
+					5KNyeh5rG6boY41+SKHAm3DbSQXThTghbQqm
+					8TN/U6umzTcHbMCM6JxPAno65BYKaEIWBS1a
+					vqBJ0wT8UrqEzg== )
+api.delta.signed.	86400	IN A	172.40.0.21
+			86400	RRSIG	A 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					UhdlNdToFx60qQBCugfIIofDgAEiqi8asl9V
+					eXnGHUdqmcOO5Z1Hz2gUUjP8WJIenGXcio6z
+					MXFF4J1hXUzXXQ== )
+			86400	NSEC	db.delta.signed. A RRSIG NSEC
+			86400	RRSIG	NSEC 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					qUzphmHkXC50dk686scA1rVK3YPc9Wnr3Dm/
+					MJXo1w6HBe2epHd9X/0kBkTRt6ZMT7A2vJha
+					aQxohsULd1AaJg== )
+db.delta.signed.	86400	IN A	172.40.0.21
+			86400	RRSIG	A 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					ZFy/RAJvsblcYL9poFpfM2Pad76P+mXNAOjN
+					aMDnJxdpBfsus0DE+WGOsh78yVG1nTPABC5t
+					HoHYHF+VCQtWmA== )
+			86400	NSEC	ftp.delta.signed. A RRSIG NSEC
+			86400	RRSIG	NSEC 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					/iMa/JCC8bfl35xNjkaRGbR6aoOJWB3tGEO1
+					YRaVOzAXC/zdAnnhu7LYJsJUxdBQoWhsPUgr
+					zNxB27BXRY+pRg== )
+ftp.delta.signed.	86400	IN A	172.40.0.21
+			86400	RRSIG	A 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					upRB1plLSGpn9Qi8BAodyW+OBNtQHkNnfdJj
+					cu6hvVbfKJuefJwOrDGNTJqm5cIcKw8NOnF7
+					lx8J611R3eKlRQ== )
+			86400	NSEC	mail.delta.signed. A RRSIG NSEC
+			86400	RRSIG	NSEC 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					0UVrhDlcvnQSimrdD6L7ACTFU6++i0EF2Idl
+					x8ZpCtVmnbokOkUvyNvU+TYr+wo5ZiC6A5yU
+					3Vsi2spW/rBovw== )
+mail.delta.signed.	86400	IN A	172.40.0.21
+			86400	RRSIG	A 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					Cc1MGhHwKN1cePtgqGA4OGSIhJapXDS3XmXd
+					Li502npeFasHqbvEuinUhx+SjFCfkNhZJ7z3
+					cB7XFBDjk64fUw== )
+			86400	NSEC	ns.delta.signed. A RRSIG NSEC
+			86400	RRSIG	NSEC 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					Qq1HRmpI/6rx3iAKtVpXY/jRoDg/t3C5PpZb
+					68ZKqrEpL7zsXX8QDD+MTAT+qyhUSH5U3Ek3
+					Wn6JokKEE+FTUQ== )
+ns.delta.signed.	86400	IN A	172.40.0.21
+			86400	RRSIG	A 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					5OhbhBbsexz4lqmgz+FO2op5mD7TzL8KV/yq
+					hFWDQFgCdTWJPxarwpW6mgy5juK77QkZDmz5
+					ieMa1gphrVy9cw== )
+			86400	NSEC	portal.delta.signed. A RRSIG NSEC
+			86400	RRSIG	NSEC 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					587Yywc2vWT1tr+926y+G2Kav6k9J7qIYoam
+					3vCLLZtnPthq2xIqK3VkxJRiGAjA45fkcJkR
+					xw1tyNySGXUlIQ== )
+portal.delta.signed.	86400	IN A	172.40.0.21
+			86400	RRSIG	A 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					VdW2pHvoRE7Rf0U+LIGhfF/6w1BFMPbL1QHC
+					fiSqEZyklyR/1UppVgBeYQFXzm8/ZCq4dIKe
+					FHEGFSU5D+7i2Q== )
+			86400	NSEC	txt.delta.signed. A RRSIG NSEC
+			86400	RRSIG	NSEC 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					W5NVfMfr9PMyDrHWXwX6cW+dMNyrCjhCLHHP
+					0ETcnQITS1OCE+XI/xBJLJ8LcYbT1RJMWryi
+					r3XUtcnOkwKGpw== )
+txt.delta.signed.	86400	IN TXT	"zona delta.signed actividad3"
+			86400	RRSIG	TXT 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					Ha0ZE+yoQug93piMlH6HARIvVHPAysDl0E3Z
+					euUbCyJ3GpQRXljdxxZ+5hPPORKpgqrHbouF
+					8YeQGv1Isu3K7Q== )
+			86400	NSEC	vpn.delta.signed. TXT RRSIG NSEC
+			86400	RRSIG	NSEC 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					X/th/fZ/rNa12+zIZw6+IC0XPKRtzqoAg9Ou
+					jeri4aiG7PxfbwS9PaAMMJsgYHi549nENUMV
+					axbm85bTmfWYJQ== )
+vpn.delta.signed.	86400	IN A	172.40.0.21
+			86400	RRSIG	A 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					OaDpV8E4NTn7/IGIBFuDq68CWD76QTuH21rB
+					YDdwUxSOkqfVvyyWrM2U3TAUEhUwt0f6JaoP
+					LiWA+77bC3FOmA== )
+			86400	NSEC	www.delta.signed. A RRSIG NSEC
+			86400	RRSIG	NSEC 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					flyAxjqXO3wYJak5VkXVMbbBU2qMzJ7sn6JY
+					nvbQEnfAn98CDccait1tncPX/Ab+oHdwAGRe
+					gm8oF9tbWjlufg== )
+www.delta.signed.	86400	IN A	172.40.0.21
+			86400	RRSIG	A 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					gEFgxvKxV2cLlIAEeDGBIEVqUIDKOwE3RciN
+					5d4wtsxUV70ewe295uOghNE2cxtGWYHBgJNo
+					I0/hrjSXe2N3iw== )
+			86400	NSEC	delta.signed. A RRSIG NSEC
+			86400	RRSIG	NSEC 13 3 86400 (
+					20270102145923 20261203145923 49024 delta.signed.
+					qdYHnrU01n2oU7fiW3X1qJc+ioqzcRxmf2Z0
+					Aem27XE1E2dUHULA6XqLHHQ0B4keh6Z1ZAa8
+					TYIx4T/pFi0JZw== )

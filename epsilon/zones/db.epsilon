@@ -1,0 +1,19 @@
+$TTL 86400
+$ORIGIN epsilon.signed.
+
+@ IN SOA ns.epsilon.signed. admin.epsilon.signed. (
+    2026120301
+    3600
+    900
+    604800
+    86400
+)
+
+@ IN NS ns.epsilon.signed.
+ns.epsilon.signed. IN A 172.40.0.22
+
+; registros locales
+www.epsilon.signed. IN A 172.40.0.22
+mail.epsilon.signed. IN A 172.40.0.22
+vpn.epsilon.signed. IN A 172.40.0.22
+txt.epsilon.signed. IN TXT "zona epsilon.signed actividad3"

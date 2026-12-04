@@ -1,0 +1,19 @@
+$TTL 86400
+$ORIGIN expired.test.
+
+@ IN SOA ns.expired.test. admin.expired.test. (
+    2026120301
+    3600
+    900
+    604800
+    86400
+)
+
+@ IN NS ns.expired.test.
+ns.expired.test. IN A 172.40.0.61
+
+; registros locales
+www.expired.test. IN A 172.40.0.61
+mail.expired.test. IN A 172.40.0.61
+vpn.expired.test. IN A 172.40.0.61
+txt.expired.test. IN TXT "zona expired.test actividad3"

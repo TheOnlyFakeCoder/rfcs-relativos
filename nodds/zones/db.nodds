@@ -1,0 +1,19 @@
+$TTL 86400
+$ORIGIN nodds.test.
+
+@ IN SOA ns.nodds.test. admin.nodds.test. (
+    2026120301
+    3600
+    900
+    604800
+    86400
+)
+
+@ IN NS ns.nodds.test.
+ns.nodds.test. IN A 172.40.0.63
+
+; registros locales
+www.nodds.test. IN A 172.40.0.63
+mail.nodds.test. IN A 172.40.0.63
+vpn.nodds.test. IN A 172.40.0.63
+txt.nodds.test. IN TXT "zona nodds.test actividad3"
